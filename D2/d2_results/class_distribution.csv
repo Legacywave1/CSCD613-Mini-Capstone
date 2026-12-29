@@ -1,0 +1,5 @@
+Method,Set,Low,Medium,High,Low range,Medium range,High range,Largest : smallest
+Equal frequency,train,4776,4776,4775,$0 – $764,"$764 – $5,077","> $5,077",1.0
+Equal frequency,test,1195,1188,1199,$0 – $764,"$764 – $5,077","> $5,077",1.01
+log1p + K-means,train,2166,5341,6820,$0 – $25,"$25 – $2,474","> $2,474",3.15
+log1p + K-means,test,543,1331,1708,$0 – $25,"$25 – $2,474","> $2,474",3.15
