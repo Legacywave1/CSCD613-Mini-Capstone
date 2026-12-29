@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d48cb21c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6fe1fd30">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7816,12 +7816,12 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <li>Bin edges, imputation, scaling, encoding and feature selection are fitted on <strong>training data or training folds only</strong>, then applied to validation and test data.</li>
 <li>Expenditure components and use counts that make up <code>TOTEXP22</code> are never used as predictors (Section 5).</li>
 </ul>
-<p><strong>How to run.</strong> Run all cells in order in a Python 3 kernel. The first run downloads the MEPS file (5.8 MB) from AHRQ and checks its SHA-256 digest. All results are written to <code>d2_results/</code>. Fixed seed: 42.</p>
+<p><strong>How to run.</strong> Run all cells in order in a Python 3 kernel. The first run downloads the MEPS file (5.8 MB) from AHRQ and checks its SHA-256 digest. Shareable results (aggregate tables, fitted preprocessors, figures) are written to <code>d2_results/</code>. Person-level files (the cleaned MEPS extract and the ID-based train/test split) go to <code>d2_local_data/</code>, which stays out of the shared repository; re-running the notebook recreates them. Fixed seed: 42.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9f729471">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e0e3ceaa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7831,7 +7831,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e4ed2ad5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f1863c6d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7866,7 +7866,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b15fd348">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba9039fa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7876,7 +7876,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=af351d09">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=619a6cb8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7930,7 +7930,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d153336b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e3a0b710">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7940,7 +7940,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f302d707">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=68eecd4a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7954,8 +7954,11 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">KMeans</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseEstimator</span><span class="p">,</span> <span class="n">TransformerMixin</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.compose</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColumnTransformer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">mutual_info_classif</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.impute</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleImputer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">OneHotEncoder</span><span class="p">,</span> <span class="n">PowerTransformer</span><span class="p">,</span> <span class="n">StandardScaler</span>
 
@@ -8030,6 +8033,50 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <span class="k">def</span><span class="w"> </span><span class="nf">apply_bins</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">edges</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""0 = Low, 1 = Medium, 2 = High. A value equal to an edge goes to the lower class."""</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">digitize</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">edges</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FoldFeatureSelector</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">,</span> <span class="n">TransformerMixin</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Feature selection that is refitted every time the pipeline is fitted, i.e. inside each training fold.</span>
+
+<span class="sd">    Works on whole original variables: a one-hot variable is kept or dropped with all its dummies.</span>
+<span class="sd">    method = "mi"    -&gt; keep the top_k variables by mutual information (max over a variable's columns)</span>
+<span class="sd">             "l1"    -&gt; keep variables with any non-zero coefficient in an L1 multinomial logistic regression</span>
+<span class="sd">             "union" -&gt; keep a variable chosen by either method (the Stage 2 rule, applied within one fold)</span>
+<span class="sd">    Expects a DataFrame with the preprocessor's column names (use preprocessor.set_output(transform="pandas")).</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"union"</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">SEED</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">method</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">top_k</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">random_state</span> <span class="o">=</span> <span class="n">method</span><span class="p">,</span> <span class="n">top_k</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">random_state</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="n">cols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">Z</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+        <span class="n">groups</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">split_by_group</span><span class="p">(</span><span class="n">cols</span><span class="p">))</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"mi"</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">):</span>
+            <span class="n">discrete</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"nom__"</span><span class="p">,</span> <span class="s2">"bin__"</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cols</span><span class="p">])</span>
+            <span class="n">mi</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">mutual_info_classif</span><span class="p">(</span><span class="n">Z</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">y</span><span class="p">,</span> <span class="n">discrete_features</span><span class="o">=</span><span class="n">discrete</span><span class="p">,</span>
+                                               <span class="n">random_state</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">random_state</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">groups</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+            <span class="n">keep</span> <span class="o">|=</span> <span class="nb">set</span><span class="p">(</span><span class="n">mi</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">top_k</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"l1"</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">):</span>
+            <span class="n">lr</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">penalty</span><span class="o">=</span><span class="s2">"l1"</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="s2">"saga"</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span>
+                                    <span class="n">random_state</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">random_state</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Z</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">y</span><span class="p">)</span>
+            <span class="n">keep</span> <span class="o">|=</span> <span class="nb">set</span><span class="p">(</span><span class="n">groups</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">lr</span><span class="o">.</span><span class="n">coef_</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-8</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">selected_variables_</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">PREDICTORS</span> <span class="k">if</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">keep</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">columns_</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span> <span class="n">groups</span><span class="p">)</span> <span class="k">if</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">keep</span><span class="p">]</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">Z</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Z</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">columns_</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make_model_pipeline</span><span class="p">(</span><span class="n">classifier</span><span class="p">,</span> <span class="n">select</span><span class="o">=</span><span class="s2">"union"</span><span class="p">,</span> <span class="o">**</span><span class="n">selector_args</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""preprocess -&gt; (in-fold feature selection) -&gt; classifier. Fit it on a training fold only.</span>
+<span class="sd">    select=None gives the all-features workflow."""</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"pre"</span><span class="p">,</span> <span class="n">make_preprocessor</span><span class="p">()</span><span class="o">.</span><span class="n">set_output</span><span class="p">(</span><span class="n">transform</span><span class="o">=</span><span class="s2">"pandas"</span><span class="p">))]</span>
+    <span class="k">if</span> <span class="n">select</span><span class="p">:</span>
+        <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"select"</span><span class="p">,</span> <span class="n">FoldFeatureSelector</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">select</span><span class="p">,</span> <span class="o">**</span><span class="n">selector_args</span><span class="p">)))</span>
+    <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"clf"</span><span class="p">,</span> <span class="n">classifier</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8042,13 +8089,13 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Writing d2_pipeline.py
+<pre>Overwriting d2_pipeline.py
 </pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=29b6aade">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b1094379">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8078,7 +8125,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2d361036">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fa94f17b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8088,7 +8135,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d606c540">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=745b7af3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8132,7 +8179,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=812fed8f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79fd0ec8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8142,7 +8189,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8696ac24">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c5a336d6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8242,7 +8289,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9d22db94">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fb4857b2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8253,7 +8300,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=95d286ad">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1c95e879">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8421,7 +8468,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff766b5b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=443d3d9b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8431,7 +8478,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f3ffc5e7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=03ea6db0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8467,7 +8514,7 @@ DVTEXP22, DVTMCD22, DVTMCR22, DVTOFD22, DVTOSR22, DVTOT22, DVTOTH22, DVTPRV22, D
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=48fd7425">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6aeb7137">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8477,7 +8524,7 @@ DVTEXP22, DVTMCD22, DVTMCR22, DVTOFD22, DVTOSR22, DVTOT22, DVTOTH22, DVTPRV22, D
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=321bcabc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0b27ba66">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8570,7 +8617,7 @@ DVTEXP22, DVTMCD22, DVTMCR22, DVTOFD22, DVTOSR22, DVTOT22, DVTOTH22, DVTPRV22, D
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6ab0bcc8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=93972909">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8603,7 +8650,7 @@ DVTEXP22, DVTMCD22, DVTMCR22, DVTOFD22, DVTOSR22, DVTOT22, DVTOTH22, DVTPRV22, D
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0c1ac85f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ec2ddc2f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8639,7 +8686,7 @@ DVTEXP22, DVTMCD22, DVTMCR22, DVTOFD22, DVTOSR22, DVTOT22, DVTOTH22, DVTPRV22, D
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8f7a68c2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a890965b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8687,7 +8734,7 @@ RTHLTH53  MNHLTH53    0.595
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ac0af50d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54882045">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8704,7 +8751,7 @@ RTHLTH53  MNHLTH53    0.595
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2ac6ba48">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad3549d1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8747,7 +8794,7 @@ RTHLTH53  MNHLTH53    0.595
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1ff6cff0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7a77d2ae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8845,7 +8892,7 @@ RTHLTH53  MNHLTH53    0.595
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad695039">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15a38ff1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8856,7 +8903,7 @@ RTHLTH53  MNHLTH53    0.595
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dda86652">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=42c972d9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8866,7 +8913,7 @@ RTHLTH53  MNHLTH53    0.595
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=228e7774">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f5b221e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8979,7 +9026,7 @@ RTHLTH53  MNHLTH53    0.595
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d23ed911">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=35e67c2d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8990,7 +9037,7 @@ RTHLTH53  MNHLTH53    0.595
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f2dbb6f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ec7ed7d5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9000,7 +9047,7 @@ RTHLTH53  MNHLTH53    0.595
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4f646f2c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bf87e127">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9107,7 +9154,7 @@ RTHLTH53  MNHLTH53    0.595
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8680284c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5e7c0d37">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9124,7 +9171,7 @@ RTHLTH53  MNHLTH53    0.595
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4ffec732">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6b5185ca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9137,7 +9184,7 @@ RTHLTH53  MNHLTH53    0.595
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=501eb037">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f243af0e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9154,8 +9201,9 @@ RTHLTH53  MNHLTH53    0.595
 <span class="n">cv</span> <span class="o">=</span> <span class="n">RepeatedStratifiedKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">n_repeats</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span>
 <span class="n">folds</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">cv</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">strata_train</span><span class="p">))</span>
 <span class="k">assert</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">(</span><span class="n">idx_train</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">idx_test</span><span class="p">)</span>
+<span class="n">LOCAL</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"d2_local_data"</span><span class="p">);</span> <span class="n">LOCAL</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># person-level files: kept out of the shared repository</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">d2</span><span class="o">.</span><span class="n">ID</span><span class="p">:</span> <span class="n">df</span><span class="p">[</span><span class="n">d2</span><span class="o">.</span><span class="n">ID</span><span class="p">],</span> <span class="s2">"set"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)),</span> <span class="n">idx_test</span><span class="p">),</span> <span class="s2">"test"</span><span class="p">,</span> <span class="s2">"train"</span><span class="p">)}</span>
-             <span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"train_test_split.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+             <span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">LOCAL</span> <span class="o">/</span> <span class="s2">"train_test_split.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">fold_rows</span> <span class="o">=</span> <span class="p">[(</span><span class="n">k</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s2">"train"</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="n">va</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">folds</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tr</span><span class="p">]</span> <span class="o">+</span> \
             <span class="p">[(</span><span class="n">k</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s2">"validation"</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="n">va</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">folds</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">va</span><span class="p">]</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">fold_rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"fold"</span><span class="p">,</span> <span class="s2">"train_row"</span><span class="p">,</span> <span class="s2">"role"</span><span class="p">])</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"cv_folds.csv.gz"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -9182,7 +9230,7 @@ Median spending: train $2,172 · test $2,170
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59a7faa7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7da89f50">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9222,7 +9270,7 @@ Median spending: train $2,172 · test $2,170
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=097d8f8d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b31065be">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9307,7 +9355,7 @@ Median spending: train $2,172 · test $2,170
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d5f5269f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9f84e8b8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9317,7 +9365,7 @@ Median spending: train $2,172 · test $2,170
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=08c67d25">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7d6eef0f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9349,7 +9397,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d0482449">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3a861be8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9359,7 +9407,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e962c8a1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8545fcc8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9571,7 +9619,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cb83d04f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=77bbfa95">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9610,7 +9658,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6abfb5c5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a9a89258">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9620,7 +9668,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=08606cd3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e25f07d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9774,7 +9822,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59b204d4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=442349d4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9792,7 +9840,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ce26a26f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b6debe63">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9803,12 +9851,17 @@ Training counts Low / Medium / High: [14324, 2, 1]
 <li><strong>Filter: Mutual Information (MI).</strong> Measures any (also non-linear) dependence between a predictor and the class. For one-hot variables the highest MI among its dummies is used. The <strong>top 10 of 20</strong> variables are kept in each fold.</li>
 <li><strong>Embedded: L1-regularised multinomial logistic regression.</strong> The L1 penalty sets weak coefficients to exactly zero. A variable is kept if any of its columns has a non-zero coefficient for any class. Strength <code>C = 0.01</code> (chosen in 13.1).</li>
 </ul>
-<p><strong>Stability</strong> is the share of folds in which each variable is selected, plus the mean pairwise Jaccard similarity of the fold subsets. <strong>Final subset rule:</strong> keep a variable if it is selected in at least 80% of folds by <strong>either</strong> method, under <strong>both</strong> binning methods. This rule was fixed before the subsets were compared with the full set.</p>
+<p><strong>Stability</strong> is the share of folds in which each variable is selected, plus the mean pairwise Jaccard similarity of the fold subsets.</p>
+<p><strong>How the selection is used (no reuse of one fixed subset in cross-validation).</strong></p>
+<ul>
+<li><strong>For evaluation</strong> (13.3 and all of Stage 3): selection is a step <em>inside the model pipeline</em> (<code>d2_pipeline.FoldFeatureSelector</code>). Every time a model is fitted on a training fold, the preprocessor, the bin edges and the feature selection are all refitted on that fold alone, and the validation fold never influences which variables are used. A single subset chosen from all ten folds would have seen every validation fold, which is a mild form of leakage.</li>
+<li><strong>For reporting</strong> (13.2): the share of folds in which each variable is chosen shows which predictors matter consistently. The <strong>stable subset</strong> (selected in at least 80% of folds by either method, under both binnings) describes the data. It is also the subset to use for the one final model fitted on the full training set before the hold-out test.</li>
+</ul>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1ac437e9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8a221630">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9818,7 +9871,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6bcca6b2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8300b081">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9920,7 +9973,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79c40fd5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c3137aa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9931,7 +9984,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ce1236bc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8d737498">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9941,7 +9994,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3cbcd6a1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6e9b5b6e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9980,13 +10033,13 @@ Training counts Low / Medium / High: [14324, 2, 1]
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Feature selection in 10 folds × 2 binning methods: 8.9 s
+<pre>Feature selection in 10 folds × 2 binning methods: 11.2 s
 </pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1e8a9b5d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=76b1b62a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10308,7 +10361,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c4161921">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c239bdef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10345,7 +10398,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1df85c6b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2733394d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10363,17 +10416,17 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=86aa1a7f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d2541057">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.3-Sanity-check:-all-features-vs-selected-subset">13.3 Sanity check: all features vs selected subset<a class="anchor-link" href="#13.3-Sanity-check:-all-features-vs-selected-subset">¶</a></h3><p>A quick multinomial logistic regression (default L2 penalty) is run in the same 10 folds, with preprocessing and cut points refitted per fold. This only checks that the subset keeps most of the signal. The full five-algorithm comparison is Stage 3. The test set is not used.</p>
+<h3 id="13.3-Sanity-check:-all-features-vs-in-fold-feature-selection">13.3 Sanity check: all features vs in-fold feature selection<a class="anchor-link" href="#13.3-Sanity-check:-all-features-vs-in-fold-feature-selection">¶</a></h3><p>A quick multinomial logistic regression (default L2 penalty) is run in the same 10 folds. In each fold the <strong>cut points, preprocessing and feature selection are refitted on that fold's training part only</strong>, through <code>d2.make_model_pipeline</code>. The validation part is then scored. This only checks that selection keeps most of the signal. The full five-algorithm comparison is Stage 3. The test set is not used.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6db5f009">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2d9dd730">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10381,16 +10434,20 @@ Training counts Low / Medium / High: [14324, 2, 1]
 <div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">sub</span> <span class="o">=</span> <span class="p">{</span><span class="n">g</span><span class="p">:</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cols</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">SELECTED</span><span class="p">]</span> <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">cols</span> <span class="ow">in</span>
-       <span class="p">{</span><span class="s2">"numeric"</span><span class="p">:</span> <span class="n">d2</span><span class="o">.</span><span class="n">NUMERIC</span><span class="p">,</span> <span class="s2">"ordinal"</span><span class="p">:</span> <span class="n">d2</span><span class="o">.</span><span class="n">ORDINAL</span><span class="p">,</span> <span class="s2">"nominal"</span><span class="p">:</span> <span class="n">d2</span><span class="o">.</span><span class="n">NOMINAL</span><span class="p">,</span> <span class="s2">"binary"</span><span class="p">:</span> <span class="n">d2</span><span class="o">.</span><span class="n">BINARY</span><span class="p">}</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
-<span class="n">check_rows</span> <span class="o">=</span> <span class="p">[]</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">check_rows</span><span class="p">,</span> <span class="n">infold_rows</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="n">va</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">folds</span><span class="p">):</span>
     <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">METHODS</span><span class="p">:</span>
         <span class="n">e</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">fit_bins</span><span class="p">(</span><span class="n">y_train</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span> <span class="n">m</span><span class="p">);</span> <span class="n">btr</span><span class="p">,</span> <span class="n">bva</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">apply_bins</span><span class="p">(</span><span class="n">y_train</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span> <span class="n">e</span><span class="p">),</span> <span class="n">d2</span><span class="o">.</span><span class="n">apply_bins</span><span class="p">(</span><span class="n">y_train</span><span class="p">[</span><span class="n">va</span><span class="p">],</span> <span class="n">e</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"All 20"</span><span class="p">,</span> <span class="n">d2</span><span class="o">.</span><span class="n">make_preprocessor</span><span class="p">()),</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"Selected </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">SELECTED</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">d2</span><span class="o">.</span><span class="n">make_preprocessor</span><span class="p">(</span><span class="o">**</span><span class="n">sub</span><span class="p">))]:</span>
-            <span class="n">p</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">tr</span><span class="p">])</span>
-            <span class="n">clf</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">3000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">tr</span><span class="p">]),</span> <span class="n">btr</span><span class="p">)</span>
-            <span class="n">pred</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">va</span><span class="p">]))</span>
+        <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">select</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"All 20"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"In-fold selection"</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">)]:</span>
+            <span class="n">pipe</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">make_model_pipeline</span><span class="p">(</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">3000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">SEED</span><span class="p">),</span> <span class="n">select</span><span class="o">=</span><span class="n">select</span><span class="p">,</span>
+                                          <span class="n">top_k</span><span class="o">=</span><span class="n">TOP_K</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="n">C_L1</span><span class="p">)</span>
+            <span class="n">pipe</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span> <span class="n">btr</span><span class="p">)</span>
+            <span class="n">pred</span> <span class="o">=</span> <span class="n">pipe</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">va</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">select</span><span class="p">:</span>
+                <span class="n">chosen</span> <span class="o">=</span> <span class="n">pipe</span><span class="o">.</span><span class="n">named_steps</span><span class="p">[</span><span class="s2">"select"</span><span class="p">]</span><span class="o">.</span><span class="n">selected_variables_</span>
+                <span class="n">infold_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"fold"</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"binning"</span><span class="p">:</span> <span class="n">m</span><span class="p">,</span> <span class="s2">"n_selected"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">chosen</span><span class="p">),</span>
+                                    <span class="s2">"selected"</span><span class="p">:</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chosen</span><span class="p">)})</span>
             <span class="n">check_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"fold"</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"Binning"</span><span class="p">:</span> <span class="n">METHODS</span><span class="p">[</span><span class="n">m</span><span class="p">],</span> <span class="s2">"Features"</span><span class="p">:</span> <span class="n">label</span><span class="p">,</span>
                                <span class="s2">"Macro-F1"</span><span class="p">:</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">bva</span><span class="p">,</span> <span class="n">pred</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s2">"macro"</span><span class="p">),</span>
                                <span class="s2">"Balanced accuracy"</span><span class="p">:</span> <span class="n">balanced_accuracy_score</span><span class="p">(</span><span class="n">bva</span><span class="p">,</span> <span class="n">pred</span><span class="p">),</span>
@@ -10398,8 +10455,13 @@ Training counts Low / Medium / High: [14324, 2, 1]
                                <span class="s2">"MAE (bins)"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">bva</span> <span class="o">-</span> <span class="n">pred</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()})</span>
 <span class="n">chk</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">check_rows</span><span class="p">)</span>
 <span class="n">chk</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"sanity_check_logistic.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">infold</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">infold_rows</span><span class="p">);</span> <span class="n">infold</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"infold_selection_by_fold.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">res</span> <span class="o">=</span> <span class="n">chk</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"Binning"</span><span class="p">,</span> <span class="s2">"Features"</span><span class="p">])[[</span><span class="s2">"Macro-F1"</span><span class="p">,</span> <span class="s2">"Balanced accuracy"</span><span class="p">,</span> <span class="s2">"QWK"</span><span class="p">,</span> <span class="s2">"MAE (bins)"</span><span class="p">]]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"std"</span><span class="p">])</span>
 <span class="n">display</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"In-fold selection kept </span><span class="si">{</span><span class="n">infold</span><span class="o">.</span><span class="n">n_selected</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">infold</span><span class="o">.</span><span class="n">n_selected</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">}</span><span class="s2"> variables per fold "</span>
+      <span class="sa">f</span><span class="s2">"(mean </span><span class="si">{</span><span class="n">infold</span><span class="o">.</span><span class="n">n_selected</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">); runtime </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="n">dropped_counts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="n">v</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">infold</span><span class="o">.</span><span class="n">selected</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">d2</span><span class="o">.</span><span class="n">PREDICTORS</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">", "</span><span class="p">)])</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Variables dropped inside folds (out of 20 fold×binning fits):"</span><span class="p">,</span> <span class="n">dropped_counts</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -10479,15 +10541,15 @@ Training counts Low / Medium / High: [14324, 2, 1]
 <td>0.008</td>
 </tr>
 <tr>
-<th>Selected 15</th>
-<td>0.562</td>
-<td>0.008</td>
-<td>0.567</td>
-<td>0.009</td>
-<td>0.521</td>
-<td>0.012</td>
-<td>0.508</td>
+<th>In-fold selection</th>
+<td>0.563</td>
 <td>0.011</td>
+<td>0.567</td>
+<td>0.011</td>
+<td>0.522</td>
+<td>0.014</td>
+<td>0.507</td>
+<td>0.013</td>
 </tr>
 <tr>
 <th rowspan="2" valign="top">log1p + K-means</th>
@@ -10502,36 +10564,45 @@ Training counts Low / Medium / High: [14324, 2, 1]
 <td>0.009</td>
 </tr>
 <tr>
-<th>Selected 15</th>
-<td>0.559</td>
-<td>0.012</td>
-<td>0.544</td>
+<th>In-fold selection</th>
+<td>0.560</td>
 <td>0.011</td>
-<td>0.511</td>
-<td>0.014</td>
-<td>0.416</td>
+<td>0.545</td>
 <td>0.010</td>
+<td>0.511</td>
+<td>0.013</td>
+<td>0.415</td>
+<td>0.009</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>In-fold selection kept 15–17 variables per fold (mean 16.1); runtime 15 s
+Variables dropped inside folds (out of 20 fold×binning fits): {'STRKDX': 20, 'EMPHDX': 20, 'MARRY22X': 13, 'CHDDX': 12, 'REGION22': 11, 'FAMINC22': 1}
+</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c7c501d">
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09aab7e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Sanity check.</strong> With logistic regression in the 10 CV folds, the 15-variable subset performs the same as all 20 variables: macro-F1 0.562 vs 0.562 (equal frequency) and 0.559 vs 0.564 (K-means), with QWK about 0.52 for all four. Dropping 25% of the variables costs at most 0.005 macro-F1, within one standard deviation (about 0.01). K-means bins give a lower MAE on bin indices (0.41 vs 0.51) but lower balanced accuracy (0.549 vs 0.565) because of their uneven classes. The fair comparison of binning methods is a Stage 3 task with five algorithms. <strong>Both workflows (all 20 and selected 15) are kept for Stage 3.</strong></p>
+<p><strong>Sanity check (selection refitted inside every fold).</strong> With logistic regression in the 10 CV folds, in-fold feature selection performs the same as using all 20 variables: macro-F1 0.563 vs 0.562 (equal frequency) and 0.560 vs 0.564 (K-means), with QWK about 0.51–0.52 for all four. The differences are within one standard deviation (about 0.01). Inside the folds, the selector kept 15–17 variables (mean 16.1). Stroke and emphysema were dropped in all 20 fold×binning fits; marital status, coronary heart disease and region in about half; income once. So the in-fold subsets closely match the stable subset from 13.2. K-means bins give a lower MAE on bin indices (0.41 vs 0.51) but lower balanced accuracy (0.545–0.549 vs 0.565–0.567), because of their uneven classes. The fair comparison of binning methods is a Stage 3 task with five algorithms.</p>
+<p><strong>For Stage 3:</strong> evaluate the selected-feature workflow with <code>d2.make_model_pipeline(model, select="union")</code>, so that selection is refitted in each training fold. Use <code>select=None</code> for the all-feature workflow. The stable 15-variable subset (<code>selected_features.csv</code>) is used only for the final model fitted on the full training set before the hold-out test.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=64ecda7b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d57f54f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10541,7 +10612,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2832b155">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5dea6aa1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10549,13 +10620,16 @@ Training counts Low / Medium / High: [14324, 2, 1]
 <div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">pre_sel</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">make_preprocessor</span><span class="p">(</span><span class="o">**</span><span class="n">sub</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">sub</span> <span class="o">=</span> <span class="p">{</span><span class="n">g</span><span class="p">:</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cols</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">SELECTED</span><span class="p">]</span> <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">cols</span> <span class="ow">in</span>
+       <span class="p">{</span><span class="s2">"numeric"</span><span class="p">:</span> <span class="n">d2</span><span class="o">.</span><span class="n">NUMERIC</span><span class="p">,</span> <span class="s2">"ordinal"</span><span class="p">:</span> <span class="n">d2</span><span class="o">.</span><span class="n">ORDINAL</span><span class="p">,</span> <span class="s2">"nominal"</span><span class="p">:</span> <span class="n">d2</span><span class="o">.</span><span class="n">NOMINAL</span><span class="p">,</span> <span class="s2">"binary"</span><span class="p">:</span> <span class="n">d2</span><span class="o">.</span><span class="n">BINARY</span><span class="p">}</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="n">pre_sel</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">make_preprocessor</span><span class="p">(</span><span class="o">**</span><span class="n">sub</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>   <span class="c1"># stable subset: for the single final model before the test set</span>
 <span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">pre_sel</span><span class="p">,</span> <span class="n">OUT</span> <span class="o">/</span> <span class="s2">"preprocessor_selected_features.joblib"</span><span class="p">)</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">SELECTED</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"selected_variable"</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"selected_features.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">final_edges</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"edge_low_med"</span><span class="p">,</span> <span class="s2">"edge_med_high"</span><span class="p">])</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"final_bin_edges.csv"</span><span class="p">)</span>
 <span class="n">clean_out</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="n">d2</span><span class="o">.</span><span class="n">ID</span><span class="p">,</span> <span class="n">d2</span><span class="o">.</span><span class="n">TARGET</span><span class="p">]</span> <span class="o">+</span> <span class="n">d2</span><span class="o">.</span><span class="n">PREDICTORS</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">clean_out</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"meps2022_adults_clean.csv.gz"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Saved:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">OUT</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_file</span><span class="p">())))</span>
+<span class="n">clean_out</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">LOCAL</span> <span class="o">/</span> <span class="s2">"meps2022_adults_clean.csv.gz"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Saved (shareable, aggregate only):"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">OUT</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_file</span><span class="p">())))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Saved locally, NOT for the repository (person-level):"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">LOCAL</span><span class="o">.</span><span class="n">iterdir</span><span class="p">())))</span>
 </pre></div>
 </div>
 </div>
@@ -10568,14 +10642,15 @@ Training counts Low / Medium / High: [14324, 2, 1]
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Saved: bin_edges_by_fold.csv, class_distribution.csv, cv_folds.csv.gz, excluded_leakage_columns.csv, final_bin_edges.csv, meps2022_adults_clean.csv.gz, mutual_information_by_fold.csv, preprocessor_all_features.joblib, preprocessor_selected_features.joblib, sanity_check_logistic.csv, selected_features.csv, selection_by_fold.csv, selection_frequency.csv, train_test_split.csv
+<pre>Saved (shareable, aggregate only): bin_edges_by_fold.csv, class_distribution.csv, cv_folds.csv.gz, excluded_leakage_columns.csv, final_bin_edges.csv, infold_selection_by_fold.csv, mutual_information_by_fold.csv, preprocessor_all_features.joblib, preprocessor_selected_features.joblib, sanity_check_logistic.csv, selected_features.csv, selection_by_fold.csv, selection_frequency.csv
+Saved locally, NOT for the repository (person-level): meps2022_adults_clean.csv.gz, train_test_split.csv
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ddbd0f20">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a27a4f74">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10586,7 +10661,7 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12a3c008">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3864ea3f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10630,28 +10705,29 @@ Training counts Low / Medium / High: [14324, 2, 1]
 </tr>
 <tr>
 <td>Feature selection</td>
-<td>MI (top 10) + L1 logistic (C = 0.01) in 10 folds; Jaccard 0.91–0.96</td>
+<td>MI (top 10) + L1 logistic (C = 0.01), refitted inside each of the 10 training folds as a pipeline step; Jaccard 0.91–0.96</td>
 </tr>
 <tr>
-<td>Selected</td>
-<td>15 of 20: age, arthritis, high BP, insurance, physical health, diabetes, race/ethnicity, income, employment, cancer, education, mental health, asthma, sex, poverty category</td>
+<td>Stable subset</td>
+<td>15 of 20 (≥ 80% of folds): age, arthritis, high BP, insurance, physical health, diabetes, race/ethnicity, income, employment, cancer, education, mental health, asthma, sex, poverty category</td>
 </tr>
 <tr>
 <td>Check</td>
-<td>Logistic regression macro-F1: 0.562 (all) vs 0.562 (selected), equal-frequency bins</td>
+<td>Logistic regression macro-F1: 0.562 (all 20) vs 0.563 (in-fold selection, 15–17 variables per fold), equal-frequency bins</td>
 </tr>
 </tbody>
 </table>
 <h3 id="Written-summary-for-the-group-report-(D2)">Written summary for the group report (D2)<a class="anchor-link" href="#Written-summary-for-the-group-report-(D2)">¶</a></h3><p>D2 uses the 2022 Medical Expenditure Panel Survey (AHRQ), a real national household survey, restricted to 17,909 adults. The target is total 2022 health care expenditure (<code>TOTEXP22</code>), which is extremely right-skewed (skewness 17.4; 14.5% of adults spent nothing; the top 5% account for 44.7% of spending). Twenty demographic, socio-economic, insurance and health-status predictors were defined, and 291 expenditure, payment and utilisation variables were excluded because they make up the target. Data quality was high: there were no duplicates, MEPS reserved codes were converted to missing values (0.55% of cells), and these were imputed with the median or mode inside a scikit-learn pipeline fitted only on training data. High-cost outliers were retained because they are genuine and define the High class. An 80/20 stratified hold-out set and repeated stratified 5 × 2-fold cross-validation were fixed before any fitted step.</p>
 <p>The target was discretised into three ordered classes with two strategies, both learned inside each training fold. Equal-width binning was rejected because it placed 99.98% of adults in one class. Equal-frequency binning (cuts at about $764 and $5,077) gives balanced classes but arbitrary boundaries. K-means on log(1 + expenditure) (cuts at about $25 and $2,474) recovers the natural structure of non-users, moderate users and high users, explains more variance on the log scale (η² = 0.92 vs 0.72) and gives a moderate imbalance of 3.15 : 1. Both binnings lose most of the dollar-scale information about extreme costs (η² ≤ 0.19), which motivates comparing them with the continuous target in Stage 3.</p>
-<p>Feature selection combined a filter (mutual information) and an embedded method (L1-regularised multinomial logistic regression), both refitted in all ten folds. Selection was highly stable (mean Jaccard 0.91–0.96). Fifteen variables were kept; age, chronic conditions (arthritis, hypertension, diabetes, cancer), self-rated physical health and insurance coverage were the most consistent predictors. Marital status, region, stroke, emphysema and coronary heart disease were dropped. A logistic-regression check showed no loss of performance with the subset (macro-F1 0.562 for both), so both the all-feature and selected-feature workflows are carried into Stage 3.</p>
+<p>Feature selection combined a filter (mutual information) and an embedded method (L1-regularised multinomial logistic regression). To avoid selection leakage, selection is a step inside the model pipeline and is refitted on the training part of every fold, so validation data never influences which variables are used. Selection was highly stable across folds (mean Jaccard 0.91–0.96), and fifteen variables were chosen in at least 80% of folds; age, chronic conditions (arthritis, hypertension, diabetes, cancer), self-rated physical health and insurance coverage were the most consistent predictors. Marital status, region, stroke, emphysema and coronary heart disease were dropped. A logistic-regression check showed no loss of performance with in-fold selection (macro-F1 0.563 vs 0.562 with all 20), so both the all-feature and selected-feature workflows are carried into Stage 3. Stage 3 will also model <code>TOTEXP22</code> as a continuous target (on the log scale) and map the predictions to the same bins, to measure what binning gains or loses.</p>
 <h3 id="Limitations">Limitations<a class="anchor-link" href="#Limitations">¶</a></h3><ul>
 <li>MEPS survey weights (<code>PERWT22F</code>) are not used, so results describe the sample, not the US population.</li>
 <li>US data; costs and insurance patterns differ from Ghana.</li>
 <li>Diagnoses are self-reported, and age is top-coded at 85.</li>
 <li>C for the L1 model was chosen on a single fold.</li>
 </ul>
-<h3 id="Outputs-saved-in-d2_results/-for-Stage-3">Outputs saved in <code>d2_results/</code> for Stage 3<a class="anchor-link" href="#Outputs-saved-in-d2_results/-for-Stage-3">¶</a></h3><p>Cleaned adult data, the train/test split and CV folds, the bin edges per fold and final edges, class distributions, the selection results per fold, selection frequencies, the final feature list, both fitted preprocessors (<code>.joblib</code>), the leakage exclusion list and all figures. The reusable code is in <code>d2_pipeline.py</code>.</p>
+<h3 id="Outputs-for-Stage-3">Outputs for Stage 3<a class="anchor-link" href="#Outputs-for-Stage-3">¶</a></h3><p><strong><code>d2_results/</code> (shareable, no person-level records):</strong> the CV fold indices, the bin edges per fold and final edges, class distributions, the selection results per fold (stability and in-fold), selection frequencies, the stable feature list, both fitted preprocessors (<code>.joblib</code>), the leakage exclusion list and all figures. The reusable code, including the in-fold selector and <code>make_model_pipeline</code>, is in <code>d2_pipeline.py</code>.</p>
+<p><strong><code>d2_local_data/</code> (not shared):</strong> the cleaned person-level MEPS extract and the ID-based train/test split. MEPS public-use files are de-identified, but AHRQ's data-use terms forbid attempts to identify individuals, and the source file is freely available from AHRQ. So person-level records are not copied into the group repository; re-running the notebook recreates them.</p>
 <p><strong>AI-use declaration:</strong> The code and text of this notebook were drafted with the assistance of Claude (Anthropic), an AI assistant.</p>
 </div>
 </div>
