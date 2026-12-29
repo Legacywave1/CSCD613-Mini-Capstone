@@ -1,0 +1,6 @@
+# UCI source, partial downloads and locally generated row-level data
+*.zip
+*.part
+WinnipegDataset.txt
+*.npz
+/d4_stage2/
