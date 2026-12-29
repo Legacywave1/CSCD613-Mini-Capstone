@@ -1,31 +1,158 @@
-# D4 — Winnipeg crop mapping
+# D4 — Crop type classification near Winnipeg
+
+**CSCD 613, Agriculture**
 
 - **Owner** @smorttey (Member 4)
 - **Reviewer** Member 5
-- **Stage 2** Ready for a reviewer to rerun [D4_Stage2.ipynb](D4_Stage2.ipynb).
 
-## Source and target
+The task is to identify seven crops from radar and optical measurements taken near Winnipeg, Canada. Cleaning left **325,770 observations and 174 predictors**. The notebook selects 20 predictors separately in each training fold. Ten appeared in all ten splits.
 
-[Crop mapping using fused optical-radar data set](https://archive.ics.uci.edu/dataset/525/crop), UCI Machine Learning Repository (2020), [DOI 10.24432/C5G89D](https://doi.org/10.24432/C5G89D), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-The target `label` identifies Corn, Peas, Canola, Soybeans, Oats, Wheat or Broadleaf. The source has 325,834 rows, 98 radar features and 76 optical features. Cleaning sets aside both rows in 32 pairs with identical predictors and conflicting crop labels. All 174 predictors remain available for the 325,770 cleaned observations.
+[Open the notebook](D4_Stage2.ipynb) · [Feature stability](results/D4_Feature_Stability.csv) · [Imbalance comparison](results/D4_Imbalance_Comparison.csv)
 
 ## Run in Colab or Jupyter
 
-1. Download the notebook from the branch under review and upload it to [Colab](https://colab.research.google.com/), or open it in Jupyter with `D4/` as the working directory. Allow roughly 2 GB of free disk space and at least 4 GB of RAM for a local run.
-2. Use a fresh Python kernel. The recorded run used Python 3.12.14, NumPy 2.3.5, pandas 2.2.3, SciPy 1.16.3, scikit-learn 1.7.2, Matplotlib 3.10.7 and psutil 7.1.3. The first code cell includes an optional installation command. Restart the kernel after installing packages.
-3. Run all cells from the top. The notebook downloads and verifies the UCI ZIP. For offline use, place the [original ZIP](https://archive.ics.uci.edu/static/public/525/crop+mapping+using+fused+optical+radar+data+set.zip) in the working directory without renaming it.
-4. The first six code cells recreate `d4_stage2/crop_clean_174.npz` with unscaled predictors, labels and zero-based source row IDs. Use this file for subsequent modelling. Keep `crop_ready.npz` as the earlier 20-feature reference only.
-5. Check sections 9–12 against the two aggregate reports below. Each run writes local files under `d4_stage2/`. Keep row-level files, split indices and downloaded data out of Git.
+1. Download [D4_Stage2.ipynb](D4_Stage2.ipynb) and upload it to [Colab](https://colab.research.google.com/), or open it in Jupyter with `D4/` as the working directory. Allow roughly 2 GB of free disk space and 4 GB of RAM.
+2. Start a fresh Python kernel. The first code cell includes an optional installation command. If you use it, restart the kernel before running the notebook.
+3. Run all cells in order. The notebook downloads the UCI data automatically. For offline use, put the [original ZIP](https://archive.ics.uci.edu/static/public/525/crop+mapping+using+fused+optical+radar+data+set.zip) in the working directory without renaming it.
+4. The first six code cells recreate the cleaned, unscaled data. Continue through sections 9–12 for repeated validation, feature stability, distribution checks and resource measurements.
 
-## Stage 2 checks
+The recorded run used Python 3.12.14, NumPy 2.3.5, pandas 2.2.3, SciPy 1.16.3, scikit-learn 1.7.2, Matplotlib 3.10.7 and psutil 7.1.3.
 
-The original split reserved 65,154 rows. Earlier holdout scores are preliminary because they were already used to compare weighting methods. Stage 2 uses the other 260,616 rows for five stratified folds repeated twice with seed 42.
+## Preprocessing procedure
 
-Each fold fits its own scaler, correlations, ANOVA and weighted Random Forest rankings on the training portion. The selector retains 20 predictors, skipping a candidate when its absolute correlation with a retained feature reaches 0.95. The three diagnostic fits use the same selected features and validation rows. SMOTE creates synthetic observations only in the training portion.
+### 1. Download and verify the dataset
 
-- [Feature stability](results/D4_Feature_Stability.csv) lists all 174 predictors. Ten appeared in all ten splits. The selection counts sum to 200.
-- [Imbalance comparison](results/D4_Imbalance_Comparison.csv) gives means and sample standard deviations as proportions. The table shows the means as percentages.
+The [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/525/crop) provides *Crop mapping using fused optical-radar data set* (2020), [DOI 10.24432/C5G89D](https://doi.org/10.24432/C5G89D), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The notebook checks the ZIP file’s SHA-256 digest against the original download and reads `WinnipegDataset.txt` directly from the archive.
+
+### 2. Inspect the records and sensors
+
+Pandas confirmed 325,834 records and 175 columns. The predictors comprise 98 UAVSAR radar measurements and 76 RapidEye optical measurements from two acquisition dates.
+
+| Sensor | Acquisition date | Feature IDs | Count |
+| --- | --- | --- | ---: |
+| Radar | 5 July 2012 | f1–f49 | 49 |
+| Radar | 14 July 2012 | f50–f98 | 49 |
+| Optical | 5 July 2012 | f99–f136 | 38 |
+| Optical | 14 July 2012 | f137–f174 | 38 |
+
+### 3. Identify the crop label
+
+The target column `label` uses codes 1–7 for the crops listed in step 7. The codes are categories with no numerical order. Only `f1` through `f174` enter the predictor matrix. Source row IDs support traceability and never enter the model.
+
+### 4. Clean the data and resolve conflicting labels
+
+- **Missing and invalid values.** The audit found no missing or infinite values, invalid crop codes or duplicate complete rows. On both dates, the normalised difference vegetation index (NDVI) agreed with the calculation from red and near-infrared bands within 0.0001.
+- **Conflicting labels.** In 32 pairs, all 174 predictors matched but the crop labels differed. The conflicts involved Soybeans and Oats (25 pairs), Corn and Broadleaf (5), and Canola and Wheat (2). With no field records to resolve them, the notebook excluded both rows of each pair and logged the 64 source positions locally.
+- **Extreme values.** All 61 readings with an absolute enhanced vegetation index (EVI) above 10 came from Canola. The threshold flagged unusual readings without establishing a measurement error. Removing them would have affected one crop disproportionately. The analysis retained them and recorded the flags. No fold selected the affected feature, `f145`.
+
+Section 10 of the notebook summarises all 174 predictors and shows histograms and boxplots for representative radar and optical measurements.
+
+### 5. Plot the seven crop classes
+
+Wheat accounts for 26.11% of the cleaned observations. Peas and Broadleaf together account for only 1.45%. Orange bars identify crops with less than 2% of the total.
+
+![Cleaned crop counts range from 85,072 Wheat records to 1,138 Broadleaf records. Exact counts appear in step 7.](results/D4_Class_Distribution.png)
+
+### 6. Measure the class imbalance
+
+Wheat outnumbered Broadleaf by 85,072 to 1,138, a ratio of **74.76 to 1**. Inverse-frequency weighting gives every crop equal total training weight while keeping all observations. Step 13 compares this approach with an unweighted baseline and multiclass SMOTE.
+
+### 7. Split the data and calculate training weights
+
+A stratified split with seed 42 assigned 80% of the cleaned records to training and 20% to the holdout. Each class weight equals the training total divided by seven times that crop’s training count. The table gives the original split. Stage 2 recalculates the weights within each training fold.
+
+| Code | Crop | Raw | Clean | Training | Holdout | Weight |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | Corn | 39,162 | 39,157 | 31,326 | 7,831 | 1.188 |
+| 2 | Peas | 3,598 | 3,598 | 2,878 | 720 | 12.936 |
+| 3 | Canola | 75,673 | 75,671 | 60,537 | 15,134 | 0.615 |
+| 4 | Soybeans | 74,067 | 74,042 | 59,234 | 14,808 | 0.629 |
+| 5 | Oats | 47,117 | 47,092 | 37,674 | 9,418 | 0.988 |
+| 6 | Wheat | 85,074 | 85,072 | 68,057 | 17,015 | 0.547 |
+| 7 | Broadleaf | 1,143 | 1,138 | 910 | 228 | 40.913 |
+|  | Total | 325,834 | 325,770 | 260,616 | 65,154 | — |
+
+**Stage 2 validation.** The notebook uses only the 260,616 training records for five stratified folds repeated twice with seed 42. Each record appears in validation once per repeat. The notebook repeats steps 8–12 inside each fold, fitting every transformation and ranking on the training portion alone. The figures in those steps describe the original training split for reference.
+
+### 8. Check for correlated predictors
+
+The notebook calculated Pearson’s correlation coefficient for every distinct pair of predictors. It flagged pairs with an absolute correlation of at least 0.95.
+
+| Sensor combination | Pairs tested | Pairs flagged | Largest absolute correlation |
+| --- | ---: | ---: | ---: |
+| Radar and radar | 4,753 | 81 | 1.0000 |
+| Optical and optical | 2,850 | 36 | 1.0000 |
+| Radar and optical | 7,448 | 0 | 0.7306 |
+| Total | 15,051 | 117 | — |
+
+All 117 flagged pairs came from within a sensor family. The strongest cross-sensor pair was `f15` and `f121`, both from 5 July, with a correlation of −0.731.
+
+### 9. Standardise the predictors
+
+The mean blue-band value was 0.00538 on 5 July and 6,154.98 on 14 July. To handle these different scales, `StandardScaler` estimated each predictor’s mean and standard deviation in training batches. The notebook subtracted the training mean from each value and divided by the training standard deviation. It checked for means near zero and standard deviations near one, then applied the same fitted parameters to the validation rows.
+
+### 10. Rank predictors with the ANOVA F-test
+
+The one-way analysis of variance (ANOVA) F-test compares variation between crop means with variation within crops. Scikit-learn’s `f_classif` scored all training rows in blocks of 16 predictors. A higher F-statistic indicates stronger separation of crop means for that predictor.
+
+### 11. Estimate Random Forest feature importance
+
+A class-weighted Random Forest ranked predictors by their average reduction in node impurity. It used 96 trees, a maximum depth of 18 and at least two observations per leaf. Each tree drew a bootstrap sample equal to 25% of the training set.
+
+| Ranking method | 1st | 2nd | 3rd | 4th | 5th |
+| --- | --- | --- | --- | --- | --- |
+| ANOVA F-test | f102 | f89 | f95 | f100 | f140 |
+| Random Forest | f52 | f102 | f94 | f90 | f76 |
+
+The 5 July red-edge band (`f102`) ranked first in ANOVA and second in the forest. The radar measurement `f52` ranked first in the forest and 25th in ANOVA.
+
+### 12. Select 20 predictors and check stability
+
+The notebook averaged the two ranks, breaking ties by forest rank and then column number. It skipped any candidate with an absolute correlation of 0.95 or more with an already selected predictor. For example, `f90` ranked fourth in the forest but correlated at 0.970 with the higher-ranked `f89`, so the procedure kept `f89`.
+
+The preset limit of 20 reduced 32-bit predictor storage by 88.5%, from 216.2 MiB to 24.9 MiB. The original reference set contained 14 radar and 6 optical features, with a maximum absolute correlation of 0.948.
+
+<details>
+<summary>View the 20 reference predictors and their ranks</summary>
+
+Lower ranks indicate stronger performance. Tied scores receive their average rank. The reference list does not determine the features used in validation.
+
+| ID | Measurement | Sensor | Date | ANOVA rank | Forest rank | Mean rank |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| f102 | Redge | Optical | 5 Jul | 1 | 2 | 1.5 |
+| f89 | krogks | Radar | 14 Jul | 2 | 8 | 5 |
+| f140 | Redge | Optical | 14 Jul | 5 | 7 | 6 |
+| f138 | G | Optical | 14 Jul | 11 | 6 | 8.5 |
+| f94 | freevol | Radar | 14 Jul | 21 | 3 | 12 |
+| f52 | sigVV | Radar | 14 Jul | 25 | 1 | 13 |
+| f75 | l2 | Radar | 14 Jul | 17 | 14 | 15.5 |
+| f88 | paulgamma | Radar | 14 Jul | 23.5 | 10 | 16.75 |
+| f1 | sigHH | Radar | 5 Jul | 10 | 25 | 17.5 |
+| f25 | l1 | Radar | 5 Jul | 22 | 21 | 21.5 |
+| f27 | l3 | Radar | 5 Jul | 33 | 11 | 22 |
+| f74 | l1 | Radar | 14 Jul | 27 | 20 | 23.5 |
+| f40 | krogks | Radar | 5 Jul | 7 | 40 | 23.5 |
+| f50 | sigHH | Radar | 14 Jul | 14 | 39 | 26.5 |
+| f129 | MeanPC2 | Optical | 5 Jul | 31 | 23 | 27 |
+| f4 | sigRR | Radar | 5 Jul | 26 | 33 | 29.5 |
+| f64 | Rvv | Radar | 14 Jul | 51 | 9 | 30 |
+| f113 | NDVIre | Optical | 5 Jul | 45 | 17 | 31 |
+| f3 | sigVV | Radar | 5 Jul | 34 | 49 | 41.5 |
+| f157 | TVI | Optical | 14 Jul | 55 | 30 | 42.5 |
+
+</details>
+
+**Stability across ten splits.** The [feature stability table](results/D4_Feature_Stability.csv) covers all 174 candidates. Across 200 selections, 34 distinct predictors appeared. Four optical features (`f102`, `f140`, `f138`, `f129`) and six radar features (`f1`, `f52`, `f40`, `f25`, `f64`, `f4`) appeared in every split.
+
+The sensors helped distinguish different crops. The median 5 July red-edge value was 0.192 for Canola and 0.097 for Wheat. Corn and Wheat had nearly identical red-edge medians (0.098 and 0.097), while their median 14 July VV radar returns differed (−12.657 and −20.648).
+
+## Evaluation and outputs
+
+### 13. Compare imbalance treatments
+
+**Stage 2 repeated validation.** Each split used the same validation rows and the same 20 selected predictors for all three treatments. The final classifiers were 64-tree forests. Multiclass SMOTE interpolated between same-class neighbours only in the training portion, bringing each class up to the majority count. Validation records kept their original distribution.
+
+The [imbalance comparison](results/D4_Imbalance_Comparison.csv) reports means and sample standard deviations as proportions. The table shows mean percentages across ten splits. Macro F1 averages the seven class F1 scores equally. Balanced accuracy averages the seven recalls. Recall measures the share of a crop’s records that the model identified correctly.
 
 | Final forest fit | Macro F1 | Balanced accuracy | Peas recall | Broadleaf recall |
 |---|---:|---:|---:|---:|
@@ -33,14 +160,51 @@ Each fold fits its own scaler, correlations, ANOVA and weighted Random Forest ra
 | Class weighting | 98.30% | 98.46% | 99.22% | 95.05% |
 | Multiclass SMOTE | 97.75% | 99.06% | 99.72% | 99.07% |
 
-SMOTE gave the highest recall for both rare crops. The unweighted fit gave the highest macro F1. No field IDs or coordinates are available, so neighbouring pixels may occur in both training and validation sets. These results may overestimate performance on unseen farms.
+SMOTE raised Broadleaf recall by 4.07 percentage points over the unweighted baseline. The unweighted forest achieved the highest macro F1. The choice depends on how costly it is to miss the rarer crops.
 
-## Progress
+<details>
+<summary>Preliminary Stage 1 holdout results</summary>
 
-- [x] Confirm dataset and target
-- [x] Audit cleaning and leakage, document imbalance where relevant
-- [x] Compare feature selection methods and report stability
-- [ ] Tune five models and compare all versus selected features
-- [ ] Report required metrics, statistical comparisons and model explanation
-- [ ] Supply report section and slides
-- [ ] Reviewer reran the notebook and checked outputs
+Two 64-tree forests used the same 20 reference predictors and 65,154 holdout rows. Only the final training weights differed. These scores are preliminary because the holdout already informed a comparison.
+
+| Measure | Unweighted | Weighted |
+| --- | ---: | ---: |
+| Macro F1 | 98.57% | 98.37% |
+| Balanced accuracy | 98.55% | 98.48% |
+| Peas recall | 99.44% | 100.00% |
+| Broadleaf recall | 95.18% | 93.86% |
+
+Weighting identified four more Peas observations (720 versus 716) and three fewer Broadleaf observations (214 versus 217). Both overall scores fell slightly.
+
+</details>
+
+**Spatial limitation.** UCI provides no field IDs or coordinates. Nearby pixels from one field may occur in both training and validation sets, so these estimates may be optimistic for unseen farms. When field identifiers become available, keep whole fields together during splitting.
+
+### 14. Measure processing time and memory
+
+The notebook processed 56,695,116 predictor values in 17 chunks of up to 20,000 rows. It used a disk-backed matrix, incremental scaling and 32-bit training arrays. Python timed each stage and `psutil` sampled resident memory every 50 milliseconds.
+
+| Measurement | Stage 1 reference | Stage 2 rerun |
+|---|---:|---:|
+| Timed work with a cached ZIP | 32.03 s | 148.97 s |
+| Peak sampled process memory | 1,322.8 MiB | 1,901.8 MiB |
+| One 64-bit predictor chunk | 26.6 MiB | 26.6 MiB |
+| Parallel workers | 4 | 10 |
+
+Stage 1 spent 20.01 seconds (62.5%) ranking predictors with the forest. Stage 2 included the full cleaned export and ten validation splits. Repeated selection took 76.23 seconds and the three imbalance treatments together took 50.47 seconds. The runs performed different work.
+
+Timing excludes the download, imports and charts. Memory includes mapped pages and temporary arrays. Short spikes can fall between samples. Forest training still requires the training matrix in memory. Larger surveys could use Dask or PySpark to process regional partitions.
+
+### 15. Export and verify the results
+
+Each run writes to `d4_stage2/` in the working directory. The notebook reloads both data archives and checks the saved arrays against their in-memory values.
+
+| Local output | Purpose |
+|---|---|
+| `crop_clean_174.npz` | **Starting point for subsequent modelling.** All 325,770 rows with unscaled predictors, labels, feature IDs and zero-based source row IDs. |
+| `outer_split.npz` and `fold_membership.npz` | Recreate the original split and both rounds of validation. |
+| `crop_ready.npz` | Earlier 20-feature reference with scaled arrays, labels, row positions, weights and scaling parameters. |
+| `D4_Predictor_Summary.csv` and `resource_profile.csv` | Inspect distributions and per-stage processing costs. |
+| `D4_Fold_Features.csv` and `D4_Fold_Scores.csv` | Verify the 20 selections per split and the 30 diagnostic fits. |
+
+Keep downloaded data, row-level exports and split indices out of Git. The next stage will compare five models on all versus selected predictors, with feature selection repeated inside each training fold.
