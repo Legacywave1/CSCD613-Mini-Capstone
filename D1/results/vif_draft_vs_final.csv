@@ -1,0 +1,12 @@
+,VIF_draft,VIF_final
+Yield_lag1,70.87,1.18
+Yield_lag2,94.3,
+Yield_roll3_mean,236.49,
+Yield_roll3_std,1.16,1.16
+Area_lag1,1.6,
+Production_lag1,1.63,
+Year,1.0,1.0
+Year_sin,1.01,
+Yield_trend,,1.02
+log_Area_lag1,,1.01
+Area_growth,,1.01

@@ -1,0 +1,9 @@
+feature,filter_pass,permutation_pass,selected
+Area,10,10,10
+Area_growth,0,3,3
+Item,10,10,10
+Year,0,0,0
+Yield_lag1,10,10,10
+Yield_roll3_std,10,10,10
+Yield_trend,0,10,10
+log_Area_lag1,0,10,10
