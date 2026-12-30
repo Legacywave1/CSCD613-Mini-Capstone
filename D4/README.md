@@ -1,15 +1,16 @@
-# D4 — Crop type classification near Winnipeg
+# D4 · Classifying crops near Winnipeg
 
-**CSCD 613, Agriculture**
+[Project overview](../README.md) · [Task checklist](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962000) · [Stage 2 notebook](D4_Stage2.ipynb) · [Open in Colab](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D4/D4_Stage2.ipynb)
 
-- **Owner** @smorttey (Member 4)
-- **Reviewer** Member 5
+**Assigned to smorttey and EricYoung777** · Stages 3 and 4 due 31 December 2026 at 8:00 pm GMT
+
+Identify one of seven crops from radar and optical observations. Compare the full sensor set with a smaller subset and track the cost of processing a large dataset.
 
 The task is to identify seven crops from radar and optical measurements taken near Winnipeg, Canada. Cleaning left **325,770 observations and 174 predictors**. The notebook selects 20 predictors separately in each training fold. Ten appeared in all ten splits.
 
 [Open the notebook](D4_Stage2.ipynb) · [Preprocessing module](d4_pipeline.py) · [Feature stability](results/D4_Feature_Stability.csv) · [Imbalance comparison](results/D4_Imbalance_Comparison.csv)
 
-## Run in Colab or Jupyter
+## Stage 2 · Run in Colab or Jupyter
 
 1. Download [D4_Stage2.ipynb](D4_Stage2.ipynb) and upload it to [Colab](https://colab.research.google.com/), or open it in Jupyter with `D4/` as the working directory. Allow roughly 2 GB of free disk space and 4 GB of RAM.
 2. Start a fresh Python kernel. The first code cell includes an optional installation command. If you use it, restart the kernel before running the notebook.
@@ -57,6 +58,29 @@ For class weighting, set `class_weight="balanced"` on a classifier that supports
 For reproducible tie-breaking, set `n_jobs=1` on the final Random Forest classifier. With parallel prediction, the order in which the forest adds tree probabilities can change the winning class in a near tie. In the second fold of the first repeat, one such prediction changed macro F1 from 0.98633 to 0.98632.
 
 Run `python -m unittest -v test_d4_pipeline` from `D4/` for the [offline tests](test_d4_pipeline.py). They use synthetic data and require no download.
+
+## Stage 3 · Training plan
+
+Compare multinomial logistic regression, Gaussian Naive Bayes, decision tree, Random Forest and gradient boosting. Start with crop_clean_174.npz and the saved development splits. Repeat stratified five-fold validation twice. Refit scaling, ANOVA and forest selection in each training split. Compare 174 vs 20 predictors (10 configurations), then repeat with training-only multiclass SMOTE (20 total). Document how rare crops are sampled, hardware, batching, runtime and peak memory.
+
+Use matching outer folds and comparable tuning budgets. Fit preprocessing, selection and any resampling within training splits. Tune with inner validation, then score each outer validation fold once. Record seeds, search spaces, chosen settings, selected inputs, fit time and inference time.
+
+## Stage 4 · Evaluation plan
+
+Report macro-F1, weighted F1, balanced accuracy, MCC, Cohen’s kappa and one-vs-rest ROC-AUC. Include a seven-class report and confusion matrix. Discuss Peas and Broadleaf recall, spatial dependence and resource costs. The original holdout was examined previously. Disclose this and use the matched development folds for comparison.
+
+Report mean ± standard deviation and box or violin plots for fold scores. Rank the learners on a prespecified metric. Use Friedman with Nemenyi and a critical difference diagram, or Scott-Knott ESD. Use paired Wilcoxon tests for matched variants. Report effect sizes, p-values, Holm corrections where needed and limitations of dependent folds.
+
+Choose one model using predictive quality, stability, statistical evidence, cost and interpretability. Include a feature explanation plot and a short recommendation for the report.
+
+## Planned submissions
+
+| Stage | Notebook | Evidence to save |
+|---|---|---|
+| 3 | `D4_Stage3_Model_Training.ipynb` | `results/stage3/` with configuration, tuning and fold tables |
+| 4 | `D4_Stage4_Evaluation.ipynb` | `results/stage4/` with metrics, tests, figures and recommendation |
+
+Keep individual predictions and split identifiers local. Record versions and run order. Link both commits on the task card, then move it to **Under Review** after a clean rerun.
 
 ## Preprocessing procedure
 
