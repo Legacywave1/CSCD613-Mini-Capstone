@@ -1,0 +1,4 @@
+# Keep local encounter data and split indices out of results.
+cleaned_unscaled.csv
+splits.npz
+diabetic_data.csv
