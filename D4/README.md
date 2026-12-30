@@ -7,7 +7,7 @@
 
 The task is to identify seven crops from radar and optical measurements taken near Winnipeg, Canada. Cleaning left **325,770 observations and 174 predictors**. The notebook selects 20 predictors separately in each training fold. Ten appeared in all ten splits.
 
-[Open the notebook](D4_Stage2.ipynb) · [Feature stability](results/D4_Feature_Stability.csv) · [Imbalance comparison](results/D4_Imbalance_Comparison.csv)
+[Open the notebook](D4_Stage2.ipynb) · [Preprocessing module](d4_pipeline.py) · [Feature stability](results/D4_Feature_Stability.csv) · [Imbalance comparison](results/D4_Imbalance_Comparison.csv)
 
 ## Run in Colab or Jupyter
 
@@ -17,6 +17,46 @@ The task is to identify seven crops from radar and optical measurements taken ne
 4. The first six code cells recreate the cleaned, unscaled data. Continue through sections 9–12 for repeated validation, feature stability, distribution checks and resource measurements.
 
 The recorded run used Python 3.12.14, NumPy 2.3.5, pandas 2.2.3, SciPy 1.16.3, scikit-learn 1.7.2, Matplotlib 3.10.7 and psutil 7.1.3.
+
+## Reuse the preprocessing in Stage 3
+
+Run this example from `D4/` with NumPy, pandas, SciPy and scikit-learn (1.6 or later). [d4_pipeline.py](d4_pipeline.py) works independently of the notebook. It looks for `d4_stage2/crop_clean_174.npz` first, then the original UCI ZIP in the working directory. If neither is present, it downloads the ZIP to a temporary directory. It verifies the checksum before reading any ZIP. You can also pass a local path to `load_data`.
+
+Use the **unscaled 174 predictors** as input. The earlier `crop_ready.npz` contains a fixed selection and cannot support selection within each fold. Source row IDs stay separate from the predictors.
+
+The example compares both modes on the same first validation fold. With `select=None`, the model uses all 174 standardised predictors. With `select="combined"`, the pipeline selects 20 using ANOVA and Random Forest ranks, skipping predictors with absolute correlation of 0.95 or higher to an earlier choice.
+
+```python
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import f1_score
+
+import d4_pipeline as d4
+
+X, y, source_ids = d4.load_data()
+train, holdout = d4.outer_split(y)
+fit, valid = next(d4.make_cv().split(train, y[train]))
+tr, va = train[fit], train[valid]
+
+classifier = RandomForestClassifier(
+    n_estimators=64, max_depth=18, min_samples_leaf=2,
+    max_samples=0.25, random_state=d4.SEED, n_jobs=4,
+)
+for mode in (None, "combined"):
+    model = d4.make_model_pipeline(classifier, select=mode, n_jobs=4)
+    model.fit(X[tr], y[tr])
+    predictions = model.predict(X[va])
+    names = model.named_steps["pre"].get_feature_names_out()
+    score = f1_score(y[va], predictions, average="macro")
+    print(f"{len(names)} predictors, validation macro F1 = {score:.5f}")
+```
+
+For all ten splits, iterate over `d4.make_cv().split(train, y[train])` and fit a fresh pipeline in each split. The splitter returns positions within `train`, so map them back to the cleaned rows as shown above. Keep the preliminary holdout out of model selection.
+
+For class weighting, set `class_weight="balanced"` on a classifier that supports it. For SMOTE, fit `d4.CropPreprocessor` on the training fold, pass only its transformed training rows and labels to `d4.smote_training`, then fit the classifier on the returned arrays. Apply the fitted preprocessor’s `transform` to the original validation rows. The pipeline does not oversample automatically.
+
+For reproducible tie-breaking, set `n_jobs=1` on the final Random Forest classifier. With parallel prediction, the order in which the forest adds tree probabilities can change the winning class in a near tie. In the second fold of the first repeat, one such prediction changed macro F1 from 0.98633 to 0.98632.
+
+Run `python -m unittest -v test_d4_pipeline` from `D4/` for the [offline tests](test_d4_pipeline.py). They use synthetic data and require no download.
 
 ## Preprocessing procedure
 
