@@ -1,0 +1,9 @@
+,lower,upper,flagged
+time_in_hospital,-4.0,12.0,1704
+num_lab_procedures,-8.0,96.0,100
+num_procedures,-3.0,5.0,3860
+num_medications,-5.0,35.0,1970
+number_outpatient,0.0,0.0,13219
+number_emergency,0.0,0.0,8976
+number_inpatient,-1.5,2.5,5588
+number_diagnoses,1.5,13.5,226
