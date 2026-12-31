@@ -4,3 +4,6 @@
 WinnipegDataset.txt
 *.npz
 /d4_stage2/
+
+# Private training matrices and local checkpoints
+/.d4_runs/
