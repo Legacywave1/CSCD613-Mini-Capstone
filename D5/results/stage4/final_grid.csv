@@ -1,0 +1,3 @@
+model,features,policy,candidate,inner_macro_f1,params,diabetes_self,hypertension_self,ckd_self,depression_self,dyslipidemia_self,obesity_self
+Boosting,all,original,0,0.5003534467791355,"{""learning_rate"": 0.12, ""max_leaf_nodes"": 7}",0.2,0.34,0.11,0.22,0.3,0.29
+Boosting,all,original,1,0.5005524731678799,"{""learning_rate"": 0.08, ""max_leaf_nodes"": 15}",0.2,0.35,0.11,0.22,0.31,0.28

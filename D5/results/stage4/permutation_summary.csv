@@ -1,0 +1,13 @@
+feature,meaning,drop_f1_mean,drop_f1_std
+age_years,"Age at interview, capped at 80",0.06116716544025123,0.004617352736819892
+general_health,Overall self-rated health,0.05847728583110743,0.004455384565490949
+physical_unhealthy_days_30d,Days of poor physical health in 30 days,0.008582215830983836,0.0011237014116338986
+sex,Survey sex category,0.008575879595483055,0.0017537932211922902
+alcohol_any_30d,Any alcohol in 30 days,0.006503954326592354,0.0010063159520711919
+usual_care_place,Regular source of health care,0.005337730894137133,0.0016110243820677591
+smoking_status,"Never, former or current smoker",0.0035705005736232087,0.0012847584454258945
+cost_barrier_doctor_12m,Cost barrier to seeing a doctor,0.002137665978089348,0.0005011021208826271
+pa_ltpa_any,Leisure-time activity,0.0016986448137130017,0.0014595170652434433
+education,Education group,0.0014294980513769374,0.0012224905888314468
+household_income_11,Household income band,0.00027254899426822353,0.0005493410527150947
+health_insurance,Insurance coverage,-0.00032209557714589775,0.0004004833379939105

@@ -1,0 +1,21 @@
+{
+  "folds": 10,
+  "configurations": 20,
+  "validated_scores": 200,
+  "trials": 400,
+  "alignment": "all passed",
+  "elapsed_s": 626.0395744019997,
+  "previous_failed_attempts": [],
+  "successful_folds": [
+    "r1_f1",
+    "r1_f2",
+    "r1_f3",
+    "r1_f4",
+    "r1_f5",
+    "r2_f1",
+    "r2_f2",
+    "r2_f3",
+    "r2_f4",
+    "r2_f5"
+  ]
+}

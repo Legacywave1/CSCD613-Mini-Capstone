@@ -1,0 +1,13 @@
+feature,meaning,times_selected,selection_rate
+age_years,"Age at interview, capped at 80",10,1.0
+alcohol_any_30d,Any alcohol in 30 days,10,1.0
+cost_barrier_doctor_12m,Cost barrier to seeing a doctor,0,0.0
+education,Education group,0,0.0
+general_health,Overall self-rated health,10,1.0
+health_insurance,Insurance coverage,0,0.0
+household_income_11,Household income band,10,1.0
+pa_ltpa_any,Leisure-time activity,10,1.0
+physical_unhealthy_days_30d,Days of poor physical health in 30 days,10,1.0
+sex,Survey sex category,0,0.0
+smoking_status,"Never, former or current smoker",10,1.0
+usual_care_place,Regular source of health care,10,1.0

@@ -1,0 +1,12 @@
+.d5_private/
+D5_outputs/
+data/
+*.npz
+*.joblib
+*.parquet
+*.pkl
+.ipynb_checkpoints/
+__pycache__/
+.env
+.venv/
+*.npy
