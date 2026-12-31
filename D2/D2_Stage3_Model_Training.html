@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0610c9aa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fd12965a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7823,7 +7823,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </tr>
 <tr>
 <td>Report search spaces and final hyperparameters (3.5)</td>
-<td>Section 6 and <code>d2_stage3_results/</code></td>
+<td>Section 6 and <code>results/stage3/</code></td>
 </tr>
 <tr>
 <td>Minimum matrix for D2: 5 algorithms × all vs selected × 2 binnings = 20 (3.7)</td>
@@ -7836,12 +7836,12 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </tbody>
 </table>
 <p>The full evaluation (statistical tests, best-model choice, hold-out test and explainability) is <strong>Stage 4</strong>, in a separate notebook. The hold-out test set is <strong>not used</strong> here.</p>
-<p><strong>How to run.</strong> Run the Stage 2 notebook first, in the same folder: this notebook imports <code>d2_pipeline.py</code> and checks the folds against <code>d2_results/cv_folds.csv.gz</code>. Then run all cells in order. The nested search takes about 1 hour on an 8-core laptop and longer on free Colab (2 cores). Results are saved fold by fold to <code>d2_stage3_results/fold_results.csv</code>, so if the session stops, re-running continues where it left off.</p>
+<p><strong>How to run.</strong> Run the Stage 2 notebook first, in the same folder: this notebook imports <code>d2_pipeline.py</code> and checks the folds against <code>d2_results/cv_folds.csv.gz</code>. Then run all cells in order. The nested search takes about 1 hour on an 8-core laptop and longer on free Colab (2 cores). Results are saved fold by fold to <code>results/stage3/fold_results.csv</code>, so if the session stops, re-running continues where it left off.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c26b4044">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d6b1a401">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7851,7 +7851,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f987ae97">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5ef2a349">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7889,7 +7889,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4f1b3a8b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01069313">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7899,7 +7899,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0b8eaade">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=79565cb0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7916,13 +7916,15 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">scipy</span><span class="o">,</span><span class="w"> </span><span class="nn">sklearn</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean_absolute_error</span><span class="p">,</span> <span class="n">r2_score</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomizedSearchCV</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">KMeans</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span><span class="p">,</span> <span class="n">delayed</span>
 
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">)</span>
 <span class="n">SEED</span> <span class="o">=</span> <span class="mi">42</span>
 <span class="n">N_ITER</span> <span class="o">=</span> <span class="mi">15</span>          <span class="c1"># random-search draws per algorithm (same budget for all five)</span>
 <span class="n">INNER_FOLDS</span> <span class="o">=</span> <span class="mi">3</span>      <span class="c1"># inner CV folds used for tuning inside each outer training fold</span>
-<span class="n">RES</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"d2_stage3_results"</span><span class="p">);</span> <span class="n">RES</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">RES</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"results/stage3"</span><span class="p">);</span> <span class="n">RES</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.width"</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="s2">"display.max_columns"</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"display.max_colwidth"</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">110</span><span class="p">,</span> <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Python </span><span class="si">{</span><span class="n">platform</span><span class="o">.</span><span class="n">python_version</span><span class="p">()</span><span class="si">}</span><span class="s2"> · numpy </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2"> · pandas </span><span class="si">{</span><span class="n">pd</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2"> · "</span>
@@ -7946,7 +7948,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9503fad1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5205b1cd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7956,7 +7958,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=38a6f979">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c6c8fc3e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8182,7 +8184,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a4a40b8c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3c37c520">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8213,7 +8215,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=99641959">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a29e0e44">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8223,7 +8225,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a2e3746b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5449c86e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8260,7 +8262,318 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=122afaba">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=baaad765">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="3.1-%C2%B7-Experiment-record:-source,-rows,-target,-predictors,-exclusions-and-split-procedure">3.1 · Experiment record: source, rows, target, predictors, exclusions and split procedure<a class="anchor-link" href="#3.1-%C2%B7-Experiment-record:-source,-rows,-target,-predictors,-exclusions-and-split-procedure">¶</a></h3><p>The record below is saved to <code>results/stage3/experiment_record.json</code> and <code>results/stage3/split_procedure.json</code>, so that every run can be traced to the same file version, rows, variables and seeds. The target starts as <strong>continuous</strong> <code>TOTEXP22</code> (US$); the three bands are only created inside each training split (Section 3.2).</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=43cf369e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">n_file_rows</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_stata</span><span class="p">(</span><span class="s2">"h243.dta"</span><span class="p">,</span> <span class="n">convert_categoricals</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="n">d2</span><span class="o">.</span><span class="n">ID</span><span class="p">]))</span>
+<span class="n">excluded</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"d2_results/excluded_leakage_columns.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">excluded_column</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"source"</span><span class="p">:</span> <span class="s2">"AHRQ Medical Expenditure Panel Survey, HC-243: 2022 Full-Year Consolidated Data File (Stata)"</span><span class="p">,</span>
+    <span class="s2">"url"</span><span class="p">:</span> <span class="n">dm</span><span class="o">.</span><span class="n">URL</span><span class="p">,</span> <span class="s2">"sha256"</span><span class="p">:</span> <span class="n">dm</span><span class="o">.</span><span class="n">DIGEST</span><span class="p">,</span>
+    <span class="s2">"rows_in_file"</span><span class="p">:</span> <span class="n">n_file_rows</span><span class="p">,</span> <span class="s2">"rows_used_adults_18plus"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span>
+    <span class="s2">"training_rows"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_train</span><span class="p">),</span> <span class="s2">"holdout_test_rows"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_test</span><span class="p">),</span>
+    <span class="s2">"target"</span><span class="p">:</span> <span class="s2">"TOTEXP22 (total health-care expenditure 2022, US$, continuous; binned only inside training splits)"</span><span class="p">,</span>
+    <span class="s2">"predictors"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"numeric"</span><span class="p">:</span> <span class="n">d2</span><span class="o">.</span><span class="n">NUMERIC</span><span class="p">,</span> <span class="s2">"ordinal"</span><span class="p">:</span> <span class="n">d2</span><span class="o">.</span><span class="n">ORDINAL</span><span class="p">,</span> <span class="s2">"nominal"</span><span class="p">:</span> <span class="n">d2</span><span class="o">.</span><span class="n">NOMINAL</span><span class="p">,</span> <span class="s2">"binary"</span><span class="p">:</span> <span class="n">d2</span><span class="o">.</span><span class="n">BINARY</span><span class="p">},</span>
+    <span class="s2">"n_predictors"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">d2</span><span class="o">.</span><span class="n">PREDICTORS</span><span class="p">),</span>
+    <span class="s2">"excluded_identifier"</span><span class="p">:</span> <span class="p">[</span><span class="n">d2</span><span class="o">.</span><span class="n">ID</span><span class="p">],</span>
+    <span class="s2">"excluded_spending_and_use_components"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">excluded</span><span class="p">),</span>
+    <span class="s2">"excluded_list_file"</span><span class="p">:</span> <span class="s2">"d2_results/excluded_leakage_columns.csv"</span><span class="p">,</span>
+    <span class="s2">"survey_weights"</span><span class="p">:</span> <span class="s2">"not used (results describe the sample)"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">split</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"holdout"</span><span class="p">:</span> <span class="s2">"train_test_split, test_size 0.20, stratified on spending deciles (rank method 'first'), random_state 42"</span><span class="p">,</span>
+    <span class="s2">"outer_cv"</span><span class="p">:</span> <span class="s2">"RepeatedStratifiedKFold(n_splits=5, n_repeats=2, random_state=42) on the training set, stratified on spending deciles; "</span>
+                <span class="s2">"10 outer folds identical for every learner and variant; fold indices saved in d2_results/cv_folds.csv.gz"</span><span class="p">,</span>
+    <span class="s2">"inner_cv"</span><span class="p">:</span> <span class="s2">"StratifiedKFold(n_splits=3, shuffle=True, random_state=42 + outer fold) on deciles of the outer training part"</span><span class="p">,</span>
+    <span class="s2">"search"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"RandomizedSearchCV(n_iter=</span><span class="si">{</span><span class="n">N_ITER</span><span class="si">}</span><span class="s2">, random_state=42 + outer fold), scoring macro-F1 on the bins"</span><span class="p">,</span>
+    <span class="s2">"model_seeds"</span><span class="p">:</span> <span class="s2">"random_state=42 for every learner, K-means and feature selector"</span><span class="p">,</span>
+    <span class="s2">"test_use"</span><span class="p">:</span> <span class="s2">"the hold-out test set is not used in Stage 3; it is used once in Stage 4 after model selection"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">RES</span> <span class="o">/</span> <span class="s2">"experiment_record.json"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">RES</span> <span class="o">/</span> <span class="s2">"split_procedure.json"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="p">(</span><span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="p">[]))</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">record</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span> <span class="n">name</span><span class="o">=</span><span class="s2">"value"</span><span class="p">)</span><span class="o">.</span><span class="n">to_frame</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>source</th>
+<td>AHRQ Medical Expenditure Panel Survey, HC-243: 2022 Full-Year Consolidated D...</td>
+</tr>
+<tr>
+<th>url</th>
+<td>https://meps.ahrq.gov/data_files/pufs/h243/h243dta.zip</td>
+</tr>
+<tr>
+<th>sha256</th>
+<td>7fc534de09eff5fd81facb74d61511d322ebe8bc45af7b75441204fcaf9fb454</td>
+</tr>
+<tr>
+<th>rows_in_file</th>
+<td>22431</td>
+</tr>
+<tr>
+<th>rows_used_adults_18plus</th>
+<td>17909</td>
+</tr>
+<tr>
+<th>training_rows</th>
+<td>14327</td>
+</tr>
+<tr>
+<th>holdout_test_rows</th>
+<td>3582</td>
+</tr>
+<tr>
+<th>target</th>
+<td>TOTEXP22 (total health-care expenditure 2022, US$, continuous; binned only i...</td>
+</tr>
+<tr>
+<th>predictors</th>
+<td>AGE22X, EDUCYR, FAMINC22, POVCAT22, RTHLTH53, MNHLTH53, SEX, RACETHX, REGION...</td>
+</tr>
+<tr>
+<th>n_predictors</th>
+<td>20</td>
+</tr>
+<tr>
+<th>excluded_identifier</th>
+<td>[DUPERSID]</td>
+</tr>
+<tr>
+<th>excluded_spending_and_use_components</th>
+<td>291</td>
+</tr>
+<tr>
+<th>excluded_list_file</th>
+<td>d2_results/excluded_leakage_columns.csv</td>
+</tr>
+<tr>
+<th>survey_weights</th>
+<td>not used (results describe the sample)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0736c32d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="3.2-%C2%B7-Three-ordered-bands,-learned-separately-in-every-training-split">3.2 · Three ordered bands, learned separately in every training split<a class="anchor-link" href="#3.2-%C2%B7-Three-ordered-bands,-learned-separately-in-every-training-split">¶</a></h3><p>Both binning rules are fitted on <strong>training outcomes only</strong> and then applied unchanged to the matching validation outcomes:</p>
+<ul>
+<li><strong>Equal frequency (quantile):</strong> cut points at the 33.3rd and 66.7th percentiles of training spending.</li>
+<li><strong>log1p + K-means:</strong> K-means with three clusters on log(1 + spending); the three centres are <strong>sorted by spending</strong> (Low &lt; Medium &lt; High) and the cut points are the midpoints between neighbouring centres, converted back to dollars.</li>
+</ul>
+<p>The cell below refits both rules in every outer training split <strong>and</strong> in every inner tuning split (10 outer + 30 inner splits per method), and records the cut points in dollars, the ordered K-means centres and the class counts on both sides. Inside the models the same thing happens automatically, because <code>BinnedClassifier</code> learns its edges in <code>fit()</code>.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1bf0403b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">kmeans_centres</span><span class="p">(</span><span class="n">y</span><span class="p">):</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">KMeans</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_init</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="o">.</span><span class="n">cluster_centers_</span><span class="o">.</span><span class="n">ravel</span><span class="p">()))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">band_row</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="n">y_fit</span><span class="p">,</span> <span class="n">y_apply</span><span class="p">):</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">fit_bins</span><span class="p">(</span><span class="n">y_fit</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"level"</span><span class="p">:</span> <span class="n">level</span><span class="p">,</span> <span class="s2">"outer_fold"</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"inner_split"</span><span class="p">:</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"binning"</span><span class="p">:</span> <span class="n">method</span><span class="p">,</span> <span class="s2">"edge_low_med_usd"</span><span class="p">:</span> <span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"edge_med_high_usd"</span><span class="p">:</span> <span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">]}</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"log_kmeans"</span><span class="p">:</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">kmeans_centres</span><span class="p">(</span><span class="n">y_fit</span><span class="p">)</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"centre_low_usd"</span><span class="p">:</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"centre_med_usd"</span><span class="p">:</span> <span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"centre_high_usd"</span><span class="p">:</span> <span class="n">c</span><span class="p">[</span><span class="mi">2</span><span class="p">]})</span>
+    <span class="k">for</span> <span class="n">side</span><span class="p">,</span> <span class="n">yy</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"train"</span><span class="p">,</span> <span class="n">y_fit</span><span class="p">),</span> <span class="p">(</span><span class="s2">"validation"</span><span class="p">,</span> <span class="n">y_apply</span><span class="p">)]:</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">d2</span><span class="o">.</span><span class="n">apply_bins</span><span class="p">(</span><span class="n">yy</span><span class="p">,</span> <span class="n">e</span><span class="p">),</span> <span class="n">minlength</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">d2</span><span class="o">.</span><span class="n">CLASS_NAMES</span><span class="p">,</span> <span class="n">counts</span><span class="p">)})</span>
+    <span class="k">return</span> <span class="n">row</span>
+
+<span class="n">band_rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="n">va</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">folds</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">:</span>
+        <span class="n">band_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">band_row</span><span class="p">(</span><span class="s2">"outer"</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y_train</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span> <span class="n">y_train</span><span class="p">[</span><span class="n">va</span><span class="p">]))</span>
+        <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">itr</span><span class="p">,</span> <span class="n">iva</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">dm</span><span class="o">.</span><span class="n">inner_splits</span><span class="p">(</span><span class="n">y_train</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span> <span class="n">INNER_FOLDS</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span> <span class="o">+</span> <span class="n">k</span><span class="p">)):</span>
+            <span class="n">band_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">band_row</span><span class="p">(</span><span class="s2">"inner"</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">y_train</span><span class="p">[</span><span class="n">tr</span><span class="p">][</span><span class="n">itr</span><span class="p">],</span> <span class="n">y_train</span><span class="p">[</span><span class="n">tr</span><span class="p">][</span><span class="n">iva</span><span class="p">]))</span>
+<span class="n">bands</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">band_rows</span><span class="p">)</span>
+<span class="n">bands</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">RES</span> <span class="o">/</span> <span class="s2">"bin_edges_and_class_counts_by_split.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">bands</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"centre_low_usd"</span><span class="p">])</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="s2">"centre_low_usd &lt; centre_med_usd &lt; centre_high_usd"</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+
+<span class="n">outer</span> <span class="o">=</span> <span class="n">bands</span><span class="p">[</span><span class="n">bands</span><span class="o">.</span><span class="n">level</span> <span class="o">==</span> <span class="s2">"outer"</span><span class="p">]</span>
+<span class="n">summ</span> <span class="o">=</span> <span class="n">outer</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"binning"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="s2">"Low/Medium cut (US$)"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"edge_low_med_usd"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+                                       <span class="s2">"Medium/High cut (US$)"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"edge_med_high_usd"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+                                       <span class="s2">"Train Low"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"train_Low"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span> <span class="s2">"Train Medium"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"train_Medium"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span> <span class="s2">"Train High"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"train_High"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+                                       <span class="s2">"Val Low"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"validation_Low"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span> <span class="s2">"Val Medium"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"validation_Medium"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span> <span class="s2">"Val High"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"validation_High"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">)})</span>
+<span class="n">summ</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">summ</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">summ</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">km</span> <span class="o">=</span> <span class="n">outer</span><span class="p">[</span><span class="n">outer</span><span class="o">.</span><span class="n">binning</span> <span class="o">==</span> <span class="s2">"log_kmeans"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ordered K-means centres (US$, mean over outer folds): "</span>
+      <span class="sa">f</span><span class="s2">"Low </span><span class="si">{</span><span class="n">km</span><span class="o">.</span><span class="n">centre_low_usd</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2"> &lt; Medium </span><span class="si">{</span><span class="n">km</span><span class="o">.</span><span class="n">centre_med_usd</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2"> &lt; High </span><span class="si">{</span><span class="n">km</span><span class="o">.</span><span class="n">centre_high_usd</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">inn</span> <span class="o">=</span> <span class="n">bands</span><span class="p">[</span><span class="n">bands</span><span class="o">.</span><span class="n">level</span> <span class="o">==</span> <span class="s2">"inner"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Inner-split cut points vary too (K-means Low/Medium </span><span class="si">{</span><span class="n">inn</span><span class="p">[</span><span class="n">inn</span><span class="o">.</span><span class="n">binning</span><span class="o">==</span><span class="s1">'log_kmeans'</span><span class="p">]</span><span class="o">.</span><span class="n">edge_low_med_usd</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2">–"</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">inn</span><span class="p">[</span><span class="n">inn</span><span class="o">.</span><span class="n">binning</span><span class="o">==</span><span class="s1">'log_kmeans'</span><span class="p">]</span><span class="o">.</span><span class="n">edge_low_med_usd</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2"> US$), confirming they are refitted in every split."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Low/Medium cut (US$)</th>
+<th>Medium/High cut (US$)</th>
+<th>Train Low</th>
+<th>Train Medium</th>
+<th>Train High</th>
+<th>Val Low</th>
+<th>Val Medium</th>
+<th>Val High</th>
+</tr>
+<tr>
+<th>binning</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Equal frequency</th>
+<td>755–768</td>
+<td>5,056–5,087</td>
+<td>3821.0</td>
+<td>3820.0</td>
+<td>3821.0</td>
+<td>955.0</td>
+<td>955.0</td>
+<td>955.0</td>
+</tr>
+<tr>
+<th>log1p + K-means</th>
+<td>25–26</td>
+<td>2,439–2,529</td>
+<td>1733.0</td>
+<td>4274.0</td>
+<td>5455.0</td>
+<td>433.0</td>
+<td>1070.0</td>
+<td>1362.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Ordered K-means centres (US$, mean over outer folds): Low 0 &lt; Medium 622 &lt; High 9,849
+Inner-split cut points vary too (K-means Low/Medium 24.62–26.82 US$), confirming they are refitted in every split.
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a63274e2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Why three ordered bands, and what the cut points look like.</strong></p>
+<ul>
+<li><strong>Every split gets its own cut points.</strong> In the 10 outer training splits the equal-frequency cuts range from US$755–768 (Low/Medium) and US$5,056–5,087 (Medium/High). The K-means cuts range from US$25–26 and US$2,439–2,529. The inner tuning splits move slightly as well (K-means Low/Medium US$24.62–26.82), which confirms that the edges are refitted inside every split and never see validation outcomes.</li>
+<li><strong>The K-means centres are ordered by spending:</strong> Low ≈ US$0, Medium ≈ US$622, High ≈ US$9,849 (means over the outer folds). The clusters therefore have a natural meaning: <em>no care</em>, <em>some care</em> and <em>substantial care</em>.</li>
+<li><strong>Why three:</strong> the brief defines Low / Medium / High. On the log scale spending has a spike at zero and one broad hump. Three groups capture that shape: non-users, moderate users and the long tail of high users. Two bands would merge moderate and high users and lose the order information. Four or more bands would split the broad hump at points with no natural meaning and create small, noisy classes.</li>
+<li><strong>Class counts:</strong> equal-frequency bands are balanced (about 3,820 adults per band in each training split, 955 per band in validation). K-means bands are about 1,733 / 4,274 / 5,455 (3.15 : 1). The validation counts follow the same pattern, because the folds are stratified on spending deciles.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1369b37">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8306,12 +8619,296 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 <li><em>Same budget:</em> every algorithm gets exactly 15 draws × 3 inner folds = 45 inner fits per outer fold, so no algorithm wins through extra tuning.</li>
 <li><em>Class imbalance:</em> D2 is not the group's imbalanced dataset (the largest-to-smallest ratio is 1.0 : 1 for equal frequency and 3.15 : 1 for K-means, below 1 : 4), so no resampling is applied. Class weighting is offered to the tuner as a hyperparameter where the algorithm supports it, so the search decides whether it helps.</li>
 <li><em>Why not SVM:</em> a kernel SVM scales roughly with the square of the number of rows. With 11,000+ rows per fold and 450 tuning fits per configuration, it would take many hours. The MLP covers a further model family at much lower cost.</li>
+<li><em>Primary metric, fixed before tuning:</em> <strong>macro-F1, higher is better.</strong></li>
 </ul>
+<h3 id="4.1-%C2%B7-Coverage-check-before-training">4.1 · Coverage check before training<a class="anchor-link" href="#4.1-%C2%B7-Coverage-check-before-training">¶</a></h3><p>The table lists every configuration that must be trained. The check confirms 5 classifiers × 2 feature sets × 2 binnings = 20, plus the continuous benchmark (regress-then-bin, both band mappings), each on the same 10 outer folds.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=edf4c1af">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">FEATURES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"All features"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"Selected (in-fold)"</span><span class="p">:</span> <span class="s2">"union"</span><span class="p">}</span>
+<span class="n">CONFIGS</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">dm</span><span class="o">.</span><span class="n">ALGORITHMS</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">FEATURES</span><span class="p">]</span> <span class="o">+</span> \
+          <span class="p">[(</span><span class="s2">"REG"</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="s2">"All features"</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">]</span>
+<span class="n">BALANCE</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"LR"</span><span class="p">:</span> <span class="s2">"class_weight tuned {None, balanced}"</span><span class="p">,</span> <span class="s2">"KNN"</span><span class="p">:</span> <span class="s2">"none (not supported)"</span><span class="p">,</span>
+           <span class="s2">"RF"</span><span class="p">:</span> <span class="s2">"class_weight tuned {None, balanced_subsample}"</span><span class="p">,</span> <span class="s2">"GB"</span><span class="p">:</span> <span class="s2">"class_weight tuned {None, balanced}"</span><span class="p">,</span>
+           <span class="s2">"MLP"</span><span class="p">:</span> <span class="s2">"none (not supported)"</span><span class="p">,</span> <span class="s2">"REG"</span><span class="p">:</span> <span class="s2">"n/a (regression)"</span><span class="p">}</span>
+<span class="n">cfg</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span><span class="s2">"config"</span><span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"algorithm"</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s2">"family"</span><span class="p">:</span> <span class="n">dm</span><span class="o">.</span><span class="n">FAMILY</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="s2">"binning"</span><span class="p">:</span> <span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">[</span><span class="n">m</span><span class="p">],</span> <span class="s2">"features"</span><span class="p">:</span> <span class="n">f</span><span class="p">,</span>
+                     <span class="s2">"balancing"</span><span class="p">:</span> <span class="n">BALANCE</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="s2">"outer_folds"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">folds</span><span class="p">)}</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">CONFIGS</span><span class="p">)])</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span> <span class="o">==</span> <span class="mi">22</span> <span class="ow">and</span> <span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">algorithm</span> <span class="o">!=</span> <span class="s2">"REG"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">20</span>
+<span class="k">assert</span> <span class="n">cfg</span><span class="p">[</span><span class="n">cfg</span><span class="o">.</span><span class="n">algorithm</span> <span class="o">!=</span> <span class="s2">"REG"</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"binning"</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"binning"</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">]))</span> <span class="o">==</span> <span class="mi">4</span>
+<span class="n">cfg</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">RES</span> <span class="o">/</span> <span class="s2">"configuration_table.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">algorithm</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s1">'REG'</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2"> classifier configurations + </span><span class="si">{</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">algorithm</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'REG'</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2"> continuous-benchmark "</span>
+      <span class="sa">f</span><span class="s2">"configurations = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span><span class="si">}</span><span class="s2">; </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">folds</span><span class="p">)</span><span class="si">}</span><span class="s2"> outer-fold models to train"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"config"</span><span class="p">))</span>
+</pre></div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8400be9c">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>20 classifier configurations + 2 continuous-benchmark configurations = 22; 220 outer-fold models to train
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>algorithm</th>
+<th>family</th>
+<th>binning</th>
+<th>features</th>
+<th>balancing</th>
+<th>outer_folds</th>
+</tr>
+<tr>
+<th>config</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>1</th>
+<td>LR</td>
+<td>Linear</td>
+<td>Equal frequency</td>
+<td>All features</td>
+<td>class_weight tuned {None, balanced}</td>
+<td>10</td>
+</tr>
+<tr>
+<th>2</th>
+<td>LR</td>
+<td>Linear</td>
+<td>Equal frequency</td>
+<td>Selected (in-fold)</td>
+<td>class_weight tuned {None, balanced}</td>
+<td>10</td>
+</tr>
+<tr>
+<th>3</th>
+<td>KNN</td>
+<td>Distance-based</td>
+<td>Equal frequency</td>
+<td>All features</td>
+<td>none (not supported)</td>
+<td>10</td>
+</tr>
+<tr>
+<th>4</th>
+<td>KNN</td>
+<td>Distance-based</td>
+<td>Equal frequency</td>
+<td>Selected (in-fold)</td>
+<td>none (not supported)</td>
+<td>10</td>
+</tr>
+<tr>
+<th>5</th>
+<td>RF</td>
+<td>Tree ensemble (bagging)</td>
+<td>Equal frequency</td>
+<td>All features</td>
+<td>class_weight tuned {None, balanced_subsample}</td>
+<td>10</td>
+</tr>
+<tr>
+<th>6</th>
+<td>RF</td>
+<td>Tree ensemble (bagging)</td>
+<td>Equal frequency</td>
+<td>Selected (in-fold)</td>
+<td>class_weight tuned {None, balanced_subsample}</td>
+<td>10</td>
+</tr>
+<tr>
+<th>7</th>
+<td>GB</td>
+<td>Tree ensemble (boosting)</td>
+<td>Equal frequency</td>
+<td>All features</td>
+<td>class_weight tuned {None, balanced}</td>
+<td>10</td>
+</tr>
+<tr>
+<th>8</th>
+<td>GB</td>
+<td>Tree ensemble (boosting)</td>
+<td>Equal frequency</td>
+<td>Selected (in-fold)</td>
+<td>class_weight tuned {None, balanced}</td>
+<td>10</td>
+</tr>
+<tr>
+<th>9</th>
+<td>MLP</td>
+<td>Neural network</td>
+<td>Equal frequency</td>
+<td>All features</td>
+<td>none (not supported)</td>
+<td>10</td>
+</tr>
+<tr>
+<th>10</th>
+<td>MLP</td>
+<td>Neural network</td>
+<td>Equal frequency</td>
+<td>Selected (in-fold)</td>
+<td>none (not supported)</td>
+<td>10</td>
+</tr>
+<tr>
+<th>11</th>
+<td>LR</td>
+<td>Linear</td>
+<td>log1p + K-means</td>
+<td>All features</td>
+<td>class_weight tuned {None, balanced}</td>
+<td>10</td>
+</tr>
+<tr>
+<th>12</th>
+<td>LR</td>
+<td>Linear</td>
+<td>log1p + K-means</td>
+<td>Selected (in-fold)</td>
+<td>class_weight tuned {None, balanced}</td>
+<td>10</td>
+</tr>
+<tr>
+<th>13</th>
+<td>KNN</td>
+<td>Distance-based</td>
+<td>log1p + K-means</td>
+<td>All features</td>
+<td>none (not supported)</td>
+<td>10</td>
+</tr>
+<tr>
+<th>14</th>
+<td>KNN</td>
+<td>Distance-based</td>
+<td>log1p + K-means</td>
+<td>Selected (in-fold)</td>
+<td>none (not supported)</td>
+<td>10</td>
+</tr>
+<tr>
+<th>15</th>
+<td>RF</td>
+<td>Tree ensemble (bagging)</td>
+<td>log1p + K-means</td>
+<td>All features</td>
+<td>class_weight tuned {None, balanced_subsample}</td>
+<td>10</td>
+</tr>
+<tr>
+<th>16</th>
+<td>RF</td>
+<td>Tree ensemble (bagging)</td>
+<td>log1p + K-means</td>
+<td>Selected (in-fold)</td>
+<td>class_weight tuned {None, balanced_subsample}</td>
+<td>10</td>
+</tr>
+<tr>
+<th>17</th>
+<td>GB</td>
+<td>Tree ensemble (boosting)</td>
+<td>log1p + K-means</td>
+<td>All features</td>
+<td>class_weight tuned {None, balanced}</td>
+<td>10</td>
+</tr>
+<tr>
+<th>18</th>
+<td>GB</td>
+<td>Tree ensemble (boosting)</td>
+<td>log1p + K-means</td>
+<td>Selected (in-fold)</td>
+<td>class_weight tuned {None, balanced}</td>
+<td>10</td>
+</tr>
+<tr>
+<th>19</th>
+<td>MLP</td>
+<td>Neural network</td>
+<td>log1p + K-means</td>
+<td>All features</td>
+<td>none (not supported)</td>
+<td>10</td>
+</tr>
+<tr>
+<th>20</th>
+<td>MLP</td>
+<td>Neural network</td>
+<td>log1p + K-means</td>
+<td>Selected (in-fold)</td>
+<td>none (not supported)</td>
+<td>10</td>
+</tr>
+<tr>
+<th>21</th>
+<td>REG</td>
+<td>Regression on log1p, then binned</td>
+<td>Equal frequency</td>
+<td>All features</td>
+<td>n/a (regression)</td>
+<td>10</td>
+</tr>
+<tr>
+<th>22</th>
+<td>REG</td>
+<td>Regression on log1p, then binned</td>
+<td>log1p + K-means</td>
+<td>All features</td>
+<td>n/a (regression)</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d5e9f4bf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8321,12 +8918,12 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=458185a9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2f5d6f20">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
@@ -8508,7 +9105,7 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06488c1d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d6abe165">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8519,7 +9116,7 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=29d65e97">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b86a9f7c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8529,18 +9126,15 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=729340ae">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5c71d988">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">FOLD_FILE</span> <span class="o">=</span> <span class="n">RES</span> <span class="o">/</span> <span class="s2">"fold_results.csv"</span>
-<span class="n">FEATURES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"All features"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"Selected (in-fold)"</span><span class="p">:</span> <span class="s2">"union"</span><span class="p">}</span>
-<span class="n">CONFIGS</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">dm</span><span class="o">.</span><span class="n">ALGORITHMS</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">FEATURES</span><span class="p">]</span> <span class="o">+</span> \
-          <span class="p">[(</span><span class="s2">"REG"</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="s2">"All features"</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">]</span>
 <span class="n">done</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">FOLD_FILE</span><span class="p">)</span> <span class="k">if</span> <span class="n">FOLD_FILE</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"algorithm"</span><span class="p">,</span> <span class="s2">"binning"</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">])</span>
 <span class="n">done_keys</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">done</span><span class="o">.</span><span class="n">algorithm</span><span class="p">,</span> <span class="n">done</span><span class="o">.</span><span class="n">binning</span><span class="p">,</span> <span class="n">done</span><span class="o">.</span><span class="n">features</span><span class="p">,</span> <span class="n">done</span><span class="o">.</span><span class="n">fold</span><span class="p">))</span>
 
@@ -8765,7 +9359,7 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6f2c557e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3713c38c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8776,7 +9370,7 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6f8bb730">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=438456c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8786,12 +9380,12 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=12cf976b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6832ee10">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">FOLD_FILE</span><span class="p">)</span>
@@ -9040,12 +9634,12 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=213740d6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=45b716ff">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -9077,7 +9671,7 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5913cdc0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bbf248c9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9095,7 +9689,7 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f902efec">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=93c96b38">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9106,7 +9700,7 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=63caeeb4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=686fca99">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9116,12 +9710,12 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=442d4228">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ceaf68e5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">summarise_params</span><span class="p">(</span><span class="n">group</span><span class="p">):</span>
@@ -9368,7 +9962,7 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6cf31ba1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b04a341e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9391,7 +9985,188 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=65beec3a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8f942319">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="8.1-%C2%B7-Untreated-vs-balanced-training-(K-means-bands)">8.1 · Untreated vs balanced training (K-means bands)<a class="anchor-link" href="#8.1-%C2%B7-Untreated-vs-balanced-training-(K-means-bands)">¶</a></h3><p>Equal-frequency bands are balanced by construction (1 : 1 : 1), so balancing is only relevant for the <strong>K-means bands (3.15 : 1)</strong>. Class weighting is the balancing method (it reweights the training loss and never resamples or changes the validation data). The tuner was already free to choose it; to make the effect explicit, each fold's tuned setting for the three learners that support class weights (LR, RF, GB; all features) is refitted twice on the outer training part, once <strong>untreated</strong> (<code>class_weight=None</code>) and once <strong>balanced</strong>, and scored on the same outer validation part. Only this one factor changes. Stage 4 tests the paired differences.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1b5045f7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">BAL_FILE</span> <span class="o">=</span> <span class="n">RES</span> <span class="o">/</span> <span class="s2">"balancing_comparison_folds.csv"</span>
+<span class="n">BAL_VALUE</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"LR"</span><span class="p">:</span> <span class="s2">"balanced"</span><span class="p">,</span> <span class="s2">"RF"</span><span class="p">:</span> <span class="s2">"balanced_subsample"</span><span class="p">,</span> <span class="s2">"GB"</span><span class="p">:</span> <span class="s2">"balanced"</span><span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">refit_with_weight</span><span class="p">(</span><span class="n">alg</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">treatment</span><span class="p">):</span>
+    <span class="n">tr</span><span class="p">,</span> <span class="n">va</span> <span class="o">=</span> <span class="n">folds</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">res</span><span class="p">[(</span><span class="n">res</span><span class="o">.</span><span class="n">algorithm</span> <span class="o">==</span> <span class="n">alg</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">binning</span> <span class="o">==</span> <span class="s2">"log_kmeans"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">features</span> <span class="o">==</span> <span class="s2">"All features"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">fold</span> <span class="o">==</span> <span class="n">k</span><span class="p">)]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">best_params</span><span class="p">)</span>
+    <span class="n">params</span><span class="p">[</span><span class="s2">"class_weight"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">treatment</span> <span class="o">==</span> <span class="s2">"Untreated"</span> <span class="k">else</span> <span class="n">BAL_VALUE</span><span class="p">[</span><span class="n">alg</span><span class="p">]</span>
+    <span class="n">est</span> <span class="o">=</span> <span class="n">dm</span><span class="o">.</span><span class="n">make_estimator</span><span class="p">(</span><span class="n">alg</span><span class="p">,</span> <span class="s2">"log_kmeans"</span><span class="p">)</span><span class="o">.</span><span class="n">set_params</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"estimator__clf__</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">est</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span> <span class="n">y_train</span><span class="p">[</span><span class="n">tr</span><span class="p">]);</span> <span class="n">t_fit</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span>
+    <span class="n">truth</span><span class="p">,</span> <span class="n">pred</span> <span class="o">=</span> <span class="n">est</span><span class="o">.</span><span class="n">bins</span><span class="p">(</span><span class="n">y_train</span><span class="p">[</span><span class="n">va</span><span class="p">]),</span> <span class="n">est</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">va</span><span class="p">])</span>
+    <span class="n">cm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">dm</span><span class="o">.</span><span class="n">conf_counts</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="n">pred</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"algorithm"</span><span class="p">:</span> <span class="n">alg</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"treatment"</span><span class="p">:</span> <span class="n">treatment</span><span class="p">,</span> <span class="s2">"class_weight"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">"class_weight"</span><span class="p">]),</span>
+            <span class="o">**</span><span class="n">dm</span><span class="o">.</span><span class="n">all_metrics</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="n">pred</span><span class="p">),</span> <span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"recall_</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">cm</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">cm</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">d2</span><span class="o">.</span><span class="n">CLASS_NAMES</span><span class="p">)},</span>
+            <span class="s2">"fit_time_s"</span><span class="p">:</span> <span class="n">t_fit</span><span class="p">}</span>
+
+<span class="k">if</span> <span class="n">BAL_FILE</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+    <span class="n">bal</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">BAL_FILE</span><span class="p">);</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Loaded saved balancing comparison"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">bal</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">Parallel</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=-</span><span class="mi">1</span><span class="p">)(</span><span class="n">delayed</span><span class="p">(</span><span class="n">refit_with_weight</span><span class="p">)(</span><span class="n">a</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">BAL_VALUE</span>
+                                           <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">folds</span><span class="p">))</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Untreated"</span><span class="p">,</span> <span class="s2">"Balanced"</span><span class="p">]))</span>
+    <span class="n">bal</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">BAL_FILE</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">);</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Trained </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bal</span><span class="p">)</span><span class="si">}</span><span class="s2"> refits in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="n">bsum</span> <span class="o">=</span> <span class="n">bal</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"algorithm"</span><span class="p">,</span> <span class="s2">"treatment"</span><span class="p">])[[</span><span class="s2">"Macro-F1"</span><span class="p">,</span> <span class="s2">"Balanced accuracy"</span><span class="p">,</span> <span class="s2">"QWK"</span><span class="p">,</span> <span class="s2">"recall_Low"</span><span class="p">,</span> <span class="s2">"recall_Medium"</span><span class="p">,</span> <span class="s2">"recall_High"</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">display</span><span class="p">(</span><span class="n">bsum</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Trained 60 refits in 23 s
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th></th>
+<th>Macro-F1</th>
+<th>Balanced accuracy</th>
+<th>QWK</th>
+<th>recall_Low</th>
+<th>recall_Medium</th>
+<th>recall_High</th>
+</tr>
+<tr>
+<th>algorithm</th>
+<th>treatment</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th rowspan="2" valign="top">GB</th>
+<th>Balanced</th>
+<td>0.560</td>
+<td>0.589</td>
+<td>0.511</td>
+<td>0.658</td>
+<td>0.441</td>
+<td>0.669</td>
+</tr>
+<tr>
+<th>Untreated</th>
+<td>0.570</td>
+<td>0.557</td>
+<td>0.517</td>
+<td>0.391</td>
+<td>0.532</td>
+<td>0.747</td>
+</tr>
+<tr>
+<th rowspan="2" valign="top">LR</th>
+<th>Balanced</th>
+<td>0.558</td>
+<td>0.591</td>
+<td>0.514</td>
+<td>0.678</td>
+<td>0.440</td>
+<td>0.657</td>
+</tr>
+<tr>
+<th>Untreated</th>
+<td>0.563</td>
+<td>0.548</td>
+<td>0.515</td>
+<td>0.347</td>
+<td>0.555</td>
+<td>0.744</td>
+</tr>
+<tr>
+<th rowspan="2" valign="top">RF</th>
+<th>Balanced</th>
+<td>0.566</td>
+<td>0.581</td>
+<td>0.520</td>
+<td>0.587</td>
+<td>0.465</td>
+<td>0.692</td>
+</tr>
+<tr>
+<th>Untreated</th>
+<td>0.563</td>
+<td>0.547</td>
+<td>0.511</td>
+<td>0.359</td>
+<td>0.523</td>
+<td>0.760</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6a8d240b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Untreated vs balanced (K-means bands).</strong> Class weighting changes <em>which</em> adults are predicted correctly more than it changes overall quality:</p>
+<ul>
+<li><strong>Low recall rises sharply with weighting:</strong> GB 0.39 → 0.66, LR 0.35 → 0.68, RF 0.36 → 0.59. Balanced accuracy rises by 0.03–0.04 for all three.</li>
+<li><strong>The cost:</strong> Medium and High recall fall (GB High 0.75 → 0.67), and macro-F1 changes little: GB 0.570 → 0.560, LR 0.563 → 0.558, RF 0.563 → 0.566.</li>
+<li><strong>Conclusion:</strong> with the primary metric (macro-F1), weighting does not help GB or LR, which is why the tuner left it off for GB. It helps balanced accuracy and is useful if missing non-users matters more than missing high spenders. Stage 4 tests these differences formally (Section 6.1).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eb718732">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9401,12 +10176,12 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=65aaa6da">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c2a3d273">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">sel</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="n">res</span><span class="o">.</span><span class="n">features</span> <span class="o">==</span> <span class="s2">"Selected (in-fold)"</span><span class="p">]</span>
@@ -9535,7 +10310,7 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f04a482a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4350f6d3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9546,7 +10321,470 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=223fa58c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b3233b0e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="9.1-%C2%B7-Both-Stage-2-selection-methods,-refitted-inside-every-outer-training-fold">9.1 · Both Stage 2 selection methods, refitted inside every outer training fold<a class="anchor-link" href="#9.1-%C2%B7-Both-Stage-2-selection-methods,-refitted-inside-every-outer-training-fold">¶</a></h3><p>The selected-feature workflow uses the union of two selectors from <strong>different families</strong>: a <strong>filter</strong> (mutual information, top 10 variables) and an <strong>embedded</strong> method (L1-regularised multinomial logistic regression, C = 0.01). To show what each one does, both are refitted separately on every outer training part, with that fold's own bins, after fitting the preprocessor on the same training part. No pooled ranking is used: each fold selects from its own training data only. Stability is measured by <strong>selection frequency</strong> (out of 10 folds) and the <strong>Jaccard index</strong> (size of the intersection ÷ size of the union) between the sets chosen in every pair of folds (1 = identical sets).</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d47e1638">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">SEL_FILE</span> <span class="o">=</span> <span class="n">RES</span> <span class="o">/</span> <span class="s2">"selection_by_method_and_fold.csv"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">select_once</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">method</span><span class="p">):</span>
+    <span class="n">tr</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">folds</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+    <span class="n">y_bins</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">apply_bins</span><span class="p">(</span><span class="n">y_train</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span> <span class="n">d2</span><span class="o">.</span><span class="n">fit_bins</span><span class="p">(</span><span class="n">y_train</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span> <span class="n">m</span><span class="p">))</span>
+    <span class="n">Z</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">make_preprocessor</span><span class="p">()</span><span class="o">.</span><span class="n">set_output</span><span class="p">(</span><span class="n">transform</span><span class="o">=</span><span class="s2">"pandas"</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">tr</span><span class="p">])</span>
+    <span class="n">chosen</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">FoldFeatureSelector</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">y_bins</span><span class="p">)</span><span class="o">.</span><span class="n">selected_variables_</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"fold"</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"binning"</span><span class="p">:</span> <span class="n">m</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">:</span> <span class="n">method</span><span class="p">,</span> <span class="s2">"n_selected"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">chosen</span><span class="p">),</span> <span class="s2">"selected"</span><span class="p">:</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chosen</span><span class="p">)}</span>
+
+<span class="k">if</span> <span class="n">SEL_FILE</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+    <span class="n">selm</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">SEL_FILE</span><span class="p">);</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Loaded saved selection audit"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">selm</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">Parallel</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=-</span><span class="mi">1</span><span class="p">)(</span><span class="n">delayed</span><span class="p">(</span><span class="n">select_once</span><span class="p">)(</span><span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">meth</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">folds</span><span class="p">))</span>
+                                            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span> <span class="k">for</span> <span class="n">meth</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"mi"</span><span class="p">,</span> <span class="s2">"l1"</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">]))</span>
+    <span class="n">selm</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">SEL_FILE</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">);</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Selection refitted 60 times in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="n">selm</span><span class="p">[</span><span class="s2">"set"</span><span class="p">]</span> <span class="o">=</span> <span class="n">selm</span><span class="o">.</span><span class="n">selected</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">", "</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="nb">set</span><span class="p">)</span>
+<span class="n">LABEL</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"mi"</span><span class="p">:</span> <span class="s2">"Mutual information (filter)"</span><span class="p">,</span> <span class="s2">"l1"</span><span class="p">:</span> <span class="s2">"L1 logistic (embedded)"</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">:</span> <span class="s2">"Union (used in models)"</span><span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">jaccard</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span> <span class="o">|</span> <span class="n">b</span><span class="p">)</span>
+
+<span class="n">stab</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">meth</span><span class="p">),</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">selm</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"binning"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">],</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="n">sets</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"fold"</span><span class="p">)</span><span class="o">.</span><span class="n">set</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="n">pair</span> <span class="o">=</span> <span class="p">[</span><span class="n">jaccard</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sets</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">sets</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]]</span>
+    <span class="n">stab</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"Binning"</span><span class="p">:</span> <span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">[</span><span class="n">m</span><span class="p">],</span> <span class="s2">"Method"</span><span class="p">:</span> <span class="n">LABEL</span><span class="p">[</span><span class="n">meth</span><span class="p">],</span> <span class="s2">"Variables kept (mean)"</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">n_selected</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+                 <span class="s2">"Min"</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">n_selected</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">"Max"</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">n_selected</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="s2">"Mean pairwise Jaccard"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">pair</span><span class="p">),</span> <span class="s2">"Lowest Jaccard"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">pair</span><span class="p">)})</span>
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">:</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">selm</span><span class="p">[</span><span class="n">selm</span><span class="o">.</span><span class="n">binning</span> <span class="o">==</span> <span class="n">m</span><span class="p">]</span>
+    <span class="n">agree</span> <span class="o">=</span> <span class="p">[</span><span class="n">jaccard</span><span class="p">(</span><span class="n">g</span><span class="p">[(</span><span class="n">g</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"mi"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">fold</span> <span class="o">==</span> <span class="n">k</span><span class="p">)]</span><span class="o">.</span><span class="n">set</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">g</span><span class="p">[(</span><span class="n">g</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"l1"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">fold</span> <span class="o">==</span> <span class="n">k</span><span class="p">)]</span><span class="o">.</span><span class="n">set</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">folds</span><span class="p">))]</span>
+    <span class="n">stab</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"Binning"</span><span class="p">:</span> <span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">[</span><span class="n">m</span><span class="p">],</span> <span class="s2">"Method"</span><span class="p">:</span> <span class="s2">"MI vs L1 agreement (same fold)"</span><span class="p">,</span> <span class="s2">"Mean pairwise Jaccard"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">agree</span><span class="p">),</span> <span class="s2">"Lowest Jaccard"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">agree</span><span class="p">)})</span>
+<span class="n">stab</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">stab</span><span class="p">);</span> <span class="n">stab</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">RES</span> <span class="o">/</span> <span class="s2">"selection_stability_jaccard.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">stab</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"Binning"</span><span class="p">,</span> <span class="s2">"Method"</span><span class="p">]))</span>
+
+<span class="n">MEANING</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"AGE22X"</span><span class="p">:</span> <span class="s2">"Age (years)"</span><span class="p">,</span> <span class="s2">"EDUCYR"</span><span class="p">:</span> <span class="s2">"Years of education"</span><span class="p">,</span> <span class="s2">"FAMINC22"</span><span class="p">:</span> <span class="s2">"Family income (US$)"</span><span class="p">,</span>
+           <span class="s2">"POVCAT22"</span><span class="p">:</span> <span class="s2">"Family income as </span><span class="si">% o</span><span class="s2">f poverty line (5 groups)"</span><span class="p">,</span> <span class="s2">"RTHLTH53"</span><span class="p">:</span> <span class="s2">"Self-rated physical health (1 excellent – 5 poor)"</span><span class="p">,</span>
+           <span class="s2">"MNHLTH53"</span><span class="p">:</span> <span class="s2">"Self-rated mental health (1 excellent – 5 poor)"</span><span class="p">,</span> <span class="s2">"SEX"</span><span class="p">:</span> <span class="s2">"Sex"</span><span class="p">,</span> <span class="s2">"RACETHX"</span><span class="p">:</span> <span class="s2">"Race / ethnicity"</span><span class="p">,</span>
+           <span class="s2">"REGION22"</span><span class="p">:</span> <span class="s2">"Census region"</span><span class="p">,</span> <span class="s2">"MARRY22X"</span><span class="p">:</span> <span class="s2">"Marital status"</span><span class="p">,</span> <span class="s2">"INSCOV22"</span><span class="p">:</span> <span class="s2">"Insurance coverage (private / public only / uninsured)"</span><span class="p">,</span>
+           <span class="s2">"EMPST53"</span><span class="p">:</span> <span class="s2">"Employment status"</span><span class="p">,</span> <span class="s2">"HIBPDX"</span><span class="p">:</span> <span class="s2">"Ever diagnosed: high blood pressure"</span><span class="p">,</span> <span class="s2">"CHDDX"</span><span class="p">:</span> <span class="s2">"Ever diagnosed: coronary heart disease"</span><span class="p">,</span>
+           <span class="s2">"STRKDX"</span><span class="p">:</span> <span class="s2">"Ever diagnosed: stroke"</span><span class="p">,</span> <span class="s2">"EMPHDX"</span><span class="p">:</span> <span class="s2">"Ever diagnosed: emphysema"</span><span class="p">,</span> <span class="s2">"ARTHDX"</span><span class="p">:</span> <span class="s2">"Ever diagnosed: arthritis"</span><span class="p">,</span>
+           <span class="s2">"ASTHDX"</span><span class="p">:</span> <span class="s2">"Ever diagnosed: asthma"</span><span class="p">,</span> <span class="s2">"CANCERDX"</span><span class="p">:</span> <span class="s2">"Ever diagnosed: cancer"</span><span class="p">,</span> <span class="s2">"DIABDX_M18"</span><span class="p">:</span> <span class="s2">"Ever diagnosed: diabetes"</span><span class="p">}</span>
+<span class="n">freq</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">LABEL</span><span class="p">[</span><span class="n">meth</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">' ('</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> · </span><span class="si">{</span><span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">[</span><span class="n">m</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="p">[</span><span class="n">selm</span><span class="p">[(</span><span class="n">selm</span><span class="o">.</span><span class="n">binning</span> <span class="o">==</span> <span class="n">m</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">selm</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="n">meth</span><span class="p">)]</span><span class="o">.</span><span class="n">set</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">d2</span><span class="o">.</span><span class="n">PREDICTORS</span><span class="p">]</span>
+                     <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span> <span class="k">for</span> <span class="n">meth</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"mi"</span><span class="p">,</span> <span class="s2">"l1"</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">]},</span> <span class="n">index</span><span class="o">=</span><span class="n">d2</span><span class="o">.</span><span class="n">PREDICTORS</span><span class="p">)</span>
+<span class="n">freq</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"Meaning"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">MEANING</span><span class="p">))</span>
+<span class="n">freq</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"Variable"</span>
+<span class="n">freq</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">RES</span> <span class="o">/</span> <span class="s2">"selection_frequency_by_method.csv"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">freq</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">freq</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Selection refitted 60 times in 5 s
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th></th>
+<th>Variables kept (mean)</th>
+<th>Min</th>
+<th>Max</th>
+<th>Mean pairwise Jaccard</th>
+<th>Lowest Jaccard</th>
+</tr>
+<tr>
+<th>Binning</th>
+<th>Method</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th rowspan="3" valign="top">Equal frequency</th>
+<th>Mutual information (filter)</th>
+<td>10.0</td>
+<td>10.0</td>
+<td>10.0</td>
+<td>0.964</td>
+<td>0.818</td>
+</tr>
+<tr>
+<th>L1 logistic (embedded)</th>
+<td>15.4</td>
+<td>14.0</td>
+<td>16.0</td>
+<td>0.944</td>
+<td>0.875</td>
+</tr>
+<tr>
+<th>Union (used in models)</th>
+<td>16.3</td>
+<td>15.0</td>
+<td>17.0</td>
+<td>0.936</td>
+<td>0.824</td>
+</tr>
+<tr>
+<th rowspan="3" valign="top">log1p + K-means</th>
+<th>Mutual information (filter)</th>
+<td>10.0</td>
+<td>10.0</td>
+<td>10.0</td>
+<td>0.907</td>
+<td>0.818</td>
+</tr>
+<tr>
+<th>L1 logistic (embedded)</th>
+<td>14.5</td>
+<td>14.0</td>
+<td>15.0</td>
+<td>0.946</td>
+<td>0.875</td>
+</tr>
+<tr>
+<th>Union (used in models)</th>
+<td>16.0</td>
+<td>15.0</td>
+<td>17.0</td>
+<td>0.944</td>
+<td>0.882</td>
+</tr>
+<tr>
+<th>Equal frequency</th>
+<th>MI vs L1 agreement (same fold)</th>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.559</td>
+<td>0.529</td>
+</tr>
+<tr>
+<th>log1p + K-means</th>
+<th>MI vs L1 agreement (same fold)</th>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.534</td>
+<td>0.471</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Meaning</th>
+<th>Mutual information · Equal frequency</th>
+<th>L1 logistic · Equal frequency</th>
+<th>Union · Equal frequency</th>
+<th>Mutual information · log1p + K-means</th>
+<th>L1 logistic · log1p + K-means</th>
+<th>Union · log1p + K-means</th>
+</tr>
+<tr>
+<th>Variable</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>AGE22X</th>
+<td>Age (years)</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>EDUCYR</th>
+<td>Years of education</td>
+<td>1</td>
+<td>10</td>
+<td>10</td>
+<td>1</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>CANCERDX</th>
+<td>Ever diagnosed: cancer</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>ASTHDX</th>
+<td>Ever diagnosed: asthma</td>
+<td>0</td>
+<td>10</td>
+<td>10</td>
+<td>0</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>ARTHDX</th>
+<td>Ever diagnosed: arthritis</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>HIBPDX</th>
+<td>Ever diagnosed: high blood pressure</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>EMPST53</th>
+<td>Employment status</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>2</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>INSCOV22</th>
+<td>Insurance coverage (private / public only / uninsured)</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>RACETHX</th>
+<td>Race / ethnicity</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>SEX</th>
+<td>Sex</td>
+<td>0</td>
+<td>10</td>
+<td>10</td>
+<td>0</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>MNHLTH53</th>
+<td>Self-rated mental health (1 excellent – 5 poor)</td>
+<td>0</td>
+<td>10</td>
+<td>10</td>
+<td>0</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>RTHLTH53</th>
+<td>Self-rated physical health (1 excellent – 5 poor)</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>POVCAT22</th>
+<td>Family income as % of poverty line (5 groups)</td>
+<td>0</td>
+<td>10</td>
+<td>10</td>
+<td>0</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>DIABDX_M18</th>
+<td>Ever diagnosed: diabetes</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<th>FAMINC22</th>
+<td>Family income (US$)</td>
+<td>9</td>
+<td>0</td>
+<td>9</td>
+<td>10</td>
+<td>2</td>
+<td>10</td>
+</tr>
+<tr>
+<th>CHDDX</th>
+<td>Ever diagnosed: coronary heart disease</td>
+<td>0</td>
+<td>8</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<th>REGION22</th>
+<td>Census region</td>
+<td>0</td>
+<td>6</td>
+<td>6</td>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<th>MARRY22X</th>
+<td>Marital status</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>7</td>
+<td>0</td>
+<td>7</td>
+</tr>
+<tr>
+<th>STRKDX</th>
+<td>Ever diagnosed: stroke</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<th>EMPHDX</th>
+<td>Ever diagnosed: emphysema</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=227d6d21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>What each selector keeps, and how stable it is.</strong></p>
+<ul>
+<li><strong>The two methods disagree in what they keep but are each very stable.</strong> Mutual information always keeps exactly 10 variables. L1 keeps 14–16. Within a method the mean pairwise Jaccard index across folds is 0.91–0.96, so each method chooses almost the same set in every fold. Between methods in the same fold the Jaccard index is only 0.53–0.56, because they look for different things.</li>
+<li><strong>Mutual information (filter)</strong> scores each variable on its own. It favours the strongest single signals: age, insurance, physical health, race/ethnicity, employment, family income and the chronic conditions (blood pressure, arthritis, cancer, diabetes).</li>
+<li><strong>L1 logistic (embedded)</strong> keeps variables that add information <em>given the others</em>. It also keeps education, poverty category, mental health, sex and asthma, which add small independent effects. It drops family income, because poverty category already carries most of the same information (Spearman ρ 0.90 in Stage 2).</li>
+<li><strong>Always kept by the union (10/10 folds, both binnings):</strong> age, education, poverty category, physical and mental health, sex, race/ethnicity, insurance, employment, blood pressure, arthritis, asthma, cancer and diabetes. These are the access-to-care and need-for-care factors that health economics links to spending.</li>
+<li><strong>Never kept:</strong> stroke and emphysema (rare in the sample, with little extra signal beyond age and health ratings).</li>
+<li><strong>Binning-dependent:</strong> coronary heart disease (8/10 with equal frequency, 0/10 with K-means), marital status (0/10 vs 7/10), region (6/10 vs 3/10) and family income (9/10 vs 10/10).</li>
+<li>Because the selection is refitted inside each training fold, these frequencies describe the data, not a pooled ranking. No pooled ranking was used to choose inputs.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4140c104">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9556,12 +10794,12 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=57e3cd83">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=acea108a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">tm</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"Algorithm"</span><span class="p">],</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)[[</span><span class="s2">"search_time_s"</span><span class="p">,</span> <span class="s2">"refit_time_s"</span><span class="p">,</span> <span class="s2">"predict_time_s"</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
@@ -9654,7 +10892,7 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=42773164">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bd7b6fcb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9671,18 +10909,204 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8288344">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8215a6f6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="11-%C2%B7-Summary-of-Stage-3">11 · Summary of Stage 3<a class="anchor-link" href="#11-%C2%B7-Summary-of-Stage-3">¶</a></h2>
+<h2 id="11-%C2%B7-Integrity-checks-and-run-log">11 · Integrity checks and run log<a class="anchor-link" href="#11-%C2%B7-Integrity-checks-and-run-log">¶</a></h2><p>Before Stage 4 uses these results, the cell below checks that the experiment is complete and leak-free.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3ed591a8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">key</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"algorithm"</span><span class="p">,</span> <span class="s2">"binning"</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">]</span>
+<span class="n">cm_cols</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"cm_</span><span class="si">{</span><span class="n">i</span><span class="si">}{</span><span class="n">j</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<span class="n">val_n</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">va</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="n">va</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">folds</span><span class="p">)})</span>
+<span class="n">repeat_ok</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">folds</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span> <span class="o">*</span> <span class="n">r</span><span class="p">,</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">r</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)])),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y_train</span><span class="p">)))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">checks</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"One row per configuration × outer fold (220 rows, no duplicates)"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">res</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">CONFIGS</span><span class="p">)</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">folds</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">res</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(),</span>
+    <span class="s2">"Every configuration has all 10 folds"</span><span class="p">:</span> <span class="n">res</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"algorithm"</span><span class="p">,</span> <span class="s2">"binning"</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">])</span><span class="o">.</span><span class="n">fold</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">folds</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span>
+    <span class="s2">"No missing scores (4 metrics + inner score)"</span><span class="p">:</span> <span class="n">res</span><span class="p">[</span><span class="n">metrics</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"inner_cv_macro_f1"</span><span class="p">]]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span>
+    <span class="s2">"Confusion-matrix totals equal the validation size of their fold"</span><span class="p">:</span> <span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="n">cm_cols</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">==</span> <span class="n">res</span><span class="o">.</span><span class="n">fold</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">val_n</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span>
+    <span class="s2">"Same validation cases for every learner and variant (folds = Stage 2 folds)"</span><span class="p">:</span> <span class="n">same</span><span class="p">,</span>
+    <span class="s2">"Each CV repeat validates every training row exactly once"</span><span class="p">:</span> <span class="n">repeat_ok</span><span class="p">,</span>
+    <span class="s2">"No test leakage: folds index training rows only; test rows kept separate"</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">tr</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">va</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">for</span> <span class="n">tr</span><span class="p">,</span> <span class="n">va</span> <span class="ow">in</span> <span class="n">folds</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span>
+                                                                                <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_test</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span>
+    <span class="s2">"Bin edges refitted per split (cut points differ across outer folds)"</span><span class="p">:</span> <span class="n">res</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"binning"</span><span class="p">)</span><span class="o">.</span><span class="n">edge_med_high</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="o">.</span><span class="n">gt</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span>
+    <span class="s2">"No person identifiers or individual predictions in results/stage3"</span><span class="p">:</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">d2</span><span class="o">.</span><span class="n">ID</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">errors</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">RES</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.csv"</span><span class="p">)),</span>
+<span class="p">}</span>
+<span class="n">chk</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"Check"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">checks</span><span class="p">),</span> <span class="s2">"Passed"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">checks</span><span class="o">.</span><span class="n">values</span><span class="p">())})</span>
+<span class="n">chk</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">RES</span> <span class="o">/</span> <span class="s2">"integrity_checks.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">chk</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Check"</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">chk</span><span class="o">.</span><span class="n">Passed</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="n">chk</span><span class="p">[</span><span class="o">~</span><span class="n">chk</span><span class="o">.</span><span class="n">Passed</span><span class="p">]</span>
+
+<span class="n">run_log</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
+    <span class="p">{</span><span class="s2">"Step"</span><span class="p">:</span> <span class="s2">"First full run, regress-then-bin rows"</span><span class="p">,</span> <span class="s2">"Problem"</span><span class="p">:</span> <span class="s2">"fold_results.csv could not be re-read (pandas ParserError: expected 26 fields, saw 29) "</span>
+     <span class="s2">"because REG rows add three regression-error columns"</span><span class="p">,</span> <span class="s2">"Fix"</span><span class="p">:</span> <span class="s2">"Fixed column list (COLUMNS) and reindex before every append; the 210 rows already saved "</span>
+     <span class="s2">"were padded to 29 columns, and the remaining 10 REG folds were trained on re-running (results resume from the file)"</span><span class="p">,</span> <span class="s2">"Effect on results"</span><span class="p">:</span> <span class="s2">"None: no saved fold was retrained or changed"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Step"</span><span class="p">:</span> <span class="s2">"All 220 outer-fold fits"</span><span class="p">,</span> <span class="s2">"Problem"</span><span class="p">:</span> <span class="s2">"No failed outer fits"</span><span class="p">,</span> <span class="s2">"Fix"</span><span class="p">:</span> <span class="s2">"-"</span><span class="p">,</span> <span class="s2">"Effect on results"</span><span class="p">:</span> <span class="s2">"-"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Step"</span><span class="p">:</span> <span class="s2">"Warnings"</span><span class="p">,</span> <span class="s2">"Problem"</span><span class="p">:</span> <span class="s2">"FutureWarning / UserWarning (e.g. convergence notices) are hidden for readability"</span><span class="p">,</span> <span class="s2">"Fix"</span><span class="p">:</span> <span class="s2">"Early stopping and max_iter limits set for MLP, GB and LR"</span><span class="p">,</span>
+     <span class="s2">"Effect on results"</span><span class="p">:</span> <span class="s2">"Scores are taken as produced"</span><span class="p">},</span>
+<span class="p">])</span>
+<span class="n">run_log</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">RES</span> <span class="o">/</span> <span class="s2">"run_log.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">pd</span><span class="o">.</span><span class="n">option_context</span><span class="p">(</span><span class="s2">"display.max_colwidth"</span><span class="p">,</span> <span class="mi">200</span><span class="p">):</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">run_log</span><span class="p">)</span>
+</pre></div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=acacfd63">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Passed</th>
+</tr>
+<tr>
+<th>Check</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>One row per configuration × outer fold (220 rows, no duplicates)</th>
+<td>True</td>
+</tr>
+<tr>
+<th>Every configuration has all 10 folds</th>
+<td>True</td>
+</tr>
+<tr>
+<th>No missing scores (4 metrics + inner score)</th>
+<td>True</td>
+</tr>
+<tr>
+<th>Confusion-matrix totals equal the validation size of their fold</th>
+<td>True</td>
+</tr>
+<tr>
+<th>Same validation cases for every learner and variant (folds = Stage 2 folds)</th>
+<td>True</td>
+</tr>
+<tr>
+<th>Each CV repeat validates every training row exactly once</th>
+<td>True</td>
+</tr>
+<tr>
+<th>No test leakage: folds index training rows only; test rows kept separate</th>
+<td>True</td>
+</tr>
+<tr>
+<th>Bin edges refitted per split (cut points differ across outer folds)</th>
+<td>True</td>
+</tr>
+<tr>
+<th>No person identifiers or individual predictions in results/stage3</th>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Step</th>
+<th>Problem</th>
+<th>Fix</th>
+<th>Effect on results</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>First full run, regress-then-bin rows</td>
+<td>fold_results.csv could not be re-read (pandas ParserError: expected 26 fields, saw 29) because REG rows add three regression-error columns</td>
+<td>Fixed column list (COLUMNS) and reindex before every append; the 210 rows already saved were padded to 29 columns, and the remaining 10 REG folds were trained on re-running (results resume from th...</td>
+<td>None: no saved fold was retrained or changed</td>
+</tr>
+<tr>
+<th>1</th>
+<td>All 220 outer-fold fits</td>
+<td>No failed outer fits</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<th>2</th>
+<td>Warnings</td>
+<td>FutureWarning / UserWarning (e.g. convergence notices) are hidden for readability</td>
+<td>Early stopping and max_iter limits set for MLP, GB and LR</td>
+<td>Scores are taken as produced</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c5c31091">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="12-%C2%B7-Summary-of-Stage-3">12 · Summary of Stage 3<a class="anchor-link" href="#12-%C2%B7-Summary-of-Stage-3">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31c186ee">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9702,13 +11126,13 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=38756545">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2ac1f102">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Outputs-for-Stage-4-(d2_stage3_results/,-no-person-level-records)">Outputs for Stage 4 (<code>d2_stage3_results/</code>, no person-level records)<a class="anchor-link" href="#Outputs-for-Stage-4-(d2_stage3_results/,-no-person-level-records)">¶</a></h3><table>
+<h3 id="Outputs-for-Stage-4-(results/stage3/,-no-person-level-records)">Outputs for Stage 4 (<code>results/stage3/</code>, no person-level records)<a class="anchor-link" href="#Outputs-for-Stage-4-(results/stage3/,-no-person-level-records)">¶</a></h3><table>
 <thead>
 <tr>
 <th>File</th>
@@ -9717,31 +11141,56 @@ Outer folds: 10 · identical to Stage 2: True · final bin edges identical to St
 </thead>
 <tbody>
 <tr>
-<td><code>fold_results.csv</code></td>
-<td>One row per configuration × outer fold (220 rows): four metrics, confusion-matrix counts, tuned hyperparameters, inner score, variables kept, bin edges, timings; regression errors for regress-then-bin</td>
+<td><code>experiment_record.json</code>, <code>split_procedure.json</code></td>
+<td>Data source and version (SHA-256), row counts, target, predictors, exclusions; split procedure and seeds</td>
 </tr>
 <tr>
-<td><code>cv_summary_mean_sd.csv</code></td>
-<td>Mean ± SD of each metric per configuration</td>
+<td><code>bin_edges_and_class_counts_by_split.csv</code></td>
+<td>Cut points in US$, ordered K-means centres and class counts for every outer and inner split, both binnings</td>
+</tr>
+<tr>
+<td><code>configuration_table.csv</code></td>
+<td>The 22 configurations checked before training (20 classifiers + continuous benchmark)</td>
 </tr>
 <tr>
 <td><code>search_spaces.csv</code></td>
-<td>Search space and fixed settings per algorithm</td>
+<td>Tuning ranges and fixed settings per algorithm</td>
+</tr>
+<tr>
+<td><code>fold_results.csv</code></td>
+<td>One row per configuration × outer fold (220 rows): four metrics, confusion-matrix counts, tuned hyperparameters, inner score, variables kept, bin edges, fit and prediction times; regression errors for regress-then-bin</td>
+</tr>
+<tr>
+<td><code>cv_summary_mean_sd.csv</code>, <code>cv_macro_f1_overview.png</code></td>
+<td>Mean ± SD of each metric per configuration, overview chart</td>
 </tr>
 <tr>
 <td><code>tuned_hyperparameters_by_fold.csv</code>, <code>tuned_hyperparameters_summary.csv</code></td>
-<td>Tuned settings per fold and their summary</td>
+<td>Best settings per fold and their summary</td>
 </tr>
 <tr>
-<td><code>timing_summary.csv</code>, <code>cv_macro_f1_overview.png</code></td>
-<td>Timing table and overview chart</td>
+<td><code>balancing_comparison_folds.csv</code></td>
+<td>Untreated vs class-weighted refits (K-means bands, LR / RF / GB)</td>
 </tr>
 <tr>
-<td><code>d2_models.py</code> (project folder)</td>
+<td><code>selection_by_method_and_fold.csv</code>, <code>selection_frequency_by_method.csv</code>, <code>selection_stability_jaccard.csv</code></td>
+<td>In-fold selection by method: variables kept, counts, frequency, Jaccard stability, meaning</td>
+</tr>
+<tr>
+<td><code>timing_summary.csv</code></td>
+<td>Search, refit and prediction times</td>
+</tr>
+<tr>
+<td><code>integrity_checks.csv</code>, <code>run_log.csv</code></td>
+<td>Completeness and leakage checks; failed runs and fixes</td>
+</tr>
+<tr>
+<td><code>d2_models.py</code> (D2 folder)</td>
 <td>Reusable estimators, scorers, algorithms and search spaces, imported by Stage 4</td>
 </tr>
 </tbody>
 </table>
+<p>Individual predictions are not saved (they are person-level); Stage 4 uses the fold-level scores and confusion-matrix counts with matching fold IDs.</p>
 <p><strong>AI-use declaration:</strong> The code and text of this notebook were drafted with the assistance of Claude (Anthropic), an AI assistant.</p>
 </div>
 </div>

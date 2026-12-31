@@ -1,0 +1,5 @@
+Metric,Range / unit,Better,Meaning
+Macro-F1,"0–1, unitless",higher ↑,Mean of the per-class F1 scores; each band counts equally (primary metric)
+Balanced accuracy,"0–1, unitless",higher ↑,Mean of the per-class recalls
+QWK,"−1 to 1, unitless",higher ↑,Agreement on the ordered bands; far misses (Low ↔ High) cost 4× an adjacent miss
+MAE (bins),"0–2, bands",lower ↓,"Average distance between true and predicted band index (Low 0, Medium 1, High 2)"

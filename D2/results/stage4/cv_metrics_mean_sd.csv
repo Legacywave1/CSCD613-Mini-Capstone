@@ -1,4 +1,4 @@
-Binning,Features,Algorithm,Macro-F1,Balanced accuracy,QWK,MAE (bins)
+Binning,Features,Algorithm,Macro-F1 ↑,Balanced accuracy ↑,QWK ↑,MAE (bins) ↓
 Equal frequency,All features,LR,0.562 ± 0.007,0.565 ± 0.007,0.521 ± 0.008,0.508 ± 0.008
 Equal frequency,Selected (in-fold),LR,0.563 ± 0.009,0.567 ± 0.009,0.521 ± 0.013,0.507 ± 0.011
 Equal frequency,All features,KNN,0.546 ± 0.007,0.548 ± 0.008,0.486 ± 0.011,0.530 ± 0.010

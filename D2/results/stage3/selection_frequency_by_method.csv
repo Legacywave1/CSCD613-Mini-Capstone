@@ -1,0 +1,21 @@
+Variable,Meaning,Mutual information · Equal frequency,L1 logistic · Equal frequency,Union · Equal frequency,Mutual information · log1p + K-means,L1 logistic · log1p + K-means,Union · log1p + K-means
+AGE22X,Age (years),10,10,10,10,10,10
+EDUCYR,Years of education,1,10,10,1,10,10
+FAMINC22,Family income (US$),9,0,9,10,2,10
+POVCAT22,Family income as % of poverty line (5 groups),0,10,10,0,10,10
+RTHLTH53,Self-rated physical health (1 excellent – 5 poor),10,10,10,10,10,10
+MNHLTH53,Self-rated mental health (1 excellent – 5 poor),0,10,10,0,10,10
+SEX,Sex,0,10,10,0,10,10
+RACETHX,Race / ethnicity,10,10,10,10,10,10
+REGION22,Census region,0,6,6,0,3,3
+MARRY22X,Marital status,0,0,0,7,0,7
+INSCOV22,Insurance coverage (private / public only / uninsured),10,10,10,10,10,10
+EMPST53,Employment status,10,10,10,2,10,10
+HIBPDX,Ever diagnosed: high blood pressure,10,10,10,10,10,10
+CHDDX,Ever diagnosed: coronary heart disease,0,8,8,0,0,0
+STRKDX,Ever diagnosed: stroke,0,0,0,0,0,0
+EMPHDX,Ever diagnosed: emphysema,0,0,0,0,0,0
+ARTHDX,Ever diagnosed: arthritis,10,10,10,10,10,10
+ASTHDX,Ever diagnosed: asthma,0,10,10,0,10,10
+CANCERDX,Ever diagnosed: cancer,10,10,10,10,10,10
+DIABDX_M18,Ever diagnosed: diabetes,10,10,10,10,10,10

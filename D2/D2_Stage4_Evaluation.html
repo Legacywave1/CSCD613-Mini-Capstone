@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cb79069d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca842a86">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7849,14 +7849,26 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>At least one explainability view of the best model</td>
 <td>10</td>
 </tr>
+<tr>
+<td>Cut points in dollars, class counts, adjacent vs Low ↔ High errors (project card)</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Untreated vs balanced training (Wilcoxon, one factor at a time)</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td>Report-ready recommendation (<code>results/stage4/recommendation.md</code>)</td>
+<td>11</td>
+</tr>
 </tbody>
 </table>
-<p><strong>How to run.</strong> Run Stage 2 and Stage 3 first in the same folder (this notebook reads <code>d2_stage3_results/fold_results.csv</code> and imports <code>d2_pipeline.py</code> and <code>d2_models.py</code>). Then run all cells in order (about 3–5 minutes; the final model is tuned once on the full training set). The hold-out test set is used <strong>once</strong>, in Section 9, after the model has been chosen.</p>
+<p><strong>How to run.</strong> Run Stage 2 and Stage 3 first in the same folder (this notebook reads <code>results/stage3/fold_results.csv</code> and imports <code>d2_pipeline.py</code> and <code>d2_models.py</code>). Then run all cells in order (about 3–5 minutes; the final model is tuned once on the full training set). The hold-out test set is used <strong>once</strong>, in Section 9, after the model has been chosen.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dfa6ce18">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9d8361c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7866,7 +7878,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f4cfa833">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2465f342">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7882,7 +7894,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">WORK</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">WORK</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Working folder:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>
-<span class="k">for</span> <span class="n">needed</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"d2_pipeline.py"</span><span class="p">,</span> <span class="s2">"d2_models.py"</span><span class="p">,</span> <span class="s2">"d2_stage3_results/fold_results.csv"</span><span class="p">]:</span>
+<span class="k">for</span> <span class="n">needed</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"d2_pipeline.py"</span><span class="p">,</span> <span class="s2">"d2_models.py"</span><span class="p">,</span> <span class="s2">"results/stage3/fold_results.csv"</span><span class="p">]:</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">needed</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">needed</span><span class="si">}</span><span class="s2"> not found: run the Stage 2 and Stage 3 notebooks in this folder first."</span><span class="p">)</span>
 </pre></div>
@@ -7904,7 +7916,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=761786e0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1013021e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7914,7 +7926,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e7399fb8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=517a3828">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7940,13 +7952,13 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">)</span>
 <span class="n">SEED</span> <span class="o">=</span> <span class="mi">42</span>
-<span class="n">OUT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"d2_stage4_results"</span><span class="p">);</span> <span class="n">OUT</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">OUT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"results/stage4"</span><span class="p">);</span> <span class="n">OUT</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.width"</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="s2">"display.max_columns"</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"display.max_colwidth"</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">110</span><span class="p">,</span> <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Python </span><span class="si">{</span><span class="n">platform</span><span class="o">.</span><span class="n">python_version</span><span class="p">()</span><span class="si">}</span><span class="s2"> · numpy </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2"> · pandas </span><span class="si">{</span><span class="n">pd</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2"> · "</span>
       <span class="sa">f</span><span class="s2">"scikit-learn </span><span class="si">{</span><span class="n">sklearn</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2"> · scipy </span><span class="si">{</span><span class="n">scipy</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-<span class="n">res</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"d2_stage3_results/fold_results.csv"</span><span class="p">)</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"results/stage3/fold_results.csv"</span><span class="p">)</span>
 <span class="n">ALGS</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">dm</span><span class="o">.</span><span class="n">ALGORITHMS</span><span class="p">)</span>
 <span class="n">NAMES</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ALGS</span><span class="p">},</span> <span class="s2">"REG"</span><span class="p">:</span> <span class="s2">"REG"</span><span class="p">}</span>
 <span class="n">FEATS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"All features"</span><span class="p">,</span> <span class="s2">"Selected (in-fold)"</span><span class="p">]</span>
@@ -7966,14 +7978,20 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Python 3.9.6 · numpy 2.0.2 · pandas 2.3.3 · scikit-learn 1.6.1 · scipy 1.13.1
-220 fold results: 22 configurations × 10 outer folds
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>220 fold results: 22 configurations × 10 outer folds
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14538021">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=55e44cf7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7983,7 +8001,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4a4ce3e7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0edabde9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7991,10 +8009,100 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">DEFS</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
+    <span class="p">{</span><span class="s2">"Metric"</span><span class="p">:</span> <span class="s2">"Macro-F1"</span><span class="p">,</span> <span class="s2">"Range / unit"</span><span class="p">:</span> <span class="s2">"0–1, unitless"</span><span class="p">,</span> <span class="s2">"Better"</span><span class="p">:</span> <span class="s2">"higher ↑"</span><span class="p">,</span> <span class="s2">"Meaning"</span><span class="p">:</span> <span class="s2">"Mean of the per-class F1 scores; each band counts equally (primary metric)"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Metric"</span><span class="p">:</span> <span class="s2">"Balanced accuracy"</span><span class="p">,</span> <span class="s2">"Range / unit"</span><span class="p">:</span> <span class="s2">"0–1, unitless"</span><span class="p">,</span> <span class="s2">"Better"</span><span class="p">:</span> <span class="s2">"higher ↑"</span><span class="p">,</span> <span class="s2">"Meaning"</span><span class="p">:</span> <span class="s2">"Mean of the per-class recalls"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Metric"</span><span class="p">:</span> <span class="s2">"QWK"</span><span class="p">,</span> <span class="s2">"Range / unit"</span><span class="p">:</span> <span class="s2">"−1 to 1, unitless"</span><span class="p">,</span> <span class="s2">"Better"</span><span class="p">:</span> <span class="s2">"higher ↑"</span><span class="p">,</span> <span class="s2">"Meaning"</span><span class="p">:</span> <span class="s2">"Agreement on the ordered bands; far misses (Low ↔ High) cost 4× an adjacent miss"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Metric"</span><span class="p">:</span> <span class="s2">"MAE (bins)"</span><span class="p">,</span> <span class="s2">"Range / unit"</span><span class="p">:</span> <span class="s2">"0–2, bands"</span><span class="p">,</span> <span class="s2">"Better"</span><span class="p">:</span> <span class="s2">"lower ↓"</span><span class="p">,</span> <span class="s2">"Meaning"</span><span class="p">:</span> <span class="s2">"Average distance between true and predicted band index (Low 0, Medium 1, High 2)"</span><span class="p">},</span>
+<span class="p">])</span>
+<span class="n">DEFS</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"metric_definitions.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">DEFS</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Metric"</span><span class="p">))</span>
+<span class="n">ARROW</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Macro-F1"</span><span class="p">:</span> <span class="s2">"Macro-F1 ↑"</span><span class="p">,</span> <span class="s2">"Balanced accuracy"</span><span class="p">:</span> <span class="s2">"Balanced accuracy ↑"</span><span class="p">,</span> <span class="s2">"QWK"</span><span class="p">:</span> <span class="s2">"QWK ↑"</span><span class="p">,</span> <span class="s2">"MAE (bins)"</span><span class="p">:</span> <span class="s2">"MAE (bins) ↓"</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Range / unit</th>
+<th>Better</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<th>Metric</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Macro-F1</th>
+<td>0–1, unitless</td>
+<td>higher ↑</td>
+<td>Mean of the per-class F1 scores; each band counts equally (primary metric)</td>
+</tr>
+<tr>
+<th>Balanced accuracy</th>
+<td>0–1, unitless</td>
+<td>higher ↑</td>
+<td>Mean of the per-class recalls</td>
+</tr>
+<tr>
+<th>QWK</th>
+<td>−1 to 1, unitless</td>
+<td>higher ↑</td>
+<td>Agreement on the ordered bands; far misses (Low ↔ High) cost 4× an adjacent miss</td>
+</tr>
+<tr>
+<th>MAE (bins)</th>
+<td>0–2, bands</td>
+<td>lower ↓</td>
+<td>Average distance between true and predicted band index (Low 0, Medium 1, High 2)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=63f71467">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">g</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"binning"</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">,</span> <span class="s2">"algorithm"</span><span class="p">],</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="n">METRICS</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"std"</span><span class="p">])</span>
 <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">m</span><span class="p">:</span> <span class="n">g</span><span class="p">[(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">)]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="s2">"</span><span class="si">{:.3f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" ± "</span> <span class="o">+</span> <span class="n">g</span><span class="p">[(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"std"</span><span class="p">)]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="s2">"</span><span class="si">{:.3f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">METRICS</span><span class="p">})</span>
 <span class="n">table</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">binning</span><span class="o">=</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">binning</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">))</span>
-<span class="n">table</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"binning"</span><span class="p">:</span> <span class="s2">"Binning"</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">:</span> <span class="s2">"Features"</span><span class="p">,</span> <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"Algorithm"</span><span class="p">})</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"Binning"</span><span class="p">,</span> <span class="s2">"Features"</span><span class="p">,</span> <span class="s2">"Algorithm"</span><span class="p">])</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"binning"</span><span class="p">:</span> <span class="s2">"Binning"</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">:</span> <span class="s2">"Features"</span><span class="p">,</span> <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"Algorithm"</span><span class="p">,</span> <span class="o">**</span><span class="n">ARROW</span><span class="p">})</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"Binning"</span><span class="p">,</span> <span class="s2">"Features"</span><span class="p">,</span> <span class="s2">"Algorithm"</span><span class="p">])</span>
 <span class="n">table</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"cv_metrics_mean_sd.csv"</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
 </pre></div>
@@ -8029,10 +8137,10 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <th></th>
 <th></th>
 <th></th>
-<th>Macro-F1</th>
-<th>Balanced accuracy</th>
-<th>QWK</th>
-<th>MAE (bins)</th>
+<th>Macro-F1 ↑</th>
+<th>Balanced accuracy ↑</th>
+<th>QWK ↑</th>
+<th>MAE (bins) ↓</th>
 </tr>
 <tr>
 <th>Binning</th>
@@ -8232,12 +8340,12 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6c9a8594">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7348b225">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="s2">"row"</span><span class="p">)</span>
@@ -8278,7 +8386,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dfe61f86">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=977ce082">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8288,12 +8396,12 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=22ca7bfa">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2d28105a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">cm_cols</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"cm_</span><span class="si">{</span><span class="n">i</span><span class="si">}{</span><span class="n">j</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
@@ -8329,7 +8437,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e8a55dbe">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=39f777b7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8351,22 +8459,23 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=484becaf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=36b99e59">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="4-%C2%B7-Are-the-algorithms-significantly-different?-Friedman-and-Nemenyi-tests">4 · Are the algorithms significantly different? Friedman and Nemenyi tests<a class="anchor-link" href="#4-%C2%B7-Are-the-algorithms-significantly-different?-Friedman-and-Nemenyi-tests">¶</a></h2><p><strong>Method.</strong> For each binning × feature-set block, the five algorithms are ranked within each outer fold (rank 1 = best), and the <strong>Friedman test</strong> checks whether their average ranks differ more than chance would allow. If it does, the <strong>Nemenyi post-hoc test</strong> says which pairs differ: two algorithms differ significantly when their average ranks are further apart than the <strong>critical difference</strong> CD = q<sub>α</sub>·√(k(k+1)/(6N)) (k = 5 algorithms, N = 10 folds, q<sub>0.05</sub> = 2.728; Demšar, 2006). In the CD diagrams, algorithms joined by a thick line are <strong>not</strong> significantly different. Holm correction is applied across the Friedman tests. The tests are run for macro-F1 (the primary metric) and QWK (which accounts for the order of the classes). Regress-then-bin is compared separately in Section 7.</p>
+<p><strong>Comparison units and assumptions.</strong> The unit of comparison is the <strong>outer validation fold</strong>: all five learners are scored on exactly the same 10 folds (matched conditions), so each fold is one block of the Friedman test. Friedman and Wilcoxon are rank-based, so they do not assume normally distributed scores, only that the blocks are comparable and exchangeable. <strong>Dependence between folds:</strong> the 10 folds come from 5-fold CV repeated twice, so their training sets overlap and the scores are positively correlated. The tests treat them as independent, which makes p-values somewhat too small (optimistic). Significant results should be read with that caution, while "not significant" findings are, if anything, conservative.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=32be2541">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a94b6241">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">Q05</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2</span><span class="p">:</span> <span class="mf">1.960</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="mf">2.343</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="mf">2.569</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="mf">2.728</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="mf">2.850</span><span class="p">}</span>   <span class="c1"># Nemenyi critical values, alpha = 0.05 (Demsar, 2006)</span>
@@ -8556,12 +8665,12 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=437b17f2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c133be01">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cd_diagram</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">avg</span><span class="p">,</span> <span class="n">cd</span><span class="p">,</span> <span class="n">title</span><span class="p">):</span>
@@ -8610,7 +8719,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ef63d183">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46a5b6f0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8633,27 +8742,34 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7bb33b74">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f3762f80">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5-%C2%B7-All-features-vs-selected-features-(Wilcoxon-signed-rank)">5 · All features vs selected features (Wilcoxon signed-rank)<a class="anchor-link" href="#5-%C2%B7-All-features-vs-selected-features-(Wilcoxon-signed-rank)">¶</a></h2><p>For each algorithm and binning, the 10 paired fold scores with all 20 predictors and with in-fold selection are compared with the <strong>Wilcoxon signed-rank test</strong> (paired, because both use the same folds). <strong>Cliff's delta</strong> gives the effect size (|δ| &lt; 0.147 negligible, &lt; 0.33 small, &lt; 0.474 medium, otherwise large; positive = selected better), and Holm correction is applied across the 10 tests per metric.</p>
+<h2 id="5-%C2%B7-All-features-vs-selected-features-(Wilcoxon-signed-rank)">5 · All features vs selected features (Wilcoxon signed-rank)<a class="anchor-link" href="#5-%C2%B7-All-features-vs-selected-features-(Wilcoxon-signed-rank)">¶</a></h2><p>For each algorithm and binning, the 10 paired fold scores with all 20 predictors and with in-fold selection are compared with the <strong>Wilcoxon signed-rank test</strong> (paired, because both use the same folds). <strong>Cliff's delta</strong> gives the effect size (|δ| &lt; 0.147 negligible, &lt; 0.33 small, &lt; 0.474 medium, otherwise large; positive = selected better), and Holm correction is applied across the 10 tests per metric. The last column separates <strong>statistical evidence</strong> (Holm p &lt; 0.05) from <strong>practical benefit</strong> (a difference of at least 0.01, about one fold SD of macro-F1).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=97861a38">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=043ff235">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">paired_test</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
     <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
     <span class="k">return</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">else</span> <span class="n">stats</span><span class="o">.</span><span class="n">wilcoxon</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">pvalue</span>
+
+<span class="n">PRACTICAL</span> <span class="o">=</span> <span class="mf">0.01</span>   <span class="c1"># smallest difference treated as practically useful: about one fold SD of macro-F1</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">verdict</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">diff_col</span><span class="p">):</span>
+    <span class="n">sig</span><span class="p">,</span> <span class="n">big</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"p (Holm)"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">diff_col</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="n">PRACTICAL</span>
+    <span class="k">return</span> <span class="p">(</span><span class="s2">"significant and practical"</span> <span class="k">if</span> <span class="n">sig</span> <span class="ow">and</span> <span class="n">big</span> <span class="k">else</span> <span class="s2">"significant, too small to matter"</span> <span class="k">if</span> <span class="n">sig</span>
+            <span class="k">else</span> <span class="s2">"not significant (difference large but uncertain)"</span> <span class="k">if</span> <span class="n">big</span> <span class="k">else</span> <span class="s2">"not significant, negligible"</span><span class="p">)</span>
 
 <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">metric</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Macro-F1"</span><span class="p">,</span> <span class="s2">"QWK"</span><span class="p">]:</span>
@@ -8667,6 +8783,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
                           <span class="s2">"Variables kept (mean)"</span><span class="p">:</span> <span class="n">nvar</span><span class="p">,</span> <span class="s2">"Wilcoxon p"</span><span class="p">:</span> <span class="n">paired_test</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">allf</span><span class="p">),</span>
                           <span class="s2">"Cliff's δ"</span><span class="p">:</span> <span class="n">cliffs_delta</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">allf</span><span class="p">)})</span>
     <span class="n">block</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">block</span><span class="p">);</span> <span class="n">block</span><span class="p">[</span><span class="s2">"p (Holm)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">holm</span><span class="p">(</span><span class="n">block</span><span class="p">[</span><span class="s2">"Wilcoxon p"</span><span class="p">]);</span> <span class="n">block</span><span class="p">[</span><span class="s2">"Effect"</span><span class="p">]</span> <span class="o">=</span> <span class="n">block</span><span class="p">[</span><span class="s2">"Cliff's δ"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">magnitude</span><span class="p">)</span>
+    <span class="n">block</span><span class="p">[</span><span class="s2">"Statistical vs practical"</span><span class="p">]</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">verdict</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">diff_col</span><span class="o">=</span><span class="s2">"Difference (sel − all)"</span><span class="p">)</span>
     <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
 <span class="n">allsel</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">allsel</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"wilcoxon_all_vs_selected.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -8712,6 +8829,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <th>Cliff's δ</th>
 <th>p (Holm)</th>
 <th>Effect</th>
+<th>Statistical vs practical</th>
 </tr>
 </thead>
 <tbody>
@@ -8728,6 +8846,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.06</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>1</th>
@@ -8742,6 +8861,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.10</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>2</th>
@@ -8756,6 +8876,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.22</td>
 <td>1.0000</td>
 <td>small</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>3</th>
@@ -8770,6 +8891,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.12</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>4</th>
@@ -8784,6 +8906,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.10</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>5</th>
@@ -8798,6 +8921,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.10</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>6</th>
@@ -8812,6 +8936,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.22</td>
 <td>1.0000</td>
 <td>small</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>7</th>
@@ -8826,6 +8951,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.16</td>
 <td>1.0000</td>
 <td>small</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>8</th>
@@ -8840,6 +8966,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.12</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>9</th>
@@ -8854,6 +8981,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.06</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>10</th>
@@ -8868,6 +8996,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.10</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>11</th>
@@ -8882,6 +9011,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.30</td>
 <td>1.0000</td>
 <td>small</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>12</th>
@@ -8896,6 +9026,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.30</td>
 <td>0.0195</td>
 <td>small</td>
+<td>significant, too small to matter</td>
 </tr>
 <tr>
 <th>13</th>
@@ -8910,6 +9041,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.12</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>14</th>
@@ -8924,6 +9056,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.08</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>15</th>
@@ -8938,6 +9071,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.20</td>
 <td>0.3340</td>
 <td>small</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>16</th>
@@ -8952,6 +9086,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.02</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>17</th>
@@ -8966,6 +9101,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.10</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>18</th>
@@ -8980,6 +9116,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.20</td>
 <td>1.0000</td>
 <td>small</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>19</th>
@@ -8994,6 +9131,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.14</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 </tbody>
 </table>
@@ -9003,7 +9141,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09bd75fc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff21037c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9019,7 +9157,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8a3c691d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b40ddbd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9029,12 +9167,12 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=60709d71">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b1b700a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="bp">cls</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"d2_results/class_distribution.csv"</span><span class="p">)</span>
@@ -9048,6 +9186,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
                       <span class="s2">"Difference (K-means − EF)"</span><span class="p">:</span> <span class="n">km</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">ef</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">"Wilcoxon p"</span><span class="p">:</span> <span class="n">paired_test</span><span class="p">(</span><span class="n">km</span><span class="p">,</span> <span class="n">ef</span><span class="p">),</span>
                       <span class="s2">"Cliff's δ"</span><span class="p">:</span> <span class="n">cliffs_delta</span><span class="p">(</span><span class="n">km</span><span class="p">,</span> <span class="n">ef</span><span class="p">)})</span>
     <span class="n">block</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">block</span><span class="p">);</span> <span class="n">block</span><span class="p">[</span><span class="s2">"p (Holm)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">holm</span><span class="p">(</span><span class="n">block</span><span class="p">[</span><span class="s2">"Wilcoxon p"</span><span class="p">]);</span> <span class="n">block</span><span class="p">[</span><span class="s2">"Effect"</span><span class="p">]</span> <span class="o">=</span> <span class="n">block</span><span class="p">[</span><span class="s2">"Cliff's δ"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">magnitude</span><span class="p">)</span>
+    <span class="n">block</span><span class="p">[</span><span class="s2">"Statistical vs practical"</span><span class="p">]</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">verdict</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">diff_col</span><span class="o">=</span><span class="s2">"Difference (K-means − EF)"</span><span class="p">)</span>
     <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
 <span class="n">binning_cmp</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">binning_cmp</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"binning_comparison.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -9157,6 +9296,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <th>Cliff's δ</th>
 <th>p (Holm)</th>
 <th>Effect</th>
+<th>Statistical vs practical</th>
 </tr>
 </thead>
 <tbody>
@@ -9171,6 +9311,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.06</td>
 <td>1.0000</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>1</th>
@@ -9183,6 +9324,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.46</td>
 <td>0.4805</td>
 <td>medium</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>2</th>
@@ -9195,6 +9337,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.74</td>
 <td>0.0488</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 <tr>
 <th>3</th>
@@ -9207,6 +9350,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.72</td>
 <td>0.0547</td>
 <td>large</td>
+<td>not significant (difference large but uncertain)</td>
 </tr>
 <tr>
 <th>4</th>
@@ -9219,6 +9363,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.18</td>
 <td>0.9844</td>
 <td>small</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>5</th>
@@ -9231,6 +9376,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.64</td>
 <td>0.2578</td>
 <td>large</td>
+<td>not significant (difference large but uncertain)</td>
 </tr>
 <tr>
 <th>6</th>
@@ -9243,6 +9389,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.56</td>
 <td>0.2578</td>
 <td>large</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>7</th>
@@ -9255,6 +9402,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.66</td>
 <td>0.0488</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 <tr>
 <th>8</th>
@@ -9267,6 +9415,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.14</td>
 <td>0.7695</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>9</th>
@@ -9279,6 +9428,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.52</td>
 <td>0.2578</td>
 <td>large</td>
+<td>not significant (difference large but uncertain)</td>
 </tr>
 <tr>
 <th>10</th>
@@ -9291,6 +9441,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.44</td>
 <td>0.6406</td>
 <td>medium</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>11</th>
@@ -9303,6 +9454,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.36</td>
 <td>0.8262</td>
 <td>medium</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>12</th>
@@ -9315,6 +9467,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.36</td>
 <td>0.4199</td>
 <td>medium</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>13</th>
@@ -9327,6 +9480,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.34</td>
 <td>0.8633</td>
 <td>medium</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>14</th>
@@ -9339,6 +9493,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.10</td>
 <td>0.8633</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>15</th>
@@ -9351,6 +9506,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-1.00</td>
 <td>0.0098</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 <tr>
 <th>16</th>
@@ -9363,6 +9519,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-1.00</td>
 <td>0.0098</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 <tr>
 <th>17</th>
@@ -9375,6 +9532,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-1.00</td>
 <td>0.0098</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 <tr>
 <th>18</th>
@@ -9387,6 +9545,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-1.00</td>
 <td>0.0098</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 <tr>
 <th>19</th>
@@ -9399,6 +9558,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-1.00</td>
 <td>0.0098</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 </tbody>
 </table>
@@ -9408,7 +9568,683 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=95a934a9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=99cf7878">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Cut points in dollars and class counts per outer fold</strong> (from Stage 3; each fold's cut points were learned on its training part and applied unchanged to its validation part).</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a47cf682">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">bands</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"results/stage3/bin_edges_and_class_counts_by_split.csv"</span><span class="p">)</span>
+<span class="n">ob</span> <span class="o">=</span> <span class="n">bands</span><span class="p">[</span><span class="n">bands</span><span class="o">.</span><span class="n">level</span> <span class="o">==</span> <span class="s2">"outer"</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">ob</span><span class="p">[</span><span class="s2">"Binning"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ob</span><span class="o">.</span><span class="n">binning</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">)</span>
+<span class="n">cut</span> <span class="o">=</span> <span class="n">ob</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Binning"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="s2">"Low/Medium cut, US$ (mean)"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"edge_low_med_usd"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span> <span class="s2">"min"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"edge_low_med_usd"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">),</span> <span class="s2">"max"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"edge_low_med_usd"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">),</span>
+                                    <span class="s2">"Medium/High cut, US$ (mean)"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"edge_med_high_usd"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span> <span class="s2">"min "</span><span class="p">:</span> <span class="p">(</span><span class="s2">"edge_med_high_usd"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">),</span> <span class="s2">"max "</span><span class="p">:</span> <span class="p">(</span><span class="s2">"edge_med_high_usd"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">),</span>
+                                    <span class="s2">"Val Low"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"validation_Low"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span> <span class="s2">"Val Medium"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"validation_Medium"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span> <span class="s2">"Val High"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"validation_High"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">)})</span>
+<span class="n">cut</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"cut_points_and_class_counts.csv"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">cut</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Low/Medium cut, US$ (mean)</th>
+<th>min</th>
+<th>max</th>
+<th>Medium/High cut, US$ (mean)</th>
+<th>min</th>
+<th>max</th>
+<th>Val Low</th>
+<th>Val Medium</th>
+<th>Val High</th>
+</tr>
+<tr>
+<th>Binning</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Equal frequency</th>
+<td>764.0</td>
+<td>755.0</td>
+<td>768.0</td>
+<td>5076.0</td>
+<td>5056.0</td>
+<td>5087.0</td>
+<td>955.0</td>
+<td>955.0</td>
+<td>955.0</td>
+</tr>
+<tr>
+<th>log1p + K-means</th>
+<td>25.0</td>
+<td>25.0</td>
+<td>26.0</td>
+<td>2475.0</td>
+<td>2439.0</td>
+<td>2529.0</td>
+<td>433.0</td>
+<td>1070.0</td>
+<td>1362.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df3eb43b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Adjacent vs far errors.</strong> A Low ↔ Medium or Medium ↔ High mistake is <em>adjacent</em>; a Low ↔ High mistake is a <em>far</em> error and is much more serious (for example, a high-cost patient predicted as a non-user). The table gives both rates, as a percentage of all validation predictions pooled over the 10 outer folds, for every configuration.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3876cd39">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">cm_sum</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"binning"</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">,</span> <span class="s2">"algorithm"</span><span class="p">],</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="n">cm_cols</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">tot</span> <span class="o">=</span> <span class="n">cm_sum</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">errs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"Correct %"</span><span class="p">:</span> <span class="p">(</span><span class="n">cm_sum</span><span class="o">.</span><span class="n">cm_00</span> <span class="o">+</span> <span class="n">cm_sum</span><span class="o">.</span><span class="n">cm_11</span> <span class="o">+</span> <span class="n">cm_sum</span><span class="o">.</span><span class="n">cm_22</span><span class="p">)</span> <span class="o">/</span> <span class="n">tot</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
+                     <span class="s2">"Adjacent errors %"</span><span class="p">:</span> <span class="p">(</span><span class="n">cm_sum</span><span class="o">.</span><span class="n">cm_01</span> <span class="o">+</span> <span class="n">cm_sum</span><span class="o">.</span><span class="n">cm_10</span> <span class="o">+</span> <span class="n">cm_sum</span><span class="o">.</span><span class="n">cm_12</span> <span class="o">+</span> <span class="n">cm_sum</span><span class="o">.</span><span class="n">cm_21</span><span class="p">)</span> <span class="o">/</span> <span class="n">tot</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
+                     <span class="s2">"Low ↔ High errors %"</span><span class="p">:</span> <span class="p">(</span><span class="n">cm_sum</span><span class="o">.</span><span class="n">cm_02</span> <span class="o">+</span> <span class="n">cm_sum</span><span class="o">.</span><span class="n">cm_20</span><span class="p">)</span> <span class="o">/</span> <span class="n">tot</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
+                     <span class="s2">"True High predicted Low %"</span><span class="p">:</span> <span class="n">cm_sum</span><span class="o">.</span><span class="n">cm_20</span> <span class="o">/</span> <span class="n">cm_sum</span><span class="p">[[</span><span class="s2">"cm_20"</span><span class="p">,</span> <span class="s2">"cm_21"</span><span class="p">,</span> <span class="s2">"cm_22"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
+                     <span class="s2">"True Low predicted High %"</span><span class="p">:</span> <span class="n">cm_sum</span><span class="o">.</span><span class="n">cm_02</span> <span class="o">/</span> <span class="n">cm_sum</span><span class="p">[[</span><span class="s2">"cm_00"</span><span class="p">,</span> <span class="s2">"cm_01"</span><span class="p">,</span> <span class="s2">"cm_02"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">})</span>
+<span class="n">errs</span> <span class="o">=</span> <span class="n">errs</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">binning</span><span class="o">=</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">binning</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">))</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"binning"</span><span class="p">:</span> <span class="s2">"Binning"</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">:</span> <span class="s2">"Features"</span><span class="p">,</span> <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"Algorithm"</span><span class="p">})</span>
+<span class="n">errs</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"error_types_adjacent_vs_far.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">errs</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"Binning"</span><span class="p">,</span> <span class="s2">"Features"</span><span class="p">,</span> <span class="s2">"Algorithm"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th></th>
+<th></th>
+<th>Correct %</th>
+<th>Adjacent errors %</th>
+<th>Low ↔ High errors %</th>
+<th>True High predicted Low %</th>
+<th>True Low predicted High %</th>
+</tr>
+<tr>
+<th>Binning</th>
+<th>Features</th>
+<th>Algorithm</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th rowspan="10" valign="top">Equal frequency</th>
+<th>All features</th>
+<th>LR</th>
+<td>56.5</td>
+<td>36.2</td>
+<td>7.3</td>
+<td>12.1</td>
+<td>9.8</td>
+</tr>
+<tr>
+<th>Selected (in-fold)</th>
+<th>LR</th>
+<td>56.7</td>
+<td>35.9</td>
+<td>7.4</td>
+<td>12.2</td>
+<td>10.0</td>
+</tr>
+<tr>
+<th>All features</th>
+<th>KNN</th>
+<td>54.8</td>
+<td>37.4</td>
+<td>7.8</td>
+<td>15.0</td>
+<td>8.5</td>
+</tr>
+<tr>
+<th>Selected (in-fold)</th>
+<th>KNN</th>
+<td>54.9</td>
+<td>37.3</td>
+<td>7.8</td>
+<td>14.1</td>
+<td>9.3</td>
+</tr>
+<tr>
+<th>All features</th>
+<th>RF</th>
+<td>55.7</td>
+<td>36.4</td>
+<td>7.9</td>
+<td>12.6</td>
+<td>11.0</td>
+</tr>
+<tr>
+<th>Selected (in-fold)</th>
+<th>RF</th>
+<td>55.4</td>
+<td>36.6</td>
+<td>8.0</td>
+<td>12.9</td>
+<td>11.1</td>
+</tr>
+<tr>
+<th>All features</th>
+<th>GB</th>
+<td>55.9</td>
+<td>36.5</td>
+<td>7.6</td>
+<td>11.7</td>
+<td>11.0</td>
+</tr>
+<tr>
+<th>Selected (in-fold)</th>
+<th>GB</th>
+<td>55.9</td>
+<td>36.4</td>
+<td>7.7</td>
+<td>11.8</td>
+<td>11.3</td>
+</tr>
+<tr>
+<th>All features</th>
+<th>MLP</th>
+<td>56.1</td>
+<td>36.5</td>
+<td>7.4</td>
+<td>12.0</td>
+<td>10.2</td>
+</tr>
+<tr>
+<th>Selected (in-fold)</th>
+<th>MLP</th>
+<td>56.4</td>
+<td>36.1</td>
+<td>7.5</td>
+<td>11.7</td>
+<td>10.7</td>
+</tr>
+<tr>
+<th rowspan="10" valign="top">log1p + K-means</th>
+<th>All features</th>
+<th>LR</th>
+<td>60.9</td>
+<td>36.4</td>
+<td>2.7</td>
+<td>2.3</td>
+<td>11.0</td>
+</tr>
+<tr>
+<th>Selected (in-fold)</th>
+<th>LR</th>
+<td>61.0</td>
+<td>36.5</td>
+<td>2.5</td>
+<td>1.5</td>
+<td>11.8</td>
+</tr>
+<tr>
+<th>All features</th>
+<th>KNN</th>
+<td>59.9</td>
+<td>37.3</td>
+<td>2.8</td>
+<td>1.7</td>
+<td>13.2</td>
+</tr>
+<tr>
+<th>Selected (in-fold)</th>
+<th>KNN</th>
+<td>60.0</td>
+<td>36.9</td>
+<td>3.0</td>
+<td>2.0</td>
+<td>14.0</td>
+</tr>
+<tr>
+<th>All features</th>
+<th>RF</th>
+<td>59.2</td>
+<td>36.7</td>
+<td>4.0</td>
+<td>5.4</td>
+<td>9.8</td>
+</tr>
+<tr>
+<th>Selected (in-fold)</th>
+<th>RF</th>
+<td>59.1</td>
+<td>36.6</td>
+<td>4.3</td>
+<td>6.0</td>
+<td>9.9</td>
+</tr>
+<tr>
+<th>All features</th>
+<th>GB</th>
+<td>61.3</td>
+<td>35.9</td>
+<td>2.8</td>
+<td>2.0</td>
+<td>12.4</td>
+</tr>
+<tr>
+<th>Selected (in-fold)</th>
+<th>GB</th>
+<td>60.9</td>
+<td>36.2</td>
+<td>2.9</td>
+<td>1.9</td>
+<td>12.9</td>
+</tr>
+<tr>
+<th>All features</th>
+<th>MLP</th>
+<td>61.1</td>
+<td>36.4</td>
+<td>2.5</td>
+<td>1.5</td>
+<td>11.9</td>
+</tr>
+<tr>
+<th>Selected (in-fold)</th>
+<th>MLP</th>
+<td>60.9</td>
+<td>36.4</td>
+<td>2.7</td>
+<td>1.5</td>
+<td>13.5</td>
+</tr>
+<tr>
+<th>Equal frequency</th>
+<th>All features</th>
+<th>REG</th>
+<td>54.7</td>
+<td>39.6</td>
+<td>5.7</td>
+<td>13.7</td>
+<td>3.4</td>
+</tr>
+<tr>
+<th>log1p + K-means</th>
+<th>All features</th>
+<th>REG</th>
+<td>59.5</td>
+<td>39.2</td>
+<td>1.3</td>
+<td>0.9</td>
+<td>5.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f237b324">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Adjacent vs far errors.</strong></p>
+<ul>
+<li><strong>Most mistakes are adjacent.</strong> Adjacent errors make up 36–37% of predictions for every classifier under both binnings. The difference between the binnings lies in the far errors.</li>
+<li><strong>Far (Low ↔ High) errors are rare with K-means bands:</strong> 2.5–4.3% of predictions, against 7.3–8.0% with equal-frequency bands. For the chosen GB model, only <strong>2.0% of true High spenders are predicted Low</strong>, against 11.7% with equal-frequency bands.</li>
+<li><strong>Why:</strong> the equal-frequency Low/Medium cut (about US$764) falls inside the group of light users, so many light and high users look alike. The K-means Low band is mostly adults with **no spending at all** (cut at about US$25), and these differ more clearly from high spenders.</li>
+<li><strong>The remaining far error is mostly in one direction:</strong> with K-means bands, 10–14% of true non-users are predicted High. These are adults with conditions or age profiles that usually lead to care, who happened not to use any in 2022.</li>
+<li><strong>Regress-then-bin</strong> makes the fewest far errors (1.3% with K-means bands), because a regressor pulls predictions towards the middle band. It pays for this with more adjacent errors (39%) and lower macro-F1 (Section 7).</li>
+<li><strong>Information lost by binning:</strong> a three-band label keeps the order but throws away the dollar amount within each band (the High band runs from US$2,474 to several hundred thousand dollars). Section 7 quantifies how much a dollar prediction would add.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a167c151">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="6.1-%C2%B7-Untreated-vs-balanced-training-(K-means-bands)">6.1 · Untreated vs balanced training (K-means bands)<a class="anchor-link" href="#6.1-%C2%B7-Untreated-vs-balanced-training-(K-means-bands)">¶</a></h3><p>Stage 3 refitted each fold's tuned LR, RF and GB (all features, K-means bands, 3.15 : 1) twice, changing only <code>class_weight</code>: untreated vs balanced. Paired Wilcoxon tests on the same 10 folds, Cliff's delta (positive = balanced better) and Holm correction across the three learners per metric.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e5a25e69">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">bal</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"results/stage3/balancing_comparison_folds.csv"</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">metric</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Macro-F1"</span><span class="p">,</span> <span class="s2">"Balanced accuracy"</span><span class="p">,</span> <span class="s2">"QWK"</span><span class="p">,</span> <span class="s2">"recall_Low"</span><span class="p">]:</span>
+    <span class="n">block</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"LR"</span><span class="p">,</span> <span class="s2">"RF"</span><span class="p">,</span> <span class="s2">"GB"</span><span class="p">]:</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">bal</span><span class="p">[(</span><span class="n">bal</span><span class="o">.</span><span class="n">algorithm</span> <span class="o">==</span> <span class="n">a</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">bal</span><span class="o">.</span><span class="n">treatment</span> <span class="o">==</span> <span class="s2">"Untreated"</span><span class="p">)]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"fold"</span><span class="p">)[</span><span class="n">metric</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">bal</span><span class="p">[(</span><span class="n">bal</span><span class="o">.</span><span class="n">algorithm</span> <span class="o">==</span> <span class="n">a</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">bal</span><span class="o">.</span><span class="n">treatment</span> <span class="o">==</span> <span class="s2">"Balanced"</span><span class="p">)]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"fold"</span><span class="p">)[</span><span class="n">metric</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"Metric"</span><span class="p">:</span> <span class="n">metric</span><span class="p">,</span> <span class="s2">"Algorithm"</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s2">"Untreated"</span><span class="p">:</span> <span class="n">u</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">"Balanced"</span><span class="p">:</span> <span class="n">b</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">"Difference (bal − untreated)"</span><span class="p">:</span> <span class="n">b</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">u</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+                      <span class="s2">"Wilcoxon p"</span><span class="p">:</span> <span class="n">paired_test</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">u</span><span class="p">),</span> <span class="s2">"Cliff's δ"</span><span class="p">:</span> <span class="n">cliffs_delta</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">u</span><span class="p">)})</span>
+    <span class="n">block</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">block</span><span class="p">);</span> <span class="n">block</span><span class="p">[</span><span class="s2">"p (Holm)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">holm</span><span class="p">(</span><span class="n">block</span><span class="p">[</span><span class="s2">"Wilcoxon p"</span><span class="p">]);</span> <span class="n">block</span><span class="p">[</span><span class="s2">"Effect"</span><span class="p">]</span> <span class="o">=</span> <span class="n">block</span><span class="p">[</span><span class="s2">"Cliff's δ"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">magnitude</span><span class="p">)</span>
+    <span class="n">block</span><span class="p">[</span><span class="s2">"Statistical vs practical"</span><span class="p">]</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">verdict</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">diff_col</span><span class="o">=</span><span class="s2">"Difference (bal − untreated)"</span><span class="p">)</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+<span class="n">bal_cmp</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">bal_cmp</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"wilcoxon_untreated_vs_balanced.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">bal_cmp</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Metric</th>
+<th>Algorithm</th>
+<th>Untreated</th>
+<th>Balanced</th>
+<th>Difference (bal − untreated)</th>
+<th>Wilcoxon p</th>
+<th>Cliff's δ</th>
+<th>p (Holm)</th>
+<th>Effect</th>
+<th>Statistical vs practical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>Macro-F1</td>
+<td>LR</td>
+<td>0.5634</td>
+<td>0.5584</td>
+<td>-0.0050</td>
+<td>0.3223</td>
+<td>-0.30</td>
+<td>0.6445</td>
+<td>small</td>
+<td>not significant, negligible</td>
+</tr>
+<tr>
+<th>1</th>
+<td>Macro-F1</td>
+<td>RF</td>
+<td>0.5630</td>
+<td>0.5663</td>
+<td>0.0033</td>
+<td>0.3223</td>
+<td>0.22</td>
+<td>0.6445</td>
+<td>small</td>
+<td>not significant, negligible</td>
+</tr>
+<tr>
+<th>2</th>
+<td>Macro-F1</td>
+<td>GB</td>
+<td>0.5697</td>
+<td>0.5600</td>
+<td>-0.0097</td>
+<td>0.0039</td>
+<td>-0.50</td>
+<td>0.0117</td>
+<td>large</td>
+<td>significant, too small to matter</td>
+</tr>
+<tr>
+<th>3</th>
+<td>Balanced accuracy</td>
+<td>LR</td>
+<td>0.5485</td>
+<td>0.5913</td>
+<td>0.0428</td>
+<td>0.0020</td>
+<td>1.00</td>
+<td>0.0059</td>
+<td>large</td>
+<td>significant and practical</td>
+</tr>
+<tr>
+<th>4</th>
+<td>Balanced accuracy</td>
+<td>RF</td>
+<td>0.5474</td>
+<td>0.5812</td>
+<td>0.0338</td>
+<td>0.0020</td>
+<td>0.94</td>
+<td>0.0059</td>
+<td>large</td>
+<td>significant and practical</td>
+</tr>
+<tr>
+<th>5</th>
+<td>Balanced accuracy</td>
+<td>GB</td>
+<td>0.5569</td>
+<td>0.5894</td>
+<td>0.0325</td>
+<td>0.0020</td>
+<td>1.00</td>
+<td>0.0059</td>
+<td>large</td>
+<td>significant and practical</td>
+</tr>
+<tr>
+<th>6</th>
+<td>QWK</td>
+<td>LR</td>
+<td>0.5155</td>
+<td>0.5135</td>
+<td>-0.0019</td>
+<td>0.5566</td>
+<td>-0.04</td>
+<td>0.5566</td>
+<td>negligible</td>
+<td>not significant, negligible</td>
+</tr>
+<tr>
+<th>7</th>
+<td>QWK</td>
+<td>RF</td>
+<td>0.5110</td>
+<td>0.5197</td>
+<td>0.0087</td>
+<td>0.0371</td>
+<td>0.40</td>
+<td>0.1113</td>
+<td>medium</td>
+<td>not significant, negligible</td>
+</tr>
+<tr>
+<th>8</th>
+<td>QWK</td>
+<td>GB</td>
+<td>0.5175</td>
+<td>0.5110</td>
+<td>-0.0065</td>
+<td>0.1309</td>
+<td>-0.28</td>
+<td>0.2617</td>
+<td>small</td>
+<td>not significant, negligible</td>
+</tr>
+<tr>
+<th>9</th>
+<td>recall_Low</td>
+<td>LR</td>
+<td>0.3466</td>
+<td>0.6776</td>
+<td>0.3310</td>
+<td>0.0020</td>
+<td>1.00</td>
+<td>0.0059</td>
+<td>large</td>
+<td>significant and practical</td>
+</tr>
+<tr>
+<th>10</th>
+<td>recall_Low</td>
+<td>RF</td>
+<td>0.3590</td>
+<td>0.5866</td>
+<td>0.2275</td>
+<td>0.0020</td>
+<td>1.00</td>
+<td>0.0059</td>
+<td>large</td>
+<td>significant and practical</td>
+</tr>
+<tr>
+<th>11</th>
+<td>recall_Low</td>
+<td>GB</td>
+<td>0.3915</td>
+<td>0.6583</td>
+<td>0.2668</td>
+<td>0.0020</td>
+<td>1.00</td>
+<td>0.0059</td>
+<td>large</td>
+<td>significant and practical</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e0c88897">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Untreated vs balanced: statistical evidence vs practical benefit.</strong></p>
+<ul>
+<li><strong>Balanced accuracy rises significantly</strong> for all three learners: LR +0.043, RF +0.034, GB +0.033 (Holm p = 0.006, large effects). <strong>Low (non-user) recall</strong> rises sharply: LR 0.35 → 0.68, RF 0.36 → 0.59, GB 0.39 → 0.66. These gains are both significant and practically large.</li>
+<li><strong>Macro-F1, the primary metric, does not improve.</strong> For GB it falls significantly, by 0.010 (Holm p = 0.012). That is statistically clear but only about one fold SD in size. For LR (−0.005) and RF (+0.003) the change is not significant.</li>
+<li><strong>QWK</strong> does not change significantly for any learner.</li>
+<li><strong>Interpretation:</strong> weighting moves predictions towards the smaller Low class. It finds more non-users but mislabels more Medium and High adults, so the overall balance measured by macro-F1 does not improve. The final model is therefore trained <strong>untreated</strong>, which is also what the tuner chose. If the cost of missing a non-user were higher (for example, for outreach to people not using care), the balanced version would be the better choice.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31fe9e30">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9430,7 +10266,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=285cd039">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06d43639">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9440,12 +10276,12 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c65c0334">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d03fffbb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
@@ -9458,6 +10294,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
                      <span class="s2">"Regress-then-bin"</span><span class="p">:</span> <span class="n">reg</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">"Difference (REG − classifier)"</span><span class="p">:</span> <span class="n">reg</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">clf</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
                      <span class="s2">"Wilcoxon p"</span><span class="p">:</span> <span class="n">paired_test</span><span class="p">(</span><span class="n">reg</span><span class="p">,</span> <span class="n">clf</span><span class="p">),</span> <span class="s2">"Cliff's δ"</span><span class="p">:</span> <span class="n">cliffs_delta</span><span class="p">(</span><span class="n">reg</span><span class="p">,</span> <span class="n">clf</span><span class="p">)})</span>
 <span class="n">cont</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">);</span> <span class="n">cont</span><span class="p">[</span><span class="s2">"p (Holm)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">holm</span><span class="p">(</span><span class="n">cont</span><span class="p">[</span><span class="s2">"Wilcoxon p"</span><span class="p">]);</span> <span class="n">cont</span><span class="p">[</span><span class="s2">"Effect"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cont</span><span class="p">[</span><span class="s2">"Cliff's δ"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">magnitude</span><span class="p">)</span>
+<span class="n">cont</span><span class="p">[</span><span class="s2">"Statistical vs practical"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cont</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">verdict</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">diff_col</span><span class="o">=</span><span class="s2">"Difference (REG − classifier)"</span><span class="p">)</span>
 <span class="n">cont</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"continuous_vs_binned.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">cont</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
 <span class="n">regc</span> <span class="o">=</span> <span class="n">res</span><span class="p">[(</span><span class="n">res</span><span class="o">.</span><span class="n">algorithm</span> <span class="o">==</span> <span class="s2">"REG"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">binning</span> <span class="o">==</span> <span class="s2">"equal_frequency"</span><span class="p">)]</span>
@@ -9503,6 +10340,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <th>Cliff's δ</th>
 <th>p (Holm)</th>
 <th>Effect</th>
+<th>Statistical vs practical</th>
 </tr>
 </thead>
 <tbody>
@@ -9518,6 +10356,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.90</td>
 <td>0.0156</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 <tr>
 <th>1</th>
@@ -9531,6 +10370,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.92</td>
 <td>0.0156</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 <tr>
 <th>2</th>
@@ -9544,6 +10384,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.78</td>
 <td>0.0156</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 <tr>
 <th>3</th>
@@ -9557,6 +10398,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.01</td>
 <td>0.8633</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 <tr>
 <th>4</th>
@@ -9570,6 +10412,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.62</td>
 <td>0.0195</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 <tr>
 <th>5</th>
@@ -9583,6 +10426,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.70</td>
 <td>0.0195</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 <tr>
 <th>6</th>
@@ -9596,6 +10440,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>-0.64</td>
 <td>0.0293</td>
 <td>large</td>
+<td>significant and practical</td>
 </tr>
 <tr>
 <th>7</th>
@@ -9609,6 +10454,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <td>0.14</td>
 <td>0.8633</td>
 <td>negligible</td>
+<td>not significant, negligible</td>
 </tr>
 </tbody>
 </table>
@@ -9625,7 +10471,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9d0c3709">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=128803bc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9648,7 +10494,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e8df93c5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4069136b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9658,12 +10504,12 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=727a0912">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6aaad5cd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">INTERP</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"LR"</span><span class="p">:</span> <span class="s2">"High (coefficients)"</span><span class="p">,</span> <span class="s2">"KNN"</span><span class="p">:</span> <span class="s2">"Low (no global model)"</span><span class="p">,</span> <span class="s2">"RF"</span><span class="p">:</span> <span class="s2">"Medium (importances)"</span><span class="p">,</span>
@@ -10018,7 +10864,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4177ee7e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5369ad73">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10061,12 +10907,12 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9aef0e36">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=97604dc5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">BEST_ALG</span><span class="p">,</span> <span class="n">BEST_BINNING</span><span class="p">,</span> <span class="n">BEST_FEATURES</span> <span class="o">=</span> <span class="s2">"GB"</span><span class="p">,</span> <span class="s2">"log_kmeans"</span><span class="p">,</span> <span class="s2">"All features"</span>
@@ -10090,7 +10936,7 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59ac248e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4023fcab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10100,12 +10946,12 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5febef7c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=96515abc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">folds</span> <span class="o">=</span> <span class="n">dm</span><span class="o">.</span><span class="n">stage2_split</span><span class="p">(</span><span class="n">dm</span><span class="o">.</span><span class="n">load_meps</span><span class="p">())</span>
@@ -10194,18 +11040,18 @@ Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)</p>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Final hyperparameters: {'class_weight': None, 'l2_regularization': 2.1516897298083326, 'learning_rate': 0.03198325416074072, 'max_leaf_nodes': 31, 'min_samples_leaf': 183}
-Variables used: 20 · bin edges $25 and $2,474 · tuning + refit 17 s
+Variables used: 20 · bin edges $25 and $2,474 · tuning + refit 135 s
 </pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=872efc4a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=39f29003">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">cm</span> <span class="o">=</span> <span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
@@ -10253,7 +11099,7 @@ weighted avg      0.610     0.613     0.609      3582
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e53ade3f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8f29cdaa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10272,7 +11118,7 @@ weighted avg      0.610     0.613     0.609      3582
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=86a8cea8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=39f7fcec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10282,12 +11128,12 @@ weighted avg      0.610     0.613     0.609      3582
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e5b2dfb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=027cad52">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">cols</span> <span class="o">=</span> <span class="n">d2</span><span class="o">.</span><span class="n">PREDICTORS</span>   <span class="c1"># all 20 are shuffled; variables the final model does not use show zero importance</span>
@@ -10336,7 +11182,7 @@ DIABDX_M18     0.0180 0.0037 DIABDX_M18
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=618ed05e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c143eb37">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10355,7 +11201,7 @@ DIABDX_M18     0.0180 0.0037 DIABDX_M18
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=950f9fb7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54ff243a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10366,7 +11212,7 @@ DIABDX_M18     0.0180 0.0037 DIABDX_M18
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=539fbdf3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3134638a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10401,6 +11247,14 @@ DIABDX_M18     0.0180 0.0037 DIABDX_M18
 <td>K-means: significantly lower MAE for all algorithms, higher macro-F1 for RF and GB. Equal frequency: balanced classes, favours LR, k-NN and MLP on balanced accuracy (not significant)</td>
 </tr>
 <tr>
+<td>Errors</td>
+<td>Most errors adjacent (36–37%). Far Low ↔ High errors 2.5–4.3% with K-means bands vs 7.3–8.0% with equal-frequency bands</td>
+</tr>
+<tr>
+<td>Untreated vs balanced</td>
+<td>Class weights raise balanced accuracy (+0.03–0.04) and Low recall (to 0.59–0.68), but not macro-F1 (GB −0.010, significant). Untreated kept</td>
+</tr>
+<tr>
 <td>Continuous vs binned</td>
 <td>Regress-then-bin significantly worse than the best classifier on macro-F1, balanced accuracy and QWK (large effects). Regressor R² 0.376 on log spending, MAE $7,287</td>
 </tr>
@@ -10427,9 +11281,100 @@ DIABDX_M18     0.0180 0.0037 DIABDX_M18
 <li>A kernel SVM was not included because of its cost at this data size. The MLP covers an additional family instead.</li>
 <li>MEPS survey weights are not used, so results describe the sample, not the US population. The data are from the US, so costs and insurance patterns differ from Ghana.</li>
 <li>Permutation importance can understate correlated variables (e.g. income and poverty category).</li>
+<li>Possible bias: conditions and health ratings are self-reported, and survey non-response is not modelled. Race/ethnicity and insurance stand in for access to care, so the model can reproduce existing inequalities. It is suitable for describing spending patterns, not for deciding who receives care.</li>
 </ul>
-<h3 id="Outputs-(d2_stage4_results/,-no-person-level-records)">Outputs (<code>d2_stage4_results/</code>, no person-level records)<a class="anchor-link" href="#Outputs-(d2_stage4_results/,-no-person-level-records)">¶</a></h3><p><code>cv_metrics_mean_sd.csv</code>, <code>boxplots_fold_scores.png</code>, <code>cv_confusion_matrices.png</code>, <code>friedman_nemenyi.csv</code>, <code>cd_diagrams_macro_f1.png</code>, <code>wilcoxon_all_vs_selected.csv</code>, <code>binning_comparison.csv</code>, <code>continuous_vs_binned.csv</code>, <code>model_selection_table.csv</code>, <code>final_test_scores.csv</code>, <code>final_model_spec.json</code>, <code>test_confusion_matrix.png</code>, <code>permutation_importance_test.csv</code>, <code>permutation_importance.png</code>.</p>
+<h3 id="Outputs-(results/stage4/,-no-person-level-records)">Outputs (<code>results/stage4/</code>, no person-level records)<a class="anchor-link" href="#Outputs-(results/stage4/,-no-person-level-records)">¶</a></h3><p><code>metric_definitions.csv</code>, <code>cv_metrics_mean_sd.csv</code>, <code>boxplots_fold_scores.png</code>, <code>cv_confusion_matrices.png</code>, <code>friedman_nemenyi.csv</code>, <code>cd_diagrams_macro_f1.png</code>, <code>wilcoxon_all_vs_selected.csv</code>, <code>binning_comparison.csv</code>, <code>cut_points_and_class_counts.csv</code>, <code>error_types_adjacent_vs_far.csv</code>, <code>wilcoxon_untreated_vs_balanced.csv</code>, <code>continuous_vs_binned.csv</code>, <code>model_selection_table.csv</code>, <code>final_test_scores.csv</code>, <code>final_model_spec.json</code>, <code>test_confusion_matrix.png</code>, <code>permutation_importance_test.csv</code>, <code>permutation_importance.png</code>, <code>recommendation.md</code>.</p>
 <p><strong>AI-use declaration:</strong> The code and text of this notebook were drafted with the assistance of Claude (Anthropic), an AI assistant.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a0465363">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Report-ready-recommendation">Report-ready recommendation<a class="anchor-link" href="#Report-ready-recommendation">¶</a></h3><p>The cell below writes a short recommendation for the group report to <code>results/stage4/recommendation.md</code>, using the numbers computed above.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7b6a4b01">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">best_cv</span> <span class="o">=</span> <span class="n">res</span><span class="p">[(</span><span class="n">res</span><span class="o">.</span><span class="n">algorithm</span> <span class="o">==</span> <span class="n">BEST_ALG</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">binning</span> <span class="o">==</span> <span class="n">BEST_BINNING</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">features</span> <span class="o">==</span> <span class="n">BEST_FEATURES</span><span class="p">)]</span>
+<span class="n">top_vars</span> <span class="o">=</span> <span class="n">imp</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"mean_drop"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">variable</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">lr_cv</span> <span class="o">=</span> <span class="n">res</span><span class="p">[(</span><span class="n">res</span><span class="o">.</span><span class="n">algorithm</span> <span class="o">==</span> <span class="s2">"LR"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">binning</span> <span class="o">==</span> <span class="n">BEST_BINNING</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">features</span> <span class="o">==</span> <span class="n">BEST_FEATURES</span><span class="p">)][</span><span class="s2">"Macro-F1"</span><span class="p">]</span>
+<span class="n">_b</span> <span class="o">=</span> <span class="n">bal_cmp</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"Metric"</span><span class="p">,</span> <span class="s2">"Algorithm"</span><span class="p">])</span>
+<span class="n">gbm</span> <span class="o">=</span> <span class="n">_b</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"Macro-F1"</span><span class="p">,</span> <span class="s2">"GB"</span><span class="p">),</span> <span class="s2">"Difference (bal − untreated)"</span><span class="p">]</span>
+<span class="n">lo_u</span><span class="p">,</span> <span class="n">lo_b</span> <span class="o">=</span> <span class="n">_b</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"recall_Low"</span><span class="p">,</span> <span class="s2">"GB"</span><span class="p">),</span> <span class="s2">"Untreated"</span><span class="p">],</span> <span class="n">_b</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"recall_Low"</span><span class="p">,</span> <span class="s2">"GB"</span><span class="p">),</span> <span class="s2">"Balanced"</span><span class="p">]</span>
+<span class="n">rec</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'''# D2 recommendation: medical expenditure bands (MEPS 2022)</span>
+
+<span class="s1">**Recommended model:** </span><span class="si">{</span><span class="n">dm</span><span class="o">.</span><span class="n">ALGORITHMS</span><span class="p">[</span><span class="n">BEST_ALG</span><span class="p">]</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">dm</span><span class="o">.</span><span class="n">METHODS</span><span class="p">[</span><span class="n">BEST_BINNING</span><span class="p">]</span><span class="si">}</span><span class="s1"> bands, </span><span class="si">{</span><span class="n">BEST_FEATURES</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s1">.</span>
+<span class="s1">Final hyperparameters: </span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">final_params</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span><span class="si">}</span><span class="s1">. Bin edges learned on the training set: US$</span><span class="si">{</span><span class="n">final</span><span class="o">.</span><span class="n">edges_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s1">,.0f</span><span class="si">}</span><span class="s1"> and US$</span><span class="si">{</span><span class="n">final</span><span class="o">.</span><span class="n">edges_</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s1">,.0f</span><span class="si">}</span><span class="s1">.</span>
+
+<span class="s1">## Evidence</span>
+<span class="s1">* Nested CV (10 outer folds): macro-F1 </span><span class="si">{</span><span class="n">best_cv</span><span class="p">[</span><span class="s1">'Macro-F1'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> ± </span><span class="si">{</span><span class="n">best_cv</span><span class="p">[</span><span class="s1">'Macro-F1'</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, balanced accuracy </span><span class="si">{</span><span class="n">best_cv</span><span class="p">[</span><span class="s1">'Balanced accuracy'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, QWK </span><span class="si">{</span><span class="n">best_cv</span><span class="o">.</span><span class="n">QWK</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, MAE </span><span class="si">{</span><span class="n">best_cv</span><span class="p">[</span><span class="s1">'MAE (bins)'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> bands. Highest mean macro-F1 of the 20 configurations.</span>
+<span class="s1">* Friedman tests significant in all blocks; in its block it has the best average rank. Nemenyi: significantly better than k-NN, statistically tied with RF, MLP and LR.</span>
+<span class="s1">* Hold-out test (used once, after selection): macro-F1 </span><span class="si">{</span><span class="n">test_scores</span><span class="p">[</span><span class="s1">'Macro-F1'</span><span class="p">]</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, balanced accuracy </span><span class="si">{</span><span class="n">test_scores</span><span class="p">[</span><span class="s1">'Balanced accuracy'</span><span class="p">]</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, QWK </span><span class="si">{</span><span class="n">test_scores</span><span class="p">[</span><span class="s1">'QWK'</span><span class="p">]</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, MAE </span><span class="si">{</span><span class="n">test_scores</span><span class="p">[</span><span class="s1">'MAE (bins)'</span><span class="p">]</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">; consistent with CV.</span>
+<span class="s1">* Strongest predictors (permutation importance on the test set): </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">top_vars</span><span class="p">)</span><span class="si">}</span><span class="s1">.</span>
+
+<span class="s1">## Trade-offs</span>
+<span class="s1">* Logistic regression is statistically tied (macro-F1 </span><span class="si">{</span><span class="n">lr_cv</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> with the same bands), faster and fully interpretable: the recommended alternative where transparency matters more than the last point of macro-F1.</span>
+<span class="s1">* In-fold feature selection (about 16 of 20 variables) gave no significant change, so the simpler all-feature pipeline is kept.</span>
+<span class="s1">* Class weighting: for the chosen model, balanced weights significantly lower macro-F1 by </span><span class="si">{</span><span class="o">-</span><span class="n">gbm</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> but raise Low (non-user) recall from </span><span class="si">{</span><span class="n">lo_u</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> to </span><span class="si">{</span><span class="n">lo_b</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">. Untreated training is kept for the primary metric; weights are the better option if missing non-users is costlier than missing high spenders.</span>
+<span class="s1">* Predicting log spending and then binning was significantly worse than classifying directly.</span>
+
+<span class="s1">## Limitations</span>
+<span class="s1">* Modest accuracy: survey answers separate high spenders well, but many non-users look like light users (Low recall about 0.4).</span>
+<span class="s1">* The 10 outer folds overlap (repeated CV), so p-values are somewhat optimistic; the tuning budget was modest but equal for all learners.</span>
+<span class="s1">* MEPS survey weights were not used, so results describe the sample, not the US population; US costs and insurance differ from Ghana.</span>
+<span class="s1">* Possible bias: self-reported conditions and health ratings; race/ethnicity and insurance act as proxies for access to care, so predictions can mirror existing inequalities and should not be used to ration care.</span>
+<span class="s1">'''</span>
+<span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"recommendation.md"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">rec</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rec</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre># D2 recommendation: medical expenditure bands (MEPS 2022)
+
+**Recommended model:** Gradient boosting (HistGradientBoosting), log1p + K-means bands, all features.
+Final hyperparameters: {"class_weight": null, "l2_regularization": 2.1516897298083326, "learning_rate": 0.03198325416074072, "max_leaf_nodes": 31, "min_samples_leaf": 183}. Bin edges learned on the training set: US$25 and US$2,474.
+
+## Evidence
+* Nested CV (10 outer folds): macro-F1 0.570 ± 0.012, balanced accuracy 0.557, QWK 0.517, MAE 0.415 bands. Highest mean macro-F1 of the 20 configurations.
+* Friedman tests significant in all blocks; in its block it has the best average rank. Nemenyi: significantly better than k-NN, statistically tied with RF, MLP and LR.
+* Hold-out test (used once, after selection): macro-F1 0.575, balanced accuracy 0.564, QWK 0.521, MAE 0.416; consistent with CV.
+* Strongest predictors (permutation importance on the test set): INSCOV22, AGE22X, HIBPDX, RACETHX, DIABDX_M18.
+
+## Trade-offs
+* Logistic regression is statistically tied (macro-F1 0.562 with the same bands), faster and fully interpretable: the recommended alternative where transparency matters more than the last point of macro-F1.
+* In-fold feature selection (about 16 of 20 variables) gave no significant change, so the simpler all-feature pipeline is kept.
+* Class weighting: for the chosen model, balanced weights significantly lower macro-F1 by 0.010 but raise Low (non-user) recall from 0.39 to 0.66. Untreated training is kept for the primary metric; weights are the better option if missing non-users is costlier than missing high spenders.
+* Predicting log spending and then binning was significantly worse than classifying directly.
+
+## Limitations
+* Modest accuracy: survey answers separate high spenders well, but many non-users look like light users (Low recall about 0.4).
+* The 10 outer folds overlap (repeated CV), so p-values are somewhat optimistic; the tuning budget was modest but equal for all learners.
+* MEPS survey weights were not used, so results describe the sample, not the US population; US costs and insurance differ from Ghana.
+* Possible bias: self-reported conditions and health ratings; race/ethnicity and insurance act as proxies for access to care, so predictions can mirror existing inequalities and should not be used to ration care.
+
+</pre>
+</div>
 </div>
 </div>
 </div>

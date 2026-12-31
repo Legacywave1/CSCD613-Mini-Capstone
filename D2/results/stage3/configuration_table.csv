@@ -1,0 +1,23 @@
+config,algorithm,family,binning,features,balancing,outer_folds
+1,LR,Linear,Equal frequency,All features,"class_weight tuned {None, balanced}",10
+2,LR,Linear,Equal frequency,Selected (in-fold),"class_weight tuned {None, balanced}",10
+3,KNN,Distance-based,Equal frequency,All features,none (not supported),10
+4,KNN,Distance-based,Equal frequency,Selected (in-fold),none (not supported),10
+5,RF,Tree ensemble (bagging),Equal frequency,All features,"class_weight tuned {None, balanced_subsample}",10
+6,RF,Tree ensemble (bagging),Equal frequency,Selected (in-fold),"class_weight tuned {None, balanced_subsample}",10
+7,GB,Tree ensemble (boosting),Equal frequency,All features,"class_weight tuned {None, balanced}",10
+8,GB,Tree ensemble (boosting),Equal frequency,Selected (in-fold),"class_weight tuned {None, balanced}",10
+9,MLP,Neural network,Equal frequency,All features,none (not supported),10
+10,MLP,Neural network,Equal frequency,Selected (in-fold),none (not supported),10
+11,LR,Linear,log1p + K-means,All features,"class_weight tuned {None, balanced}",10
+12,LR,Linear,log1p + K-means,Selected (in-fold),"class_weight tuned {None, balanced}",10
+13,KNN,Distance-based,log1p + K-means,All features,none (not supported),10
+14,KNN,Distance-based,log1p + K-means,Selected (in-fold),none (not supported),10
+15,RF,Tree ensemble (bagging),log1p + K-means,All features,"class_weight tuned {None, balanced_subsample}",10
+16,RF,Tree ensemble (bagging),log1p + K-means,Selected (in-fold),"class_weight tuned {None, balanced_subsample}",10
+17,GB,Tree ensemble (boosting),log1p + K-means,All features,"class_weight tuned {None, balanced}",10
+18,GB,Tree ensemble (boosting),log1p + K-means,Selected (in-fold),"class_weight tuned {None, balanced}",10
+19,MLP,Neural network,log1p + K-means,All features,none (not supported),10
+20,MLP,Neural network,log1p + K-means,Selected (in-fold),none (not supported),10
+21,REG,"Regression on log1p, then binned",Equal frequency,All features,n/a (regression),10
+22,REG,"Regression on log1p, then binned",log1p + K-means,All features,n/a (regression),10

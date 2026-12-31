@@ -1,0 +1,4 @@
+Step,Problem,Fix,Effect on results
+"First full run, regress-then-bin rows","fold_results.csv could not be re-read (pandas ParserError: expected 26 fields, saw 29) because REG rows add three regression-error columns","Fixed column list (COLUMNS) and reindex before every append; the 210 rows already saved were padded to 29 columns, and the remaining 10 REG folds were trained on re-running (results resume from the file)",None: no saved fold was retrained or changed
+All 220 outer-fold fits,No failed outer fits,-,-
+Warnings,FutureWarning / UserWarning (e.g. convergence notices) are hidden for readability,"Early stopping and max_iter limits set for MLP, GB and LR",Scores are taken as produced

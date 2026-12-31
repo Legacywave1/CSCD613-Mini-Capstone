@@ -1,0 +1,47 @@
+{
+  "source": "AHRQ Medical Expenditure Panel Survey, HC-243: 2022 Full-Year Consolidated Data File (Stata)",
+  "url": "https://meps.ahrq.gov/data_files/pufs/h243/h243dta.zip",
+  "sha256": "7fc534de09eff5fd81facb74d61511d322ebe8bc45af7b75441204fcaf9fb454",
+  "rows_in_file": 22431,
+  "rows_used_adults_18plus": 17909,
+  "training_rows": 14327,
+  "holdout_test_rows": 3582,
+  "target": "TOTEXP22 (total health-care expenditure 2022, US$, continuous; binned only inside training splits)",
+  "predictors": {
+    "numeric": [
+      "AGE22X",
+      "EDUCYR",
+      "FAMINC22"
+    ],
+    "ordinal": [
+      "POVCAT22",
+      "RTHLTH53",
+      "MNHLTH53"
+    ],
+    "nominal": [
+      "SEX",
+      "RACETHX",
+      "REGION22",
+      "MARRY22X",
+      "INSCOV22",
+      "EMPST53"
+    ],
+    "binary": [
+      "HIBPDX",
+      "CHDDX",
+      "STRKDX",
+      "EMPHDX",
+      "ARTHDX",
+      "ASTHDX",
+      "CANCERDX",
+      "DIABDX_M18"
+    ]
+  },
+  "n_predictors": 20,
+  "excluded_identifier": [
+    "DUPERSID"
+  ],
+  "excluded_spending_and_use_components": 291,
+  "excluded_list_file": "d2_results/excluded_leakage_columns.csv",
+  "survey_weights": "not used (results describe the sample)"
+}

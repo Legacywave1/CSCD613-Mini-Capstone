@@ -1,0 +1,10 @@
+Check,Passed
+"One row per configuration × outer fold (220 rows, no duplicates)",True
+Every configuration has all 10 folds,True
+No missing scores (4 metrics + inner score),True
+Confusion-matrix totals equal the validation size of their fold,True
+Same validation cases for every learner and variant (folds = Stage 2 folds),True
+Each CV repeat validates every training row exactly once,True
+No test leakage: folds index training rows only; test rows kept separate,True
+Bin edges refitted per split (cut points differ across outer folds),True
+No person identifiers or individual predictions in results/stage3,True

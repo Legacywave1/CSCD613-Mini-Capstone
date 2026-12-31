@@ -1,0 +1,8 @@
+{
+  "holdout": "train_test_split, test_size 0.20, stratified on spending deciles (rank method 'first'), random_state 42",
+  "outer_cv": "RepeatedStratifiedKFold(n_splits=5, n_repeats=2, random_state=42) on the training set, stratified on spending deciles; 10 outer folds identical for every learner and variant; fold indices saved in d2_results/cv_folds.csv.gz",
+  "inner_cv": "StratifiedKFold(n_splits=3, shuffle=True, random_state=42 + outer fold) on deciles of the outer training part",
+  "search": "RandomizedSearchCV(n_iter=15, random_state=42 + outer fold), scoring macro-F1 on the bins",
+  "model_seeds": "random_state=42 for every learner, K-means and feature selector",
+  "test_use": "the hold-out test set is not used in Stage 3; it is used once in Stage 4 after model selection"
+}
