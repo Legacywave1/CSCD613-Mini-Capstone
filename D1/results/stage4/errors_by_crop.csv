@@ -1,0 +1,139 @@
+Item,rows,median_yield,MAE_best,MAE_persistence,total_error,share_of_total_error_%,MAE_best_%_of_median,best_beats_persistence
+Sugar cane,389,58370.6,2607.5,2356.1,1014308.3,8.7,4.5,False
+Watermelons,203,20279.6,2639.8,2496.4,535887.4,4.6,13.0,False
+Potatoes,393,12085.2,1220.2,1248.7,479519.7,4.1,10.1,True
+Sweet potatoes,401,7210.7,1151.1,1138.4,461604.0,3.9,16.0,False
+Tomatoes,421,12779.7,1075.3,1055.4,452706.2,3.9,8.4,False
+Carrots and turnips,232,14903.8,1845.1,1748.2,428069.0,3.7,12.4,False
+"Onions and shallots, dry (excluding dehydrated)",330,17902.6,1247.0,1222.8,411508.4,3.5,7.0,False
+Cucumbers and gherkins,220,13138.1,1798.8,1952.7,395734.9,3.4,13.7,True
+"Cassava, fresh",389,9076.3,950.0,924.7,369567.8,3.2,10.5,False
+Cabbages,270,18663.9,1298.2,1379.1,350506.0,3.0,7.0,True
+Bananas,397,12432.4,872.6,872.6,346416.9,3.0,7.0,False
+Oranges,342,9539.0,933.8,927.4,319363.2,2.7,9.8,False
+Pineapples,293,8307.0,1084.9,1024.4,317871.6,2.7,13.1,False
+"Mangoes, guavas and mangosteens",355,7154.8,732.3,774.5,259966.7,2.2,10.2,True
+"Other vegetables, fresh n.e.c.",521,7291.7,429.3,406.7,223646.7,1.9,5.9,False
+Eggplants (aubergines),189,12500.0,1117.2,1058.0,211158.1,1.8,8.9,False
+Avocados,173,7584.7,1089.2,1264.3,188430.2,1.6,14.4,True
+Lettuce and chicory,161,15514.5,1164.7,1052.3,187509.1,1.6,7.5,False
+Papayas,157,12102.7,1151.6,1059.9,180799.5,1.5,9.5,False
+"Chillies and peppers, green (Capsicum spp. and Pimenta spp.)",267,7490.2,661.5,651.6,176612.8,1.5,8.8,False
+"Tangerines, mandarins, clementines",166,8430.9,1031.8,1034.7,171278.8,1.5,12.2,True
+Yams,243,7430.1,692.0,707.6,168150.8,1.4,9.3,True
+Lemons and limes,246,9454.5,623.2,609.2,153296.2,1.3,6.6,False
+"Pumpkins, squash and gourds",204,15783.6,749.3,776.5,152854.4,1.3,4.7,True
+Green garlic,166,8245.6,878.1,863.0,145759.5,1.2,10.6,False
+Cauliflowers and broccoli,117,15082.7,1174.0,1326.3,137353.1,1.2,7.8,True
+Sugar beet,39,52149.8,3223.3,3363.3,125707.4,1.1,6.2,True
+"Onions and shallots, green",130,16725.1,904.7,818.3,117606.3,1.0,5.4,False
+Sorghum,428,872.4,272.1,273.6,116450.3,1.0,31.2,True
+Cantaloupes and other melons,145,15204.5,788.0,799.5,114265.4,1.0,5.2,True
+Apples,97,14912.6,1174.5,1226.2,113926.6,1.0,7.9,True
+Rice,423,2049.0,256.9,255.0,108680.6,0.9,12.5,False
+"Ginger, raw",110,6365.2,968.1,945.7,106488.3,0.9,15.2,False
+Maize (corn),498,1516.3,211.3,213.3,105231.6,0.9,13.9,True
+Taro,210,6066.2,499.0,485.2,104794.1,0.9,8.2,False
+Okra,179,6316.7,576.5,611.0,103192.4,0.9,9.1,True
+Pomelos and grapefruits,189,11223.2,533.2,538.3,100773.4,0.9,4.8,True
+Strawberries,64,12244.2,1539.0,1480.0,98494.3,0.8,12.6,False
+Peaches and nectarines,117,8437.5,838.4,839.3,98087.5,0.8,9.9,True
+Wheat,312,1666.7,309.4,317.4,96525.3,0.8,18.6,True
+Pears,110,7146.4,857.3,856.6,94306.9,0.8,12.0,False
+"Other fruits, n.e.c.",488,6004.8,183.5,184.0,89569.5,0.8,3.1,True
+Spinach,46,12498.8,1648.9,1717.5,75849.7,0.6,13.2,True
+"Peas, green",144,4208.1,524.4,527.1,75513.1,0.6,12.5,True
+Plums and sloes,124,5792.6,578.5,558.4,71736.1,0.6,10.0,False
+"Other beans, green",237,5662.7,258.8,268.3,61342.2,0.5,4.6,True
+Artichokes,60,13628.0,1019.3,1082.8,61155.1,0.5,7.5,True
+"Broad beans and horse beans, green",110,8588.8,536.9,538.7,59055.8,0.5,6.3,True
+"Groundnuts, excluding shelled",472,875.4,119.1,123.5,56214.2,0.5,13.6,True
+Grapes,114,6634.4,487.6,515.5,55580.9,0.5,7.3,True
+Quinces,50,8317.7,1070.0,1047.8,53500.9,0.5,12.9,False
+Dates,169,3201.7,307.0,294.7,51887.1,0.4,9.6,False
+"Seed cotton, unginned",359,955.7,139.7,141.2,50161.9,0.4,14.6,True
+Tea leaves,170,6421.0,286.2,272.2,48646.4,0.4,4.5,False
+"Coconuts, in shell",230,3193.5,207.9,196.0,47809.6,0.4,6.5,False
+"Other citrus fruit, n.e.c.",190,6060.5,240.8,249.6,45760.0,0.4,4.0,True
+Apricots,100,5705.0,436.4,430.9,43643.3,0.4,7.6,False
+"Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw",278,2166.5,150.6,141.0,41856.6,0.4,6.9,False
+Barley,150,1700.3,266.2,284.9,39923.7,0.3,15.7,True
+Oil palm fruit,220,9891.2,172.6,142.7,37969.3,0.3,1.7,False
+Asparagus,40,4572.8,897.9,889.1,35916.7,0.3,19.6,False
+Leeks and other alliaceous vegetables,90,5132.8,395.7,393.4,35613.3,0.3,7.7,False
+Millet,378,824.8,91.3,95.2,34519.2,0.3,11.1,True
+"Peppermint, spearmint",10,24908.7,3439.5,3621.6,34394.6,0.3,13.8,True
+Cherries,40,3269.0,809.2,824.7,32367.5,0.3,24.8,True
+String beans,34,6910.0,919.2,835.9,31252.1,0.3,13.3,False
+Soya beans,255,1000.0,119.9,125.1,30567.3,0.3,12.0,True
+"Edible roots and tubers with high starch or inulin content, n.e.c., fresh",190,7109.2,159.1,143.6,30229.0,0.3,2.2,False
+"Beans, dry",348,800.4,86.4,86.8,30051.3,0.3,10.8,True
+Unmanufactured tobacco,348,1008.9,83.4,83.6,29034.9,0.2,8.3,True
+"Peas, dry",200,776.4,132.8,128.2,26568.1,0.2,17.1,False
+Sesame seed,283,514.8,93.1,96.1,26351.3,0.2,18.1,True
+Plantains and cooking bananas,165,5228.9,134.5,120.9,22191.3,0.2,2.6,False
+Sunflower seed,178,975.9,114.0,116.3,20284.5,0.2,11.7,True
+Other stone fruits,60,8472.8,329.0,323.2,19739.9,0.2,3.9,False
+Olives,50,1299.8,344.1,354.6,17205.5,0.1,26.5,True
+"Chick peas, dry",149,769.2,115.3,118.7,17183.8,0.1,15.0,True
+Other pulses n.e.c.,366,857.1,46.5,46.4,17027.5,0.1,5.4,False
+"Other tropical fruits, n.e.c.",199,6644.3,84.9,78.8,16902.0,0.1,1.3,False
+Melonseed,108,610.9,141.5,138.7,15284.5,0.1,23.2,False
+"Cashew nuts, in shell",170,758.3,88.9,83.7,15116.6,0.1,11.7,False
+"Cow peas, dry",226,491.9,66.8,67.9,15094.3,0.1,13.6,True
+"Broad beans and horse beans, dry",99,1368.3,146.0,140.0,14458.2,0.1,10.7,False
+Green corn (maize),80,3647.0,180.6,185.6,14448.2,0.1,5.0,True
+"Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.",190,1427.4,75.2,72.1,14291.6,0.1,5.3,False
+"Coffee, green",290,399.4,46.0,44.9,13347.3,0.1,11.5,False
+Figs,70,2895.0,183.7,193.6,12860.4,0.1,6.3,True
+Oats,90,1234.9,131.8,136.3,11858.0,0.1,10.7,True
+Rape or colza seed,50,1521.2,217.2,227.5,10858.8,0.1,14.3,True
+Other berries and fruits of the genus vaccinium n.e.c.,53,7727.6,204.8,217.3,10854.0,0.1,2.7,True
+Triticale,15,2007.7,696.8,697.9,10452.1,0.1,34.7,True
+"Lentils, dry",90,770.4,116.1,120.9,10449.9,0.1,15.1,True
+Vetches,60,2081.6,146.6,140.2,8794.6,0.1,7.0,False
+Cereals n.e.c.,155,813.4,53.9,55.2,8357.1,0.1,6.6,True
+"Pepper (Piper spp.), raw",155,685.6,53.8,48.9,8336.0,0.1,7.8,False
+Fonio,104,724.2,76.6,78.5,7967.5,0.1,10.6,True
+"Other oil seeds, n.e.c.",198,994.8,38.4,39.3,7596.2,0.1,3.9,True
+Linseed,50,1057.4,144.9,141.0,7244.0,0.1,13.7,False
+Locust beans (carobs),30,2117.0,238.2,269.3,7147.0,0.1,11.3,True
+"Bambara beans, dry",89,670.3,78.9,77.8,7018.0,0.1,11.8,False
+"Pigeon peas, dry",80,867.8,84.3,88.0,6742.9,0.1,9.7,True
+"Walnuts, in shell",28,1765.0,201.4,199.3,5639.7,0.0,11.4,False
+"Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw",90,888.9,61.3,55.7,5515.5,0.0,6.9,False
+"Other stimulant, spice and aromatic crops, n.e.c.",190,1060.9,28.2,25.5,5363.5,0.0,2.7,False
+Chicory roots,20,12766.4,223.1,204.7,4461.2,0.0,1.7,False
+"Almonds, in shell",70,598.8,62.8,66.0,4395.1,0.0,10.5,True
+Cocoa beans,190,356.8,22.0,20.3,4186.8,0.0,6.2,False
+"Sisal, raw",120,639.3,31.0,29.4,3723.5,0.0,4.9,False
+Lupins,30,980.2,108.4,122.0,3251.8,0.0,11.1,True
+Karite nuts (sheanuts),70,1411.1,38.7,37.4,2708.5,0.0,2.7,False
+Castor oil seeds,129,500.0,19.9,19.1,2569.9,0.0,4.0,False
+Natural rubber in primary forms,100,904.2,22.5,21.7,2245.1,0.0,2.5,False
+"Pyrethrum, dried flowers",48,260.5,42.2,40.8,2024.1,0.0,16.2,False
+Kiwi fruit,10,5453.8,193.3,179.9,1933.2,0.0,3.5,False
+"Other fibre crops, raw, n.e.c.",57,765.0,31.4,28.3,1787.0,0.0,4.1,False
+Hop cones,20,1189.2,87.0,89.3,1740.1,0.0,7.3,True
+"Pistachios, in shell",40,866.2,40.7,38.2,1627.7,0.0,4.7,False
+Cashewapple,20,2854.5,75.7,76.9,1514.1,0.0,2.7,True
+Canary seed,10,2629.9,150.8,152.9,1508.3,0.0,5.7,True
+"Jute, raw or retted",39,612.6,34.5,39.1,1343.8,0.0,5.6,True
+Safflower seed,20,647.6,65.9,73.3,1318.2,0.0,10.2,True
+"Kenaf, and other textile bast fibres, raw or retted",90,569.3,14.4,14.1,1298.3,0.0,2.5,False
+"Nutmeg, mace, cardamoms, raw",60,623.8,20.0,21.6,1200.8,0.0,3.2,True
+"Vanilla, raw",60,332.2,12.4,9.8,746.4,0.0,3.7,False
+"Cloves (whole stems), raw",40,601.9,15.0,15.8,601.5,0.0,2.5,True
+Rye,30,1096.4,19.8,17.7,593.0,0.0,1.8,False
+Cranberries,10,6453.5,58.9,31.9,588.5,0.0,0.9,False
+Kola nuts,60,369.8,8.7,7.4,524.4,0.0,2.4,False
+Raspberries,20,5906.7,25.3,32.2,505.2,0.0,0.4,True
+Tung nuts,20,864.6,18.5,19.5,370.5,0.0,2.1,True
+"Hazelnuts, in shell",20,1016.5,18.2,16.9,364.5,0.0,1.8,False
+"Abaca, manila hemp, raw",20,637.7,14.3,12.5,285.4,0.0,2.2,False
+"Flax, raw or retted",10,882.8,24.9,26.4,248.9,0.0,2.8,True
+Blueberries,10,4692.2,24.3,25.2,242.8,0.0,0.5,True
+Buckwheat,20,702.7,8.6,8.6,171.9,0.0,1.2,False
+"Cinnamon and cinnamon-tree flowers, raw",30,249.4,5.7,4.3,170.4,0.0,2.3,False
+"Chestnuts, in shell",20,1096.6,6.7,3.4,133.7,0.0,0.6,False
+Mustard seed,10,624.1,6.0,0.7,60.0,0.0,1.0,False

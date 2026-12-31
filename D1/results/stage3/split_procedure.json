@@ -1,0 +1,21 @@
+{
+  "design": "rolling origin (expanding window): forecast each year 2012-2021 one year ahead, training on 2005 to the year before",
+  "outer_folds": {
+    "2012": "2005\u20132011",
+    "2013": "2005\u20132012",
+    "2014": "2005\u20132013",
+    "2015": "2005\u20132014",
+    "2016": "2005\u20132015",
+    "2017": "2005\u20132016",
+    "2018": "2005\u20132017",
+    "2019": "2005\u20132018",
+    "2020": "2005\u20132019",
+    "2021": "2005\u20132020"
+  },
+  "inner_splits": "inside each outer training period, validate on each of its last 3 years, training on all earlier years",
+  "selection": "d1_pipeline.select_features(history): correlation/correlation-ratio filter on all but the last history year, permutation importance (40-tree forest) on the last history year; refitted for every inner and outer year",
+  "search": "ParameterSampler(n_iter=15, random_state=42 + outer fold), primary metric mean inner MAE (kg/ha)",
+  "seeds": "42 for learners, forest selector and permutations",
+  "test_years": "2022-2024, untouched in Stage 3; used once in Stage 4 after model selection",
+  "dependence": "outer training windows overlap (each contains all earlier ones), so fold scores are dependent; this adapts repeated CV to time-ordered data"
+}

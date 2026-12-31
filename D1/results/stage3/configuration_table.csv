@@ -1,0 +1,12 @@
+config,learner,family,features,outer_folds
+1,Ridge,Linear (L2-regularised),All features,10
+2,Ridge,Linear (L2-regularised),Selected (in-fold),10
+3,KNN,Distance-based,All features,10
+4,KNN,Distance-based,Selected (in-fold),10
+5,Tree,Single tree,All features,10
+6,Tree,Single tree,Selected (in-fold),10
+7,RF,Tree ensemble (bagging),All features,10
+8,RF,Tree ensemble (bagging),Selected (in-fold),10
+9,GB,Tree ensemble (boosting),All features,10
+10,GB,Tree ensemble (boosting),Selected (in-fold),10
+11,Persistence,Naive baseline,Yield_lag1 only,10

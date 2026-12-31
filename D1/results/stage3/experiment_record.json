@@ -1,0 +1,30 @@
+{
+  "source": "FAO, FAOSTAT Crops and Livestock Products (QCL), Africa bulk file, CC BY 4.0",
+  "url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_Africa.zip",
+  "sha256": "4d8e2e50fbae5458db6bc150a192e4a88d528aedfa56ec4bb0b758478be9a0ec",
+  "release_matches_stage2": true,
+  "rows_in_file": 14750,
+  "modelling_rows": 43136,
+  "training_rows_2005_2021": 36501,
+  "test_rows_2022_2024": 6635,
+  "countries": 56,
+  "crops": 138,
+  "target": "Yield_kg_ha (yield of the same year, kg/ha)",
+  "predictors": [
+    "Yield_lag1",
+    "Yield_trend",
+    "Yield_roll3_std",
+    "log_Area_lag1",
+    "Area_growth",
+    "Year",
+    "Area",
+    "Item"
+  ],
+  "n_predictors": 8,
+  "excluded_same_year_leaks": [
+    "Production_t",
+    "Area_harvested_ha"
+  ],
+  "excluded_rows": "regional aggregates and aggregate crop items; rows with yield but zero harvested area; rows without a previous-year yield",
+  "panel_scaling": "unscaled panel; scaling is fitted inside each training pipeline"
+}

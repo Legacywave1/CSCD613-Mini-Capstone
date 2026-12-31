@@ -1,0 +1,9 @@
+variable,MAE_increase,sd,meaning
+Yield_roll3_std,-1.1500207624918743,1.4961449822447594,Volatility: SD of the previous three yields
+Year,0.21578975733033304,0.7351473851996086,Calendar year (long-term technology trend)
+Area_growth,3.8380082030730875,1.5398014058055067,Expansion or contraction of harvested area between the two previous years
+Yield_trend,5.281791630583001,2.1055783762496962,Change in yield between the two previous years (momentum)
+Item,5.837792577481838,0.834288157543021,Crop (yield scales differ by orders of magnitude between crops)
+log_Area_lag1,10.184516659298788,1.51889113125118,Scale of production: log harvested area last year
+Area,13.015959625925575,1.0446573129498868,"Country (soils, climate, policy, reporting practice)"
+Yield_lag1,10006.508892409975,79.46223501138446,Last year's yield (kg/ha): the persistence signal

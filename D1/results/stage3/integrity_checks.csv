@@ -1,0 +1,11 @@
+Check,Passed
+"One row per configuration × forecast year (110 rows incl. persistence, no duplicates)",True
+No missing scores,True
+Prediction counts equal the validation size for every configuration and year,True
+Same validation cases for every learner (identical country-crop-year keys per fold),True
+Every training year precedes its forecast year,True
+Every inner validation year precedes its forecast year and uses earlier years only,True
+Test years 2022–2024 never used,True
+Same-year production and area never used as inputs,True
+Filter decisions identical to Stage 2 (permutation differences reported in Section 6),True
+No individual predictions in results/stage3,True

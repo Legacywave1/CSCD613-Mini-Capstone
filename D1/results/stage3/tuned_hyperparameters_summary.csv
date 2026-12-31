@@ -1,0 +1,11 @@
+features,learner,Tuned hyperparameters (10 forecast years),Inner MAE,Outer MAE
+All features,Ridge,alpha = median 208.7 (range 3.6–859); target = log_change (10/10),600.2451726510476,577.4659002151196
+Selected (in-fold),Ridge,alpha = median 208.7 (range 3.6–859); target = log_change (10/10),599.9797460202016,578.053102201673
+All features,KNN,n_neighbors = median 53 (range 30–60); p = median 1 (range 1–2); target = log_change (10/10); weights = uniform (5/10),562.091879982966,543.1572516237563
+Selected (in-fold),KNN,n_neighbors = median 48.5 (range 14–60); p = median 1 (range 1–2); target = log_change (10/10); weights = distance (9/10),556.006219745881,542.5777465314243
+All features,Tree,max_depth = 10 (4/10); max_features = None (6/10); min_samples_leaf = median 136.5 (range 26–191); target = log_change (10/10),583.8100907100862,563.7423559062361
+Selected (in-fold),Tree,max_depth = 10 (6/10); max_features = None (8/10); min_samples_leaf = median 136.5 (range 9–191); target = log_change (10/10),581.128819242694,561.5867455057135
+All features,RF,max_depth = 12 (5/10); max_features = sqrt (6/10); min_samples_leaf = median 12 (range 2–19); target = log_change (10/10),560.3572878438772,543.3517049592095
+Selected (in-fold),RF,max_depth = 12 (5/10); max_features = sqrt (4/10); min_samples_leaf = median 10 (range 2–23); target = log_change (10/10),559.7852900801413,541.5352500910374
+All features,GB,l2_regularization = median 0.1663 (range 0.015–4.3); learning_rate = median 0.02274 (range 0.0203–0.0969); max_leaf_nodes = median 25 (range 15–49); min_samples_leaf = median 42 (range 16–176); target = log_change (10/10),574.8121933149305,558.1713138831913
+Selected (in-fold),GB,l2_regularization = median 0.1521 (range 0.00534–4.3); learning_rate = median 0.02788 (range 0.0203–0.0438); max_leaf_nodes = median 26 (range 15–55); min_samples_leaf = median 66.5 (range 16–195); target = log_change (10/10),570.5827752090371,555.7479241797894

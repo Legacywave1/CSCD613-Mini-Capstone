@@ -1,0 +1,31 @@
+Comparison,Metric,Learner,First,Second,Difference (first − second),Wilcoxon p,Cliff's δ,p (Holm),Effect,Statistical vs practical
+Selected vs all,MAE,Ridge,578.053102201673,577.4659002151196,0.5872019865533957,0.275390625,0.02,1.0,negligible,"not significant, negligible"
+Selected vs all,MAE,KNN,542.5777465314243,543.1572516237563,-0.5795050923320559,0.625,0.0,1.0,negligible,"not significant, negligible"
+Selected vs all,MAE,Tree,561.5867455057135,563.7423559062361,-2.155610400522619,0.375,0.0,1.0,negligible,"not significant, negligible"
+Selected vs all,MAE,RF,541.5352500910374,543.3517049592095,-1.8164548681721726,0.556640625,-0.04,1.0,negligible,"not significant, negligible"
+Selected vs all,MAE,GB,555.7479241797894,558.1713138831913,-2.423389703401881,0.625,-0.12,1.0,negligible,"not significant, negligible"
+Learner (All features) vs persistence,MAE,Ridge,577.4659002151196,535.5826890027532,41.883211212366405,0.001953125,0.5,0.01953125,large,significant and practical
+Learner (All features) vs persistence,MAE,KNN,543.1572516237563,535.5826890027532,7.5745626210031105,0.064453125,0.22,0.1953125,small,"not significant, negligible"
+Learner (All features) vs persistence,MAE,Tree,563.7423559062361,535.5826890027532,28.159666903482844,0.00390625,0.36,0.03125,medium,significant and practical
+Learner (All features) vs persistence,MAE,RF,543.3517049592095,535.5826890027532,7.769015956456315,0.048828125,0.18,0.1953125,small,"not significant, negligible"
+Learner (All features) vs persistence,MAE,GB,558.1713138831913,535.5826890027532,22.588624880438033,0.009765625,0.36,0.05859375,medium,not significant (difference large but uncertain)
+Learner (Selected (in-fold)) vs persistence,MAE,Ridge,578.053102201673,535.5826890027532,42.4704131989198,0.001953125,0.5,0.01953125,large,significant and practical
+Learner (Selected (in-fold)) vs persistence,MAE,KNN,542.5777465314243,535.5826890027532,6.995057528671055,0.431640625,0.18,0.431640625,small,"not significant, negligible"
+Learner (Selected (in-fold)) vs persistence,MAE,Tree,561.5867455057135,535.5826890027532,26.004056502960225,0.00390625,0.36,0.03125,medium,significant and practical
+Learner (Selected (in-fold)) vs persistence,MAE,RF,541.5352500910374,535.5826890027532,5.952561088284142,0.16015625,0.14,0.3203125,negligible,"not significant, negligible"
+Learner (Selected (in-fold)) vs persistence,MAE,GB,555.7479241797894,535.5826890027532,20.165235177036152,0.01953125,0.36,0.09765625,medium,not significant (difference large but uncertain)
+Selected vs all,RMSE,Ridge,1942.621484470462,1946.73500371894,-4.113519248478042,0.083984375,-0.04,0.419921875,negligible,"not significant, negligible"
+Selected vs all,RMSE,KNN,1842.8103838482355,1835.4835624609077,7.326821387327755,0.275390625,-0.08,1.0,negligible,"not significant, negligible"
+Selected vs all,RMSE,Tree,1900.865100945953,1903.3859280088823,-2.5208270629293565,0.845703125,-0.02,1.0,negligible,"not significant, negligible"
+Selected vs all,RMSE,RF,1869.6107191705537,1869.923739341474,-0.3130201709202538,0.921875,-0.02,1.0,negligible,"not significant, negligible"
+Selected vs all,RMSE,GB,1920.911633613078,1918.9150494551773,1.9965841579007702,1.0,0.0,1.0,negligible,"not significant, negligible"
+Learner (All features) vs persistence,RMSE,Ridge,1946.73500371894,1926.73473728746,20.000266431480213,0.431640625,0.1,1.0,negligible,"not significant, negligible"
+Learner (All features) vs persistence,RMSE,KNN,1835.4835624609077,1926.73473728746,-91.25117482655219,0.00390625,-0.2,0.0390625,small,significant and practical
+Learner (All features) vs persistence,RMSE,Tree,1903.3859280088823,1926.73473728746,-23.34880927857762,0.6953125,0.02,1.0,negligible,"not significant, negligible"
+Learner (All features) vs persistence,RMSE,RF,1869.923739341474,1926.73473728746,-56.810997945985946,0.013671875,-0.1,0.123046875,negligible,not significant (difference large but uncertain)
+Learner (All features) vs persistence,RMSE,GB,1918.9150494551773,1926.73473728746,-7.819687832282625,0.921875,0.0,1.0,negligible,"not significant, negligible"
+Learner (Selected (in-fold)) vs persistence,RMSE,Ridge,1942.621484470462,1926.73473728746,15.886747183002171,0.431640625,0.1,1.0,negligible,"not significant, negligible"
+Learner (Selected (in-fold)) vs persistence,RMSE,KNN,1842.8103838482355,1926.73473728746,-83.92435343922443,0.064453125,-0.14,0.451171875,negligible,not significant (difference large but uncertain)
+Learner (Selected (in-fold)) vs persistence,RMSE,Tree,1900.865100945953,1926.73473728746,-25.869636341506975,0.625,-0.02,1.0,negligible,"not significant, negligible"
+Learner (Selected (in-fold)) vs persistence,RMSE,RF,1869.6107191705537,1926.73473728746,-57.1240181169062,0.037109375,-0.08,0.296875,negligible,not significant (difference large but uncertain)
+Learner (Selected (in-fold)) vs persistence,RMSE,GB,1920.911633613078,1926.73473728746,-5.823103674381855,0.431640625,-0.04,1.0,negligible,"not significant, negligible"

@@ -1,0 +1,27 @@
+{
+  "learner": "KNN",
+  "features": "All features",
+  "inputs": [
+    "Yield_lag1",
+    "Yield_trend",
+    "Yield_roll3_std",
+    "log_Area_lag1",
+    "Area_growth",
+    "Year",
+    "Area",
+    "Item"
+  ],
+  "hyperparameters": {
+    "n_neighbors": 46,
+    "p": 2,
+    "target": "log_change",
+    "weights": "distance"
+  },
+  "trained_on": "2005-2021",
+  "tested_on": "2022-2024 (once)",
+  "inner_validation_years": [
+    2019,
+    2020,
+    2021
+  ]
+}

@@ -41,25 +41,55 @@ The reviewer should rerun the notebook, check that every inner year precedes its
 
 Python 3.12.16, NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0, matplotlib 3.11.2 and joblib 1.6.0. Compare the generated files with the [published aggregate results](results/). Six predictors passed in all ten folds. Area growth passed in three. Persistence had the lowest preliminary mean absolute error at 535.6 kg/ha. The five tuned learners still need to be compared.
 
-## Stage 3 · Training plan
+## Stages 3 and 4 · Files
 
-Use the unscaled panel and [pipeline](d1_pipeline.py). Train Ridge, k-nearest neighbours, decision tree, Random Forest and gradient boosting regressors. Use earlier years for inner tuning, including the inner permutation check. Refit for each annual forecast from 2012 to 2021. Compare all eight inputs with the fold-specific subset (10 configurations) plus persistence. Keep 2022–2024 for final one-year-ahead testing.
+| File / folder | What it is |
+|---|---|
+| `D1_Stage3_Model_Training.ipynb` / `.html` | **Stage 3**: rerun of the Stage 2 pipeline, experiment record, in-fold selection audit, nested rolling-origin tuning of five learners (all vs selected inputs) plus persistence, integrity checks and run log |
+| `d1_models.py` | Stage 3/4 code: data rebuild, `YieldRegressor` (forecasts in kg/ha; tuned target form level vs log change), chronological inner splits, nested random search, learners and search spaces. Written by the Stage 3 notebook |
+| `results/stage3/` | Experiment record, split procedure and seeds, configuration table, search spaces, selection by year (filter and permutation), selection frequency and Jaccard stability, fold scores (110 rows), tuned settings, timing, integrity checks, run log |
+| `D1_Stage4_Evaluation.ipynb` / `.html` | **Stage 4**: metrics (mean ± SD), box plots, year-by-year comparison with persistence, residuals and predicted vs actual, errors by crop and year, Friedman + Nemenyi with CD diagrams, Wilcoxon tests with Cliff's delta and Holm, model choice, test years 2022–2024, permutation importance, recommendation |
+| `results/stage4/` | Stage 4 tables and figures, final model specification, test scores and `recommendation.md` |
 
-Use matching outer folds and comparable tuning budgets. Fit preprocessing, selection and any resampling within training splits. Tune with inner validation, then score each outer validation fold once. Record seeds, search spaces, chosen settings, selected inputs, fit time and inference time.
+**Not in the repository:** the FAOSTAT zip, the unscaled panel and the individual forecasts (`d1_local/`, excluded by `.gitignore`). They are recreated by running the notebooks.
 
-## Stage 4 · Evaluation plan
+## Stages 3 and 4 · How to run
 
-Report MAE and RMSE in kg/ha, R² and adjusted R² with the predictor count. Plot residuals and predicted versus actual yield. Compare errors with persistence by year and crop. Discuss dependence between overlapping training windows.
+Run the notebooks **in order, in the same folder**: Stage 2 → Stage 3 → Stage 4. Stage 3 imports `d1_pipeline.py` and checks the Stage 2 fold calendar in `results/` (or `d1_results/` after a fresh Stage 2 run). Stage 4 reads `results/stage3/` and the local forecasts in `d1_local/`.
 
-Report mean ± standard deviation and box or violin plots for fold scores. Rank the learners on a prespecified metric. Use Friedman with Nemenyi and a critical difference diagram, or Scott-Knott ESD. Use paired Wilcoxon tests for matched variants. Report effect sizes, p-values, Holm corrections where needed and limitations of dependent folds.
-
-Choose one model using predictive quality, stability, statistical evidence, cost and interpretability. Include a feature explanation plot and a short recommendation for the report.
-
-## Planned submissions
-
-| Stage | Notebook | Evidence to save |
+| Notebook | Run time (8-core laptop) | Notes |
 |---|---|---|
-| 3 | `D1_Stage3_Model_Training.ipynb` | `results/stage3/` with configuration, tuning and fold tables |
-| 4 | `D1_Stage4_Evaluation.ipynb` | `results/stage4/` with metrics, tests, figures and recommendation |
+| Stage 3 | about 1.5 hours (longer on Colab) | Saves each forecast year as it finishes and resumes after an interruption |
+| Stage 4 | about 3 minutes | Tunes the chosen model once on 2005–2021 and scores 2022–2024 once |
 
-Keep individual predictions and split identifiers local. Record versions and run order. Link both commits on the task card, then move it to **Under Review** after a clean rerun.
+In Colab, both notebooks work in `MyDrive/CSCD613_D1`, like Stage 2. Stage 4 needs the `d1_local/` forecasts written by Stage 3 in that folder.
+
+Versions used for Stages 3–4: Python 3.9.6, NumPy 2.0.2, pandas 2.3.3, SciPy 1.13.1, scikit-learn 1.6.1, matplotlib 3.9.4, joblib 1.5.3. Stage 2 was verified with scikit-learn 1.10; with 1.6.1 the selector's permutation step flips `Area_growth` (at the 1% threshold) in 2 of 80 variable-years. This is recorded in `results/stage3/run_log.csv`.
+
+### Seeds and splits
+| Step | Procedure |
+|---|---|
+| Outer folds | Rolling origin: forecast each year 2012–2021 from 2005 to the previous year (identical for all learners and variants) |
+| Inner tuning | Inside each training period, validate on each of its last three years, training on earlier years |
+| Selection | `select_features` refitted for every inner and outer year on earlier years only (filter on all but the last year, permutation on the last) |
+| Search | `ParameterSampler(n_iter=15, random_state=42 + fold)`; primary metric MAE in kg/ha (lower is better) |
+| Seeds | 42 for learners, the selector's forest and permutations |
+| Test | 2022–2024, used once in Stage 4 after model selection |
+
+## Stages 3 and 4 · Results in brief
+
+* **Five learners** (Ridge, k-NN, decision tree, random forest, gradient boosting) were tuned with all eight inputs and with in-fold selected inputs (10 configurations), plus persistence. Every learner chose to forecast the log change from last year's yield.
+* **Persistence was not beaten on MAE.** Persistence scored 535.6 ± 41.8 kg/ha. The best learners, random forest (541.5–543.4) and k-NN (542.6–543.2), were not significantly different from it. Ridge and the decision tree were significantly worse.
+* **The learners reduced large misses.** k-NN's RMSE was 91 kg/ha lower than persistence (Holm p = 0.039).
+* **Selection made no difference.** In-fold selection kept 6–7 of the 8 inputs (Year never).
+* **Chosen model:** k-NN regression, all inputs, log-change target. On the test years 2022–2024 its MAE was 428.6 kg/ha against 405.9 for persistence, so last year's yield remains the benchmark to beat.
+
+## Sources
+* FAO (2025). *FAOSTAT: Crops and livestock products (QCL)*, Africa bulk download. CC BY 4.0. https://www.fao.org/faostat/
+* Demšar, J. (2006). Statistical comparisons of classifiers over multiple data sets. *JMLR*, 7, 1–30.
+* Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6, 65–70.
+* Cliff, N. (1993). Dominance statistics: ordinal analyses to answer ordinal questions. *Psychological Bulletin*, 114, 494–509.
+* Pedregosa, F. et al. (2011). Scikit-learn: Machine learning in Python. *JMLR*, 12, 2825–2830.
+
+## AI assistance
+Stage 2 credits Claude and OpenAI Codex (see above). Stages 3–4 were prepared with the help of Benoni Okaikoi (D2) and drafted with the assistance of Claude (Anthropic), an AI assistant. To be listed in the report appendix. No private records, identifiers or credentials are stored in this folder.

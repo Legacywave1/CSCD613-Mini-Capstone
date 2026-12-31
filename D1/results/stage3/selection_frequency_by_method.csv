@@ -1,0 +1,9 @@
+Variable,Meaning,Filter (out of 10),Permutation (out of 10),"Selected, union (out of 10)"
+Yield_lag1,Last year's yield (kg/ha): the persistence signal,10,10,10
+Yield_trend,Change in yield between the two previous years (momentum),0,10,10
+Yield_roll3_std,Volatility: SD of the previous three yields,10,10,10
+log_Area_lag1,Scale of production: log harvested area last year,0,10,10
+Area_growth,Expansion or contraction of harvested area between the two previous years,0,3,3
+Year,Calendar year (long-term technology trend),0,0,0
+Area,"Country (soils, climate, policy, reporting practice)",10,10,10
+Item,Crop (yield scales differ by orders of magnitude between crops),10,10,10

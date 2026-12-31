@@ -1,0 +1,12 @@
+features,learner,Mean MAE (kg/ha),Mean skill (%),Years better than persistence (of 10)
+All features,GB,558.2,-4.3,2.0
+All features,KNN,543.2,-1.5,3.0
+All features,RF,543.4,-1.5,2.0
+All features,Ridge,577.5,-7.8,0.0
+All features,Tree,563.7,-5.3,1.0
+Selected (in-fold),GB,555.7,-3.7,2.0
+Selected (in-fold),KNN,542.6,-1.4,3.0
+Selected (in-fold),RF,541.5,-1.1,3.0
+Selected (in-fold),Ridge,578.1,-7.9,0.0
+Selected (in-fold),Tree,561.6,-4.9,1.0
+Yield_lag1 only,Persistence,535.6,0.0,

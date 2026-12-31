@@ -1,0 +1,5 @@
+Metric,Unit,Better,Meaning
+MAE,kg/ha,lower ↓,Average absolute forecast error (primary metric)
+RMSE,kg/ha,lower ↓,Root mean squared error; weights large misses more heavily
+R²,unitless (≤ 1),higher ↑,Share of yield variance explained in the forecast year
+Adjusted R²,unitless (≤ 1),higher ↑,"R² penalised for p input variables: p = 8 (all), the selected count (selected), 1 (persistence)"
