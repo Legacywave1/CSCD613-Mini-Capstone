@@ -16,7 +16,7 @@ Open the folder for data access, setup, modelling choices, metrics and deliverab
 | [D2](D2/) | MEPS · three ordered spending bands | bbnoni and cinccinati | 20 | [Stages 3 & 4](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362961571) |
 | [D3](D3/) | UCI Diabetes · imbalanced binary classification | skadjei and yoselorm | 20+ | [Stages 3 & 4](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362961799) |
 | [D4](D4/) | UCI Winnipeg · seven crop types, 174 predictors | smorttey and EricYoung777 | 10+ | [Stages 3 & 4](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962000) |
-| [D5](D5/) | HCDD · six simultaneous disease labels | Legacywave1 | 10+ | [Stages 3 & 4](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962178) |
+| [D5](D5/) | HCDD · six simultaneous disease labels | Legacywave1 and andy111222 | 10+ | [Stages 3 & 4](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962178) |
 
 **Team deadline for Stages 3 and 4 — 31 December 2026 at 8:00 pm GMT (Ghana).** Each dataset has one card covering both stages. Move it to In Progress when work starts, link both commits and request review after both notebooks run successfully.
 
