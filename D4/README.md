@@ -1,6 +1,6 @@
 # D4 · Classifying crops near Winnipeg
 
-[Project overview](../README.md) · [Task checklist](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962000) · [Stage 2 notebook](D4_Stage2.ipynb) · [Open in Colab](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D4/D4_Stage2.ipynb)
+[Project overview](../README.md) · [Task checklist](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962000) · [Stage 2](D4_Stage2.ipynb) · [Stage 3](D4_Stage3_Model_Training.ipynb) · [Stage 4](D4_Stage4_Evaluation.ipynb) · [Stage 2 in Colab](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D4/D4_Stage2.ipynb)
 
 **Assigned to smorttey and EricYoung777** · Stages 3 and 4 due 31 December 2026 at 8:00 pm GMT
 
@@ -74,7 +74,7 @@ Within each outer training fold, two candidates per learner and variant competed
 
 **Run order**
 
-1. Use Python 3.12 from the `D4/` directory. See the [recorded versions](results/stage3/environment.json). For an isolated environment run `python -m pip install -r requirements-training.txt`. Run Stage 2 first to create the five local inputs listed below.
+1. Use Python 3.12 from the `D4/` directory. See the [recorded versions](results/stage3/environment.json). In a fresh Jupyter environment run `python -m pip install -r requirements-training.txt`. Run Stage 2 first to create the five local inputs listed below.
 2. Open the Stage 3 notebook and run every cell. Allow about 5 GiB for local checkpoints. The notebook checks the saved Stage 2 membership and resumes complete matching folds. Set `RESUME = False` for a cold run. Run `python -m unittest -v test_d4_pipeline test_d4_training` for six offline tests.
 3. Reuse `.d4_runs/` only on the machine doing the calculation. It contains matrices, probabilities and labels. Keep it and `d4_stage2/` out of Git. Only aggregate outputs belong in [results/stage3](results/stage3/).
 
@@ -82,22 +82,31 @@ Stage 2 supplies `crop_clean_174.npz`, `outer_split.npz`, `fold_membership.npz`,
 
 **Resource use.** The recorded run took about 522 seconds from creation of the first fold folder through the last model result on an 18-logical-CPU, 48 GiB Apple silicon machine. Preparation ran beside two model workers. Peak sampled RSS for one process was 2,544 MiB. This excludes concurrent workers. Full-width SMOTE averaged 37.95 seconds per outer fold versus 0.36 seconds for 20 inputs. Sharing prepared matrices across learners avoided repeating that cost. The notebook runs folds sequentially by default, so elapsed time will vary. See the [preprocessing profile](results/stage3/preprocessing.csv), [class counts](results/stage3/class_counts.csv) and [selected inputs](results/stage3/selected_inputs.csv).
 
-## Stage 4 · Evaluation plan
+## Stage 4 · Evaluation and recommendation
 
-Report macro-F1, weighted F1, balanced accuracy, MCC, Cohen’s kappa and one-vs-rest ROC-AUC. Include a seven-class report and confusion matrix. Discuss Peas and Broadleaf recall, spatial dependence and resource costs. The original holdout was examined previously. Disclose this and use the matched development folds for comparison.
+[Evaluation notebook](D4_Stage4_Evaluation.ipynb) · [All six metrics](results/stage4/model_summary.csv) · [Per-crop scores](results/stage4/class_report.csv) · [Report recommendation](results/stage4/recommendation.md)
 
-Report mean ± standard deviation and box or violin plots for fold scores. Rank the learners on a prespecified metric. Use Friedman with Nemenyi and a critical difference diagram, or Scott-Knott ESD. Use paired Wilcoxon tests for matched variants. Report effect sizes, p-values, Holm corrections where needed and limitations of dependent folds.
+**Use histogram gradient boosting with 174 inputs and training-only SMOTE for this study.** It had the highest mean macro F1 across the ten matched folds. The 20-input forest is a lower-cost option when acquiring or processing the full feature set is impractical.
 
-Choose one model using predictive quality, stability, statistical evidence, cost and interpretability. Include a feature explanation plot and a short recommendation for the report.
+| Configuration | Macro F1 ± SD | Peas recall | Broadleaf recall | Mean fit | Mean prediction |
+|---|---:|---:|---:|---:|---:|
+| C · Gradient boosting | 98.89 ± 0.28% | 99.76% | 99.29% | 9.94 s | 0.435 s |
+| C · Random Forest | 98.50 ± 0.14% | 99.83% | 99.56% | 8.62 s | 0.087 s |
+| B · Random Forest | 98.19 ± 0.25% | 99.03% | 93.68% | 1.17 s | 0.083 s |
 
-## Planned submissions
+Times exclude shared preprocessing. Prediction covers roughly 52,000 validation rows. The leading model's Broadleaf precision was 92.56%, compared with 88.24% for the runner-up. Random Forest was more stable and predicted faster. In variant C, the top two learners' mean ranks differed by 0.90, below the 1.93 critical difference (Nemenyi adjusted p = 0.708). The results do not establish a statistically significant advantage over Random Forest.
 
-| Stage | Notebook | Evidence to save |
-|---|---|---|
-| 3 | `D4_Stage3_Model_Training.ipynb` | `results/stage3/` with configuration, tuning and fold tables |
-| 4 | `D4_Stage4_Evaluation.ipynb` | `results/stage4/` with metrics, tests, figures and recommendation |
+Balancing improved full-width boosting macro F1 in all ten folds by **5.31 percentage points on average** (paired Wilcoxon, Holm p = 0.0391). One 20-feature boosting fit without SMOTE misclassified 2,070 Wheat observations as Broadleaf, reducing macro F1 on that fold to 84.05%. This fold remains in the comparison.
 
-Keep individual predictions and split identifiers local. Record versions and run order. Link both commits on the task card, then move it to **Under Review** after a clean rerun.
+![Distribution of validation macro F1 across the four variants and five learners](results/stage4/fold_distributions.png)
+
+LR is multinomial logistic regression, NB Gaussian Naive Bayes, DT a decision tree, RF Random Forest and GB histogram gradient boosting.
+
+- [Confusion matrix](results/stage4/confusion_matrix.png) pools two predictions per development observation. Wheat and Oats accounted for 1,510 two-way errors.
+- [Mean ranks and critical differences](results/stage4/critical_difference.png) accompany the [Friedman tests](results/stage4/friedman.csv), [Nemenyi comparisons](results/stage4/nemenyi.csv) and [paired Wilcoxon tests](results/stage4/paired_wilcoxon.csv).
+- [Feature sensitivity](results/stage4/feature_sensitivity.png) uses a balanced training probe. The 14 July VV radar measurement showed the largest average decline among repeatedly probed inputs. Effects depend on correlated measurements and the chosen sample.
+
+**Reproduce the evaluation.** Run Stage 4 after Stage 3 for direct scoring. On a fresh checkout, Stage 4 regenerates the summaries, tests and figures from [fold metrics](results/stage4/fold_metrics.csv) and [confusion counts](results/stage4/fold_confusion.csv). Recomputing the probability-based AUC requires local predictions. The original holdout informed an earlier comparison and remains excluded. Repeated folds overlap, and nearby pixels may share field conditions. Treat significance tests as exploratory and evaluate on spatially separate fields before deployment.
 
 ## Preprocessing procedure
 
@@ -288,4 +297,4 @@ Each run writes to `d4_stage2/` in the working directory. The notebook reloads b
 | `D4_Predictor_Summary.csv` and `resource_profile.csv` | Inspect distributions and per-stage processing costs. |
 | `D4_Fold_Features.csv` and `D4_Fold_Scores.csv` | Verify the 20 selections per split and the 30 diagnostic fits. |
 
-Keep downloaded data, row-level exports and split indices out of Git. The next stage will compare five models on all versus selected predictors, with feature selection repeated inside each training fold.
+Keep downloaded data, row-level exports and split indices out of Git. Stage 3 compares five models on all versus selected predictors and repeats feature selection inside each training fold.
