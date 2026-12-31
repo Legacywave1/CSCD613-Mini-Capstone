@@ -1,0 +1,17 @@
+{
+ "python": "3.15.2",
+ "numpy": "2.6.0",
+ "pandas": "3.1.2",
+ "scikit-learn": "1.10.0",
+ "imbalanced-learn": "0.14.2",
+ "scipy": "1.18.1",
+ "machine": "macOS-26.7.1-x86_64-i386-64bit-Mach-O",
+ "cpus": 8,
+ "chosen": "GB-All-Original",
+ "holdout_params": {
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 63
+ },
+ "holdout_threshold": 0.22841275894298774,
+ "run_finished": "2026-12-31 15:58 GMT"
+}

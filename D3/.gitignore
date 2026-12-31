@@ -2,3 +2,6 @@ D3_Hospital_Readmission/
 stage3_private/
 data/
 *.npz
+diabetic_data.csv
+cleaned_unscaled.csv
+*.zip
