@@ -1,0 +1,38 @@
+{
+  "algorithm": "GB",
+  "binning": "log_kmeans",
+  "features": "All features",
+  "variables": [
+    "AGE22X",
+    "EDUCYR",
+    "FAMINC22",
+    "POVCAT22",
+    "RTHLTH53",
+    "MNHLTH53",
+    "SEX",
+    "RACETHX",
+    "REGION22",
+    "MARRY22X",
+    "INSCOV22",
+    "EMPST53",
+    "HIBPDX",
+    "CHDDX",
+    "STRKDX",
+    "EMPHDX",
+    "ARTHDX",
+    "ASTHDX",
+    "CANCERDX",
+    "DIABDX_M18"
+  ],
+  "hyperparameters": {
+    "class_weight": null,
+    "l2_regularization": 2.1516897298083326,
+    "learning_rate": 0.03198325416074072,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 183
+  },
+  "bin_edges": [
+    25.40815340532258,
+    2473.7926928418433
+  ]
+}

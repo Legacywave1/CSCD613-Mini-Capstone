@@ -1,0 +1,22 @@
+Code,Algorithm,Family,Hyperparameter,Search space,Fixed settings
+LR,Multinomial logistic regression,Linear,C,"log-uniform [0.001, 100]","lbfgs solver, max_iter 3000"
+LR,Multinomial logistic regression,Linear,class_weight,"{None, balanced}","lbfgs solver, max_iter 3000"
+KNN,k-nearest neighbours,Distance-based,n_neighbors,"integer uniform [5, 150]",standardised inputs
+KNN,k-nearest neighbours,Distance-based,weights,"{uniform, distance}",standardised inputs
+KNN,k-nearest neighbours,Distance-based,p,"{1, 2}",standardised inputs
+RF,Random forest,Tree ensemble (bagging),max_depth,"{None, 8, 12, 16, 24}",300 trees
+RF,Random forest,Tree ensemble (bagging),min_samples_leaf,"integer uniform [1, 30]",300 trees
+RF,Random forest,Tree ensemble (bagging),max_features,"{sqrt, 0.3, 0.5}",300 trees
+RF,Random forest,Tree ensemble (bagging),class_weight,"{None, balanced_subsample}",300 trees
+GB,Gradient boosting (HistGradientBoosting),Tree ensemble (boosting),learning_rate,"log-uniform [0.02, 0.3]","up to 400 boosting rounds, early stopping (10% internal validation)"
+GB,Gradient boosting (HistGradientBoosting),Tree ensemble (boosting),max_leaf_nodes,"integer uniform [15, 63]","up to 400 boosting rounds, early stopping (10% internal validation)"
+GB,Gradient boosting (HistGradientBoosting),Tree ensemble (boosting),min_samples_leaf,"integer uniform [20, 200]","up to 400 boosting rounds, early stopping (10% internal validation)"
+GB,Gradient boosting (HistGradientBoosting),Tree ensemble (boosting),l2_regularization,"log-uniform [0.001, 10]","up to 400 boosting rounds, early stopping (10% internal validation)"
+GB,Gradient boosting (HistGradientBoosting),Tree ensemble (boosting),class_weight,"{None, balanced}","up to 400 boosting rounds, early stopping (10% internal validation)"
+MLP,Multilayer perceptron,Neural network,hidden_layer_sizes,"{(32,), (64,), (64, 32), (128, 64)}","Adam, ReLU, early stopping (10% internal validation), max 400 epochs"
+MLP,Multilayer perceptron,Neural network,alpha,"log-uniform [1e-05, 0.1]","Adam, ReLU, early stopping (10% internal validation), max 400 epochs"
+MLP,Multilayer perceptron,Neural network,learning_rate_init,"log-uniform [0.0001, 0.01]","Adam, ReLU, early stopping (10% internal validation), max 400 epochs"
+REG,"Gradient-boosting regressor, then binned","Regression on log1p, then binned",learning_rate,"log-uniform [0.02, 0.3]",regressor on log1p(spending); same early stopping as GB
+REG,"Gradient-boosting regressor, then binned","Regression on log1p, then binned",max_leaf_nodes,"integer uniform [15, 63]",regressor on log1p(spending); same early stopping as GB
+REG,"Gradient-boosting regressor, then binned","Regression on log1p, then binned",min_samples_leaf,"integer uniform [20, 200]",regressor on log1p(spending); same early stopping as GB
+REG,"Gradient-boosting regressor, then binned","Regression on log1p, then binned",l2_regularization,"log-uniform [0.001, 10]",regressor on log1p(spending); same early stopping as GB

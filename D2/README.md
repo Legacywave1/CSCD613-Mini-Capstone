@@ -1,37 +1,43 @@
-# D2 · Predicting healthcare expenditure bands
-
-[Project overview](../README.md) · [Task checklist](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362961571) · [Stage 2 notebook](D2_Medical_Expenditure_Preprocessing.ipynb) · [Open in Colab](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D2/D2_Medical_Expenditure_Preprocessing.ipynb)
-
-**Assigned to bbnoni and cinccinati** · Stages 3 and 4 due 31 December 2026 at 8:00 pm GMT
-
-Use 20 predictors to classify adult annual healthcare spending as Low, Medium or High. Compare how two definitions of these bands affect the result.
+# D2 · Medical expenditure: binned (discretised) regression
 
 **Dataset:** MEPS 2022 Full-Year Consolidated File (HC-243), Agency for Healthcare Research and Quality (AHRQ)
 **Task:** predict an adult's 2022 health care expenditure band (Low / Medium / High) from 20 demographic, socio-economic, insurance and health-status predictors
 **Members:** Benoni Bright Okaikoi (22535477) · Darkwah Junior Oware (22586864)
 
-## Stage 2 · Files
+## Files
 
 | File / folder | What it is |
 |---|---|
-| `D2_Medical_Expenditure_Preprocessing.ipynb` | Stage 2 notebook: loading, EDA, cleaning, missing values, outliers, split and CV, encoding and scaling, target binning, feature selection, summary |
-| `D2_Medical_Expenditure_Preprocessing.html` | The same notebook with all outputs, readable in a browser without running it |
-| `d2_pipeline.py` | Reusable code for Stage 3: cleaning, preprocessor, bin fitting, in-fold feature selector, `make_model_pipeline`. The notebook writes this file itself |
-| `d2_results/` | Stage 2 outputs: bin edges per fold, class distributions, CV fold indices, feature-selection tables, fitted preprocessors, figures |
+| `D2_Medical_Expenditure_Preprocessing.ipynb` / `.html` | **Stage 2**: loading, EDA, cleaning, missing values, outliers, split and CV, encoding and scaling, target binning, feature selection |
+| `d2_pipeline.py` | Stage 2 reusable code: cleaning, preprocessor, bin fitting, in-fold feature selector, `make_model_pipeline`. Written by the Stage 2 notebook |
+| `d2_results/` | Stage 2 aggregate outputs: bin edges per fold, class distributions, CV fold indices, feature-selection tables, fitted preprocessors, figures |
+| `D2_Stage3_Model_Training.ipynb` / `.html` | **Stage 3**: five algorithms tuned with nested CV (equal budget) under 2 binnings × all vs selected features, plus regress-then-bin |
+| `d2_models.py` | Stage 3/4 reusable code: `BinnedClassifier`, `BinnedRegressor`, scorers, algorithms and search spaces. Written by the Stage 3 notebook |
+| `d2_stage3_results/` | Stage 3 outputs: fold-level results for all 220 tuned models, search spaces, tuned hyperparameters, timing, overview chart |
+| `D2_Stage4_Evaluation.ipynb` / `.html` | **Stage 4**: metrics (mean ± SD), box plots, Friedman + Nemenyi with CD diagrams, Wilcoxon tests with Cliff's delta and Holm correction, binning and continuous-vs-binned comparisons, best-model choice, hold-out test, permutation importance |
+| `d2_stage4_results/` | Stage 4 tables and figures, final model specification and test scores |
+
+Each `.html` file is the notebook with all outputs, readable in a browser without running it.
 
 **Not in the repository:** the raw MEPS file (`h243dta.zip`) and the person-level outputs in `d2_local_data/`. The notebook downloads the raw file from AHRQ and recreates these files on every run (see *Data sharing* below).
 
 ## How to run
+Run the three notebooks **in order, in the same folder**: Stage 3 imports `d2_pipeline.py` and reads `d2_results/`, and Stage 4 reads `d2_stage3_results/` and imports `d2_models.py`.
+
+| Notebook | Run time (8-core laptop) | Notes |
+|---|---|---|
+| Stage 2 | under 1 minute | Downloads the MEPS file (5.8 MB) from AHRQ and checks its SHA-256 digest |
+| Stage 3 | about 40–70 minutes (longer on free Colab, 2 cores) | Saves each fold to `d2_stage3_results/fold_results.csv`; if the session stops, re-running resumes. If that file is already present (as in the repository), the notebook loads it instead of retraining |
+| Stage 4 | about 2–3 minutes | Tunes the final model once on the full training set, then uses the hold-out test set once |
 
 ### Google Colab (recommended)
-1. Open `D2_Medical_Expenditure_Preprocessing.ipynb` in Colab: **File → Open notebook → GitHub**, or upload the file to Google Drive and open it with Google Colaboratory.
-2. **Runtime → Run all.** The first cell asks for Google Drive access. Review the requested access before mounting Drive. Outputs are saved in `My Drive/CSCD613_D2`.
-3. The run takes under a minute. The notebook downloads the MEPS file (5.8 MB) from AHRQ and checks its SHA-256 digest.
+1. Open the notebook in Colab: **File → Open notebook → GitHub**, or upload it to Google Drive and open it with Google Colaboratory.
+2. **Runtime → Run all.** The first cell asks for Google Drive access. Allow it, and tick **Select all** on the consent screen. All three notebooks work in `My Drive/CSCD613_D2`, so put `d2_pipeline.py`, `d2_models.py` and the results folders there (or run the notebooks in order to create them).
 
 ### On your own computer
 ```bash
 pip install numpy pandas scipy scikit-learn matplotlib joblib jupyter
-jupyter notebook D2_Medical_Expenditure_Preprocessing.ipynb   # then Run All
+jupyter notebook   # open each notebook in order, then Run All
 ```
 Internet access is needed on the first run, to download the data.
 
@@ -55,52 +61,21 @@ https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNu
 Data file: https://meps.ahrq.gov/data_files/pufs/h243/h243dta.zip (SHA-256 `7fc534de09eff5fd81facb74d61511d322ebe8bc45af7b75441204fcaf9fb454`)
 
 ## Leakage controls (brief, Section 3.2)
-* An 80/20 stratified hold-out test set and stratified five-fold CV repeated twice are fixed before any fitted step.
+* An 80/20 stratified hold-out test set and repeated stratified 5 × 2-fold CV are fixed before any fitted step.
 * **Bin edges, imputation, Yeo-Johnson, scaling, one-hot encoding and feature selection are all fitted on the training part of each fold only.**
 * **Feature selection runs inside each fold.** Mutual information (top 10) and L1-regularised multinomial logistic regression are a step in the model pipeline (`d2_pipeline.FoldFeatureSelector`), so they are refitted on every training fold. The validation fold never influences which variables are used. The stable 15-variable subset (chosen in ≥ 80% of folds) is reported for interpretation, and is used only for the single final model fitted on the full training set before the hold-out test.
 * 291 expenditure, payment and use variables that make up `TOTEXP22` are excluded from the predictors.
 
-## Pipeline example for Stage 3
-```python
-import d2_pipeline as d2
-from sklearn.ensemble import RandomForestClassifier
+## Stage 3–4 results in brief
+* **Five algorithms** (multinomial logistic regression, k-NN, random forest, gradient boosting, MLP) were tuned with nested CV: 15 random draws × 3 inner folds inside each of the 10 outer folds, the same budget for every algorithm. They were run on 20 configurations (× 2 binnings × all vs selected features), plus regress-then-bin.
+* **CV macro-F1 0.546–0.570.** Friedman tests were significant in all blocks. k-NN was significantly worst; LR, GB, MLP and RF were statistically tied in most blocks.
+* **In-fold selection** (about 16 of 20 variables) made no significant difference. K-means bins gave significantly lower ordinal error. Regress-then-bin was significantly worse than classifying directly.
+* **Best model:** gradient boosting, log1p + K-means bins, all features. Hold-out test: macro-F1 0.575, balanced accuracy 0.564, QWK 0.521, accuracy 61.3%. Main drivers: insurance, age, chronic conditions.
 
-# selected-feature workflow: selection refitted inside each training fold
-pipe = d2.make_model_pipeline(RandomForestClassifier(random_state=d2.SEED), select="union")
-# all-feature workflow
-pipe_all = d2.make_model_pipeline(RandomForestClassifier(random_state=d2.SEED), select=None)
-
-edges = d2.fit_bins(y_tr, "equal_frequency")        # or "log_kmeans"; fit on the training fold only
-pipe.fit(X_tr, d2.apply_bins(y_tr, edges))
-pred = pipe.predict(X_va)                           # compare with d2.apply_bins(y_va, edges)
-```
-Stage 3 will also model `TOTEXP22` as a continuous target (on the log scale) and map the predictions to the same bins, to compare continuous and binned prediction (brief, Section 3.1).
+**Leakage control in Stages 3–4.** `d2_models.BinnedClassifier` learns the bin edges inside `fit()`, so edges, preprocessing, selection and tuning are refitted in every inner and outer training split. The hold-out test set is used once, in Stage 4.
 
 ## Data sharing
 MEPS public-use files are de-identified and free to download, but AHRQ's data-use terms forbid any attempt to identify individuals. To keep person-level records out of the shared repository, the cleaned extract and the ID-based split are written to `d2_local_data/` and excluded by `.gitignore`. Anyone who needs them can re-run the notebook.
 
 ## AI-use declaration
-The code and text of this notebook were drafted with the assistance of Claude (Anthropic), an AI assistant.
-
-## Stage 3 · Training plan
-
-Compare multinomial logistic regression, k-nearest neighbours, decision tree, Random Forest and gradient boosting. Cross all 20 vs fold-selected features with quantiles vs log1p K-means (20 configurations). Learn three ordered bands inside every inner and outer training split. Save dollar thresholds and class counts. Compare balancing if skewed. Fit a separate continuous spending model and convert predictions back to dollars before assigning the same bands.
-
-Use matching outer folds and comparable tuning budgets. Fit preprocessing, selection and any resampling within training splits. Tune with inner validation, then score each outer validation fold once. Record seeds, search spaces, chosen settings, selected inputs, fit time and inference time.
-
-## Stage 4 · Evaluation plan
-
-Report macro-F1, balanced accuracy, quadratic weighted kappa and MAE on ordered bin indices. Show both confusion matrices, distinguishing adjacent mistakes from Low–High errors. Explain why three bins are appropriate, compare balance and performance, and quantify information loss using the continuous benchmark and mapped predictions.
-
-Report mean ± standard deviation and box or violin plots for fold scores. Rank the learners on a prespecified metric. Use Friedman with Nemenyi and a critical difference diagram, or Scott-Knott ESD. Use paired Wilcoxon tests for matched variants. Report effect sizes, p-values, Holm corrections where needed and limitations of dependent folds.
-
-Choose one model using predictive quality, stability, statistical evidence, cost and interpretability. Include a feature explanation plot and a short recommendation for the report.
-
-## Planned submissions
-
-| Stage | Notebook | Evidence to save |
-|---|---|---|
-| 3 | `D2_Stage3_Model_Training.ipynb` | `results/stage3/` with configuration, tuning and fold tables |
-| 4 | `D2_Stage4_Evaluation.ipynb` | `results/stage4/` with metrics, tests, figures and recommendation |
-
-Keep individual predictions and split identifiers local. Record versions and run order. Link both commits on the task card, then move it to **Under Review** after a clean rerun.
+The code and text of these notebooks were drafted with the assistance of Claude (Anthropic), an AI assistant.

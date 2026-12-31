@@ -1,0 +1,23 @@
+Binning,Features,Algorithm,Macro-F1,Balanced accuracy,QWK,MAE (bins)
+Equal frequency,All features,LR,0.562 ± 0.007,0.565 ± 0.007,0.521 ± 0.008,0.508 ± 0.008
+Equal frequency,Selected (in-fold),LR,0.563 ± 0.009,0.567 ± 0.009,0.521 ± 0.013,0.507 ± 0.011
+Equal frequency,All features,KNN,0.546 ± 0.007,0.548 ± 0.008,0.486 ± 0.011,0.530 ± 0.010
+Equal frequency,Selected (in-fold),KNN,0.547 ± 0.003,0.549 ± 0.003,0.489 ± 0.009,0.529 ± 0.006
+Equal frequency,All features,RF,0.552 ± 0.010,0.557 ± 0.010,0.510 ± 0.010,0.522 ± 0.011
+Equal frequency,Selected (in-fold),RF,0.549 ± 0.009,0.554 ± 0.009,0.505 ± 0.010,0.525 ± 0.011
+Equal frequency,All features,GB,0.556 ± 0.007,0.559 ± 0.007,0.512 ± 0.011,0.516 ± 0.009
+Equal frequency,Selected (in-fold),GB,0.555 ± 0.011,0.559 ± 0.011,0.509 ± 0.013,0.518 ± 0.013
+Equal frequency,All features,MLP,0.557 ± 0.010,0.561 ± 0.008,0.517 ± 0.011,0.513 ± 0.013
+Equal frequency,Selected (in-fold),MLP,0.560 ± 0.011,0.564 ± 0.011,0.517 ± 0.012,0.511 ± 0.014
+log1p + K-means,All features,LR,0.562 ± 0.010,0.551 ± 0.014,0.514 ± 0.012,0.419 ± 0.024
+log1p + K-means,Selected (in-fold),LR,0.560 ± 0.011,0.545 ± 0.010,0.511 ± 0.012,0.415 ± 0.009
+log1p + K-means,All features,KNN,0.554 ± 0.010,0.540 ± 0.008,0.492 ± 0.010,0.429 ± 0.007
+log1p + K-means,Selected (in-fold),KNN,0.556 ± 0.009,0.543 ± 0.008,0.493 ± 0.009,0.430 ± 0.006
+log1p + K-means,All features,RF,0.565 ± 0.009,0.577 ± 0.017,0.518 ± 0.011,0.448 ± 0.017
+log1p + K-means,Selected (in-fold),RF,0.563 ± 0.010,0.580 ± 0.020,0.515 ± 0.013,0.452 ± 0.022
+log1p + K-means,All features,GB,0.570 ± 0.012,0.557 ± 0.011,0.517 ± 0.013,0.415 ± 0.010
+log1p + K-means,Selected (in-fold),GB,0.567 ± 0.012,0.554 ± 0.011,0.513 ± 0.011,0.419 ± 0.011
+log1p + K-means,All features,MLP,0.563 ± 0.012,0.549 ± 0.013,0.515 ± 0.015,0.415 ± 0.011
+log1p + K-means,Selected (in-fold),MLP,0.561 ± 0.012,0.547 ± 0.011,0.510 ± 0.014,0.418 ± 0.009
+Equal frequency,All features,REG,0.545 ± 0.008,0.547 ± 0.009,0.505 ± 0.012,0.510 ± 0.012
+log1p + K-means,All features,REG,0.555 ± 0.012,0.541 ± 0.011,0.500 ± 0.015,0.417 ± 0.012
