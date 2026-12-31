@@ -1,0 +1,11 @@
+model,candidate,settings
+Logistic,0,"{""C"": 0.03, ""max_iter"": 500, ""solver"": ""liblinear""}"
+Logistic,1,"{""C"": 0.3, ""max_iter"": 500, ""solver"": ""liblinear""}"
+GaussianNB,0,"{""var_smoothing"": 0.001}"
+GaussianNB,1,"{""var_smoothing"": 0.1}"
+Tree,0,"{""max_depth"": 4, ""min_samples_leaf"": 50}"
+Tree,1,"{""max_depth"": 8, ""min_samples_leaf"": 50}"
+Forest,0,"{""n_estimators"": 32, ""max_depth"": 8, ""min_samples_leaf"": 10, ""n_jobs"": 1}"
+Forest,1,"{""n_estimators"": 32, ""max_depth"": 14, ""min_samples_leaf"": 10, ""n_jobs"": 1}"
+Boost,0,"{""n_estimators"": 24, ""max_depth"": 1, ""learning_rate"": 0.12, ""min_samples_leaf"": 50}"
+Boost,1,"{""n_estimators"": 24, ""max_depth"": 2, ""learning_rate"": 0.12, ""min_samples_leaf"": 50}"
