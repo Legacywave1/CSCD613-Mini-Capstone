@@ -12,7 +12,7 @@ Open the folder for data access, setup, modelling choices, metrics and deliverab
 
 | Folder | Prediction problem | GitHub assignees | Minimum configurations | Task |
 |---|---|---|---:|---|
-| [D1](D1/) | FAOSTAT · continuous yield in kg/ha | MichaelKwabena | 10 | [Stages 3 & 4](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362959925) |
+| [D1](D1/) | FAOSTAT · continuous yield in kg/ha | MichaelKwabena and ekowdb| 10 | [Stages 3 & 4](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362959925) |
 | [D2](D2/) | MEPS · three ordered spending bands | bbnoni and cinccinati | 20 | [Stages 3 & 4](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362961571) |
 | [D3](D3/) | UCI Diabetes · imbalanced binary classification | skadjei and yoselorm | 20+ | [Stages 3 & 4](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362961799) |
 | [D4](D4/) | UCI Winnipeg · seven crop types, 174 predictors | smorttey and EricYoung777 | 10+ | [Stages 3 & 4](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962000) |
