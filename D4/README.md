@@ -4,8 +4,6 @@
 
 **Assigned to smorttey and EricYoung777** · Stages 3 and 4 due 31 December 2026 at 8:00 pm GMT
 
-Identify one of seven crops from radar and optical observations. Compare the full sensor set with a smaller subset and track the cost of processing a large dataset.
-
 The task is to identify seven crops from radar and optical measurements taken near Winnipeg, Canada. Cleaning left **325,770 observations and 174 predictors**. The notebook selects 20 predictors separately in each training fold. Ten appeared in all ten splits.
 
 [Open the notebook](D4_Stage2.ipynb) · [Preprocessing module](d4_pipeline.py) · [Feature stability](results/D4_Feature_Stability.csv) · [Imbalance comparison](results/D4_Imbalance_Comparison.csv)
@@ -59,11 +57,30 @@ For reproducible tie-breaking, set `n_jobs=1` on the final Random Forest classif
 
 Run `python -m unittest -v test_d4_pipeline` from `D4/` for the [offline tests](test_d4_pipeline.py). They use synthetic data and require no download.
 
-## Stage 3 · Training plan
+## Stage 3 · Model training
 
-Compare multinomial logistic regression, Gaussian Naive Bayes, decision tree, Random Forest and gradient boosting. Start with crop_clean_174.npz and the saved development splits. Repeat stratified five-fold validation twice. Refit scaling, ANOVA and forest selection in each training split. Compare 174 vs 20 predictors (10 configurations), then repeat with training-only multiclass SMOTE (20 total). Document how rare crops are sampled, hardware, batching, runtime and peak memory.
+[Training notebook](D4_Stage3_Model_Training.ipynb) · [Training functions](d4_training.py) · [Configurations](results/stage3/configurations.csv) · [Tuning trials](results/stage3/tuning.csv) · [Outer folds](results/stage3/fold_scores.csv)
 
-Use matching outer folds and comparable tuning budgets. Fit preprocessing, selection and any resampling within training splits. Tune with inner validation, then score each outer validation fold once. Record seeds, search spaces, chosen settings, selected inputs, fit time and inference time.
+Each of the five learners used the same four variants and ten outer splits, for **400 tuning fits and 200 outer refits**. The learners were multinomial logistic regression, Gaussian Naive Bayes, a decision tree, Random Forest and histogram gradient boosting. Macro F1 gave every crop equal weight.
+
+| Variant | Inputs | Training distribution |
+|---|---:|---|
+| A | 174 | Observed |
+| B | 20 | Observed |
+| C | 174 | Multiclass SMOTE |
+| D | 20 | Multiclass SMOTE |
+
+Within each outer training fold, two candidates per learner and variant competed on the same stratified inner split of 20,000 fit and 10,000 validation rows. This capped search budget limits tuning precision, particularly for Broadleaf. The winner was refitted on all 208,492 or 208,493 outer training rows before scoring the original validation rows once. Scaling, ANOVA, forest ranking and neighbour searches were fitted separately inside the appropriate training partition. All 200 outer feature ranks matched Stage 2.
+
+**Run order**
+
+1. Use Python 3.12 from the `D4/` directory. See the [recorded versions](results/stage3/environment.json). For an isolated environment run `python -m pip install -r requirements-training.txt`. Run Stage 2 first to create the five local inputs listed below.
+2. Open the Stage 3 notebook and run every cell. Allow about 5 GiB for local checkpoints. The notebook checks the saved Stage 2 membership and resumes complete matching folds. Set `RESUME = False` for a cold run. Run `python -m unittest -v test_d4_pipeline test_d4_training` for six offline tests.
+3. Reuse `.d4_runs/` only on the machine doing the calculation. It contains matrices, probabilities and labels. Keep it and `d4_stage2/` out of Git. Only aggregate outputs belong in [results/stage3](results/stage3/).
+
+Stage 2 supplies `crop_clean_174.npz`, `outer_split.npz`, `fold_membership.npz`, `D4_Fold_Features.csv` and `predictor_dictionary.csv` under `d4_stage2/`. Model seeds run from 42 to 51. The 96-tree selector retains seed 42.
+
+**Resource use.** The recorded run took about 522 seconds from creation of the first fold folder through the last model result on an 18-logical-CPU, 48 GiB Apple silicon machine. Preparation ran beside two model workers. Peak sampled RSS for one process was 2,544 MiB. This excludes concurrent workers. Full-width SMOTE averaged 37.95 seconds per outer fold versus 0.36 seconds for 20 inputs. Sharing prepared matrices across learners avoided repeating that cost. The notebook runs folds sequentially by default, so elapsed time will vary. See the [preprocessing profile](results/stage3/preprocessing.csv), [class counts](results/stage3/class_counts.csv) and [selected inputs](results/stage3/selected_inputs.csv).
 
 ## Stage 4 · Evaluation plan
 
