@@ -1,0 +1,29 @@
+{
+  "primary": "macro_f1",
+  "direction": "maximise",
+  "outer": "5 folds repeated twice",
+  "outer_seeds": [
+    43,
+    44
+  ],
+  "inner": "2 iterative folds",
+  "training_seed": "42+1000*run (1..10)",
+  "inner_fit_seed": "training seed + 100 * inner fold (1..2)",
+  "label_seed": "fit seed + label index (0..5)",
+  "thresholds": "0.01 to 0.99 by 0.01, maximise positive-class F1 per label. Ties nearest 0.5 then lower.",
+  "candidate_ties": "first candidate",
+  "config_count": 20,
+  "n_workers": 5,
+  "final_rule": "Highest mean macro-F1. If tied at six decimals, lower SD then lower prediction time then fit time, then simplicity.",
+  "diagnostic_margin": 0.002,
+  "final_tuning_seed": 20042,
+  "dimensions": {
+    "macro_f1": "higher",
+    "micro_f1": "higher",
+    "hamming_loss": "lower",
+    "exact_match": "higher",
+    "jaccard": "higher",
+    "ranking_loss": "lower",
+    "coverage_error": "lower"
+  }
+}
