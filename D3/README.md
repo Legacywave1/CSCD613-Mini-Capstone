@@ -26,11 +26,30 @@ The notebook downloads the UCI archive automatically. Local runs write to `D3_Ho
 
 See [balance counts](results/balance.csv), [selection stability](results/stability.csv) and [timings](results/timings.csv).
 
-## Stage 3 · Training plan
+## Stage 3 · Model training and tuning
 
-Compare logistic regression, Gaussian Naive Bayes, decision tree, Random Forest and gradient boosting. For each, compare original training data with SMOTENC applied to mixed features before final one-hot encoding. Explain why this SMOTE variant suits the data and cite it. MAHAKIL is the recommended course method. Check synthetic categories and leave validation patients unchanged. Five models × two feature sets × two balance conditions gives 20 configurations. Comparing all, MI and forest sets separately gives 30. Optional undersampling adds another 15.
+[Executed Stage 3 notebook](D3_Stage3_Model_Training.ipynb) · [Open Stage 3 in Colab](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D3/D3_Stage3_Model_Training.ipynb) · [Summary](results/stage3/summary.csv) · [Fold scores](results/stage3/fold_scores.csv)
 
-Use matching outer folds and comparable tuning budgets. Fit preprocessing, selection and any resampling within training splits. Tune with inner validation, then score each outer validation fold once. Record seeds, search spaces, chosen settings, selected inputs, fit time and inference time.
+Run the notebook in order using the Stage 2 environment. Use a separate private working folder for each person. The notebook reads the original UCI file or downloads it, rebuilds the Stage 2 cohort and checks saved splits if present. The recorded run used Python 3.12.16, NumPy 2.6.0, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.7.2, imbalanced-learn 0.14.2 and threadpoolctl 3.8.0. The first cell includes installation guidance.
+
+1. Compare logistic regression, Gaussian Naive Bayes, decision tree, Random Forest and gradient boosting on all usable inputs, 15 MI inputs and 15 forest-selected inputs, with original training data and [SMOTENC](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.SMOTENC.html). This produces 30 configurations per split. SMOTENC preserves categorical levels while synthesising minority examples. It is used instead of MAHAKIL for these mixed inputs. Random undersampling remains a Stage 2 diagnostic.
+2. For each of ten outer folds, test two settings per learner in two patient-grouped inner folds. Select by average precision and choose the F1 threshold using the selected setting’s inner predictions. Fit transformations and selectors on training rows only. Apply training-only sampling before one-hot encoding and feature masking.
+3. Refit each configuration on its full outer training split. Record performance and elapsed times on the original validation encounters. The compact search produced 1,200 inner fits and 300 outer refits, excluding selector forests. The 19,599 held-out encounters have no Stage 3 predictions.
+4. Keep **stage3_private/** and **data/** outside Git. The notebook resumes from local fold archives. Change the cache tag after changing code or split logic. To regenerate the saved predictions on another machine, rerun all cells. Only copy CSVs from **stage3_aggregate/** into [results/stage3](results/stage3/).
+
+### Reading the results
+
+| Output | Purpose |
+|---|---|
+| configurations.csv and search_space.csv | 30 configurations and the ten parameter settings |
+| inner_search.csv | Both inner AP scores and their mean per candidate |
+| fold_scores.csv | Outer metrics, parameters, thresholds, timings and confusion counts |
+| selection_by_fold.csv and selection_frequency.csv | Selected input names and selection stability |
+| summary.csv and fold_runtime.csv | Means, sample standard deviations and wall time per fold |
+
+The highest preliminary mean average precision was **0.2221** (SD 0.0100) for **Forest / MI / Original**. AP is the tuning criterion. PR_AUC is separately calculated by trapezoidal integration. The final choice requires Stage 4 statistical testing and interpretation.
+
+For ROC and PR curves, use the local fold archive’s actual outcomes and the array named by the configuration column (config). Match by fold number. Fold-level rows are paired across configurations. Repeated encounters and overlapping training sets limit independence. Never treat repeated predictions as independent observations.
 
 ## Stage 4 · Evaluation plan
 
@@ -40,11 +59,13 @@ Report mean ± standard deviation and box or violin plots for fold scores. Rank 
 
 Choose one model using predictive quality, stability, statistical evidence, cost and interpretability. Include a feature explanation plot and a short recommendation for the report.
 
-## Planned submissions
+## Deliverables
 
 | Stage | Notebook | Evidence to save |
 |---|---|---|
-| 3 | `D3_Stage3_Model_Training.ipynb` | `results/stage3/` with configuration, tuning and fold tables |
-| 4 | `D3_Stage4_Evaluation.ipynb` | `results/stage4/` with metrics, tests, figures and recommendation |
+| 3 · completed run | `D3_Stage3_Model_Training.ipynb` | `results/stage3/` with configuration, tuning and fold tables |
+| 4 · planned | `D3_Stage4_Evaluation.ipynb` | `results/stage4/` with metrics, tests, figures and recommendation |
 
 Keep individual predictions and split identifiers local. Record versions and run order. Link both commits on the task card, then move it to **Under Review** after a clean rerun.
+
+OpenAI Codex assisted with Stage 3 implementation, validation and documentation. Record the assistance in the project appendix.
