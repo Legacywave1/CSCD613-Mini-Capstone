@@ -59,7 +59,7 @@ A second, independent run of the same 30 configurations used a local environment
 
 ## Stage 4 · Integrated evaluation
 
-[Executed evaluation notebook](D3_Stage4_Evaluation.ipynb) · [Review findings and figures](results/stage4/README.md) · [Finalists](results/stage4/finalists.csv) · [Locked model settings](results/stage4/run.json)
+[Executed evaluation notebook](D3_Stage4_Evaluation.ipynb) · [Review findings and figures](results/stage4/README.md) · [Finalists](results/stage4/finalists.csv) · [Locked model settings](results/stage4/run_info.json)
 
 1. Run Stage 2 then the team Stage 3 notebook above. Keep all ten private checkpoints. Restart with the same package versions to run Stage 4. Colab reads the team folder under `MyDrive/CSCD613/D3_Stage3_Model_Training`. Local Jupyter reads `D3_Hospital_Readmission`.
 2. Run the integrated evaluation from top to bottom. The notebook verifies the 19,599-encounter holdout and ten validation folds, rechecks the 300 original results and applies the replication's evaluation procedures to those matched folds. Aggregate results go to `stage4_review/` under the training folder. Publish only the aggregate outputs in [results/stage4/](results/stage4/).
