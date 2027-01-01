@@ -1,32 +1,13 @@
-# CSCD 613 — Healthcare and Agriculture
+# CSCD 613 · Team coordination
 
-Start here. Open your dataset folder and check the next task. The table shows the starting status. Use GitHub Issues for live updates.
+[Project overview and assignees](README.md#review-status-and-evidence) · [Live project board](https://github.com/users/skadjei/projects/3/views/1)
 
-| Folder | Problem | Owner | Reviewer | Initial status |
-|---|---|---|---|---|
-| [D1](D1/) | FAOSTAT crop yield | Member 1 | Member 2 | Confirm progress |
-| [D2](D2/) | MEPS expenditure bands | Member 2 | Member 3 | Confirm progress |
-| [D3](D3/) | Diabetes readmission | Member 3 | Member 4 | Stage 2 ready for review |
-| [D4](D4/) | Winnipeg crop mapping | Member 4 | Member 5 | Stage 2 review requested |
-| [D5](D5/) | HCDD chronic disease labels | Member 5 | Member 1 | Confirm progress |
+Use one combined Stage 3 and 4 card per dataset. Each pair maintains its notebooks, aggregate evidence and folder guide. Use the board for ownership and status.
 
-## How we work
+1. Open the latest notebook revision linked in the folder guide. Keep data and private checkpoints in your own working directory.
+2. Submit code, documentation and aggregate outputs on a branch. Link the commits and pull request to the existing board card.
+3. Move the card to **Under Review**. A teammate checks the training and evaluation sequence, fold counts, figures and model recommendation. Record the verification or any discrepancies.
+4. For **Corrections**, address the listed items and return the same card for review. Mark **Done** once the required work and verification are complete.
+5. Supply approved findings for the [report](report/) and [slides](slides/). Keep signed forms, confidential reviews, credentials, individual predictions and raw records outside the shared repository.
 
-1. The coordinator opens five issues using the links below, one per folder. Assign each issue to its owner and tag the reviewer.
-2. Before working in Colab, open the latest notebook from GitHub. Only the owner edits that notebook. Use a branch such as d3/stage-2 and save the notebook back to the same path on that branch. Alternatively download the notebook and upload it to the branch in GitHub.
-3. Open a pull request and link the issue. The reviewer runs the notebook from the top, checks the evidence and comments. Merge after review. Start the next session from the merged copy.
-4. Post progress in the issue using Done / Next / Blocked. Close after review. Open a new issue for the next stage.
-
-Do not commit patient rows, raw data, credentials, signed forms or confidential peer assessments. Inspect notebook outputs before upload. Browser uploads do not enforce .gitignore. Keep only aggregate results. Use the report and slides folders for shared drafts.
-
-## Open a tracking issue
-
-- [Create D1 review issue](https://github.com/skadjei/CSCD613-Mini-Capstone/issues/new?title=D1+%E2%80%94+Stage+2+review&body=Confirm+eight+usable+predictors+and+remove+yield+leakage.%0A%0A-+%5B+%5D+Add+notebook+and+run+instructions%0A-+%5B+%5D+Share+aggregate+results%0A-+%5B+%5D+Reviewer+checks+for+leakage+and+reruns+notebook%0A%0ADone%3A%0ANext%3A%0ABlocked%3A)
-- [Create D2 review issue](https://github.com/skadjei/CSCD613-Mini-Capstone/issues/new?title=D2+%E2%80%94+Stage+2+review&body=Compare+two+training-only+binning+schemes+and+retain+the+continuous+target.%0A%0A-+%5B+%5D+Add+notebook+and+run+instructions%0A-+%5B+%5D+Share+aggregate+results%0A-+%5B+%5D+Reviewer+checks+for+leakage+and+reruns+notebook%0A%0ADone%3A%0ANext%3A%0ABlocked%3A)
-- [Create D3 review issue](https://github.com/skadjei/CSCD613-Mini-Capstone/issues/new?title=D3+%E2%80%94+Stage+2+review&body=Review+patient+separation%2C+balancing+and+feature+stability.%0A%0A-+%5B+%5D+Add+notebook+and+run+instructions%0A-+%5B+%5D+Share+aggregate+results%0A-+%5B+%5D+Reviewer+checks+for+leakage+and+reruns+notebook%0A%0ADone%3A%0ANext%3A%0ABlocked%3A)
-- [Create D4 review issue](https://github.com/skadjei/CSCD613-Mini-Capstone/issues/new?title=D4+%E2%80%94+Stage+2+review&body=Preserve+all+174+predictors+and+refit+selection+in+every+fold.%0A%0A-+%5B+%5D+Add+notebook+and+run+instructions%0A-+%5B+%5D+Share+aggregate+results%0A-+%5B+%5D+Reviewer+checks+for+leakage+and+reruns+notebook%0A%0ADone%3A%0ANext%3A%0ABlocked%3A)
-- [Create D5 review issue](https://github.com/skadjei/CSCD613-Mini-Capstone/issues/new?title=D5+%E2%80%94+Stage+2+review&body=Verify+six+labels%2C+missing+label+handling+and+iterative+stratification.%0A%0A-+%5B+%5D+Add+notebook+and+run+instructions%0A-+%5B+%5D+Share+aggregate+results%0A-+%5B+%5D+Reviewer+checks+for+leakage+and+reruns+notebook%0A%0ADone%3A%0ANext%3A%0ABlocked%3A)
-
-## Colab
-
-[Open D3 in Colab](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D3/D3_Stage2.ipynb) after authorising private repository access. If access is unavailable, download the notebook and upload it to Colab.
+OpenAI Codex assisted with the documentation refresh. Include this alongside the dataset-specific acknowledgements in the report appendix.
