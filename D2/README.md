@@ -1,4 +1,17 @@
-# D2 · Medical expenditure: binned (discretised) regression
+# D2 · Predicting annual healthcare spending bands
+
+[Project overview](../README.md) · [Board card](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362961571) · [Evaluation evidence](results/stage4/recommendation.md)
+
+**Done** · bbnoni and cinccinati
+
+Gradient boosting with all 20 predictors and log-transformed K-means bands reached **0.570 validation macro-F1** and 0.575 on the holdout. The final cut points were approximately $25 and $2,474. Low includes zero and small positive spending. Interpret any “non-user” references in the original outputs as the Low band. Fold-specific cut points vary.
+
+| Run in order | Prepare | Train | Evaluate |
+|---|---|---|---|
+| GitHub | [Stage 2](D2_Medical_Expenditure_Preprocessing.ipynb) | [Stage 3](D2_Stage3_Model_Training.ipynb) | [Stage 4](D2_Stage4_Evaluation.ipynb) |
+| Colab | [Stage 2](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D2/D2_Medical_Expenditure_Preprocessing.ipynb) | [Stage 3](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D2/D2_Stage3_Model_Training.ipynb) | [Stage 4](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D2/D2_Stage4_Evaluation.ipynb) |
+
+Use the setup instructions below for data, local modules and saved files. Colab opens the notebook only.
 
 **Dataset:** MEPS 2022 Full-Year Consolidated File (HC-243), Agency for Healthcare Research and Quality (AHRQ)
 **Task:** predict an adult's 2022 health care expenditure band (Low / Medium / High) from 20 demographic, socio-economic, insurance and health-status predictors
@@ -77,7 +90,7 @@ Data file: https://meps.ahrq.gov/data_files/pufs/h243/h243dta.zip (SHA-256 `7fc5
 
 ## Stage 3–4 results in brief
 * **Five algorithms** (multinomial logistic regression, k-NN, random forest, gradient boosting, MLP) were tuned with nested CV: 15 random draws × 3 inner folds inside each of the 10 outer folds, the same budget for every algorithm. They were run on 20 configurations (× 2 binnings × all vs selected features), plus regress-then-bin.
-* **CV macro-F1 0.546–0.570.** Friedman tests were significant in all blocks. k-NN was significantly worst; LR, GB, MLP and RF were statistically tied in most blocks.
+* **CV macro-F1 0.546–0.570.** Friedman tests were significant in all blocks. k-NN was significantly worst; LR, GB, MLP and RF were not separated by the statistical tests in most blocks.
 * **In-fold selection** (about 16 of 20 variables) made no significant difference. K-means bins gave significantly lower ordinal error. Regress-then-bin was significantly worse than classifying directly.
 * **Best model:** gradient boosting, log1p + K-means bins, all features. Hold-out test: macro-F1 0.575, balanced accuracy 0.564, QWK 0.521, accuracy 61.3%. Main drivers: insurance, age, chronic conditions.
 
