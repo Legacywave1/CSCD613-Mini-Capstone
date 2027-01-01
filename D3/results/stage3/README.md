@@ -13,3 +13,7 @@ Use the [training notebook](../../D3_Stage3_Model_Training.ipynb) to reproduce t
 Average precision (AP) is the primary tuning criterion. PR_AUC is trapezoidal area under the precision–recall curve. Both use continuous scores. Thresholds for binary decisions come from inner predictions only. Match results by fold when comparing methods. Timings depend on hardware and concurrent work.
 
 Keep validation predictions, split indices and encounter data private. Stage 4 uses those local predictions for curves and the aggregate tables for paired comparisons.
+
+## From the original comparison to PR #8
+
+[Random Forest with 15 mutual-information inputs](summary.csv) led the first 30 configurations with mean AP 0.2221. The [follow-up analysis](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/results/stage4/README.md) compared three families under a new candidate grid. Histogram gradient boosting led that comparison with AP 0.2310. Cite the experiment alongside each score. The two results describe different searches on the same development folds.
