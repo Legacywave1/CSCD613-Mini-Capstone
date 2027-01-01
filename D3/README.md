@@ -47,7 +47,7 @@ Run the notebook in order using the Stage 2 environment. Use a separate private 
 | selection_by_fold.csv and selection_frequency.csv | Selected input names and selection stability |
 | summary.csv and fold_runtime.csv | Means, sample standard deviations and wall time per fold |
 
-The highest preliminary mean average precision was **0.2221** (SD 0.0100) for **Forest / MI / Original**. AP is the tuning criterion. PR_AUC is separately calculated by trapezoidal integration. The final choice requires Stage 4 statistical testing and interpretation.
+The highest preliminary mean average precision was **0.2221** (SD 0.0100) for **Forest / MI / Original**. AP is the tuning criterion. PR_AUC is separately calculated by trapezoidal integration. The integrated Stage 4 review below compares the finalists.
 
 For ROC and PR curves, use the local fold archive’s actual outcomes and the array named by the configuration column (config). Match by fold number. Fold-level rows are paired across configurations. Repeated encounters and overlapping training sets limit independence. Never treat repeated predictions as independent observations.
 
@@ -55,29 +55,15 @@ For ROC and PR curves, use the local fold archive’s actual outcomes and the ar
 
 [Replication notebook](D3_Stage3_Replication.ipynb) · [Replication results](results/stage3_replication/README.md)
 
-A second, independent run of the same 30 configurations used a local environment (Python 3.15, scikit-learn 1.10.0, imbalanced-learn 0.14.2). It tested three settings per learner on one grouped inner split and used an MCC threshold. scikit-learn 1.10 assigns patients to splits differently, so this run's holdout has 19,870 encounters instead of 19,599. Its findings agree with the team run: mean PR-AUC about 0.22, SMOTENC lowers performance for every learner, and Random Forest, gradient boosting and logistic regression lead. Its top configuration was gradient boosting on all predictors (PR-AUC 0.228 ± 0.009).
+A second, independent run of the same 30 configurations used a local environment (Python 3.15, scikit-learn 1.10.0, imbalanced-learn 0.14.2). It tested three settings per learner on one grouped inner split and used an MCC threshold. scikit-learn 1.10 assigns patients to splits differently, so this run's holdout has 19,870 encounters instead of 19,599. Its findings agree with the team run: mean AP near 0.22 for the leaders, SMOTENC lowers performance for every learner, and Random Forest, gradient boosting and logistic regression lead. Its top configuration was gradient boosting on all predictors (AP 0.228 ± 0.009).
 
-## Stage 4 · Evaluation
+## Stage 4 · Integrated evaluation
 
-[Evaluation notebook](D3_Stage4_Evaluation.ipynb) · [Results and figures](results/stage4/README.md)
+[Executed evaluation notebook](D3_Stage4_Evaluation.ipynb) · [Review findings and figures](results/stage4/README.md) · [Finalists](results/stage4/finalists.csv) · [Locked model settings](results/stage4/run.json)
 
-Stage 4 evaluates the replication run, because it needs that run's private validation predictions for curves and holdout refitting. Run Stage 2, the replication notebook and Stage 4 in one environment. The notebook reports MCC, ROC-AUC, PR-AUC, F1, G-mean, balanced accuracy, precision and recall as mean ± SD, with confusion matrices, ROC and precision–recall curves, Friedman and Nemenyi tests with a critical difference diagram, paired Wilcoxon tests with Holm correction and rank-biserial effect sizes, a single holdout evaluation and permutation importance.
+1. Run Stage 2 then the team Stage 3 notebook above. Keep all ten private checkpoints. Restart with the same package versions to run Stage 4. Colab reads the team folder under `MyDrive/CSCD613/D3_Stage3_Model_Training`. Local Jupyter reads `D3_Hospital_Readmission`.
+2. Run the integrated evaluation from top to bottom. The notebook verifies the 19,599-encounter holdout and ten validation folds, rechecks the 300 original results and applies the replication's evaluation procedures to those matched folds. Aggregate results go to `stage4_review/` under the training folder. Publish only the aggregate outputs in [results/stage4/](results/stage4/).
+3. The focused experiment compares Logistic Regression, Random Forest and Gradient Boosting on 15 mutual-information predictors with original rows. Each family gets two candidates, one from each submission. Inner split seeds are 201–210 and 299 for the final refit. The main threshold maximises inner F1. MCC thresholds are reported separately. AP ranks models. Trapezoidal PR-AUC is a distinct measure.
+4. Keep the [historical Stage 4 notebook](D3_Stage4_Replication.ipynb) and [replication evaluation](results/stage4_replication/README.md) separate. The replication labels average precision as PR-AUC and uses different patients. Do not pool those scores or use its holdout to retune the review model.
 
-- **Learners.** Friedman χ² = 35.7, p < 0.001. Average PR-AUC ranks: gradient boosting 1.3, Random Forest 1.8, logistic regression 2.9, decision tree 4.3, Naive Bayes 4.7. With a Nemenyi critical difference of 1.93, gradient boosting and Random Forest beat the decision tree and Naive Bayes. The top three are statistically tied.
-- **Balancing.** SMOTENC lowered PR-AUC and MCC in all 15 matched comparisons (Holm-adjusted p = 0.029, r = −1).
-- **Feature selection.** On original rows, the 15-predictor subsets did not differ significantly from all predictors.
-- **Recommendation.** Gradient boosting on all predictors with original rows. Holdout PR-AUC 0.243 (95% CI 0.224–0.265) and ROC-AUC 0.671 against a no-skill PR-AUC of 0.114. At the training-chosen threshold it caught 446 of 2,263 early readmissions with 933 false alerts. Previous inpatient visits and discharge disposition were the strongest associations.
-
-Because the team run and the replication were statistically close at the top, either Random Forest or gradient boosting is a defensible final choice. Report the tie and the limitations of dependent folds.
-
-## Deliverables
-
-| Stage | Notebook | Evidence to save |
-|---|---|---|
-| 3 · team run | [D3_Stage3_Model_Training.ipynb](D3_Stage3_Model_Training.ipynb) | [results/stage3/](results/stage3/) with configuration, tuning and fold tables |
-| 3 · replication | [D3_Stage3_Replication.ipynb](D3_Stage3_Replication.ipynb) | [results/stage3_replication/](results/stage3_replication/) with configuration, tuning, fold scores and timings |
-| 4 · completed | [D3_Stage4_Evaluation.ipynb](D3_Stage4_Evaluation.ipynb) | [results/stage4/](results/stage4/) with metrics, tests, figures, holdout and recommendation |
-
-Keep individual predictions and split identifiers local. Record versions and run order. Link both commits on the task card, then move it to **Under Review** after a clean rerun.
-
-OpenAI Codex assisted with Stage 3 implementation, validation and documentation. Record the assistance in the project appendix.
+Keep patient identifiers, individual predictions and private archives off GitHub. OpenAI Codex assisted with Stage 3, Stage 4 integration, checks and documentation. Record the assistance in the appendix.
