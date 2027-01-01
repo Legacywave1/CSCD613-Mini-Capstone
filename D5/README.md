@@ -1,8 +1,17 @@
 # D5 · Classifying co-occurring chronic conditions
 
-[Project overview](../README.md) · [Task checklist](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962178) · [Stage 2](D5_Chronic_Disease_Preprocessing.ipynb) · [Stage 3](D5_Stage3_Model_Training.ipynb) · [Stage 4](D5_Stage4_Evaluation.ipynb)
+[Project overview](../README.md) · [Board card](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962178) · [Evaluation evidence](results/stage4/recommendation.md)
 
-**Assigned to Legacywave1** · Stages 3 and 4 due 31 December 2026 at 8 pm GMT
+**Corrections** · Legacywave1 and andy111222
+
+Binary Relevance with histogram gradient boosting, all 12 predictors and original label frequencies achieved **0.5006 validation macro-F1** and 0.5035 on 30,000 reserved respondents. The six labels describe current survey responses. Confirm the [training](https://github.com/skadjei/CSCD613-Mini-Capstone/commit/73d576c) and [evaluation](https://github.com/skadjei/CSCD613-Mini-Capstone/commit/e7de919) evidence on the card, publish executed notebooks or HTML and record the peer check.
+
+| Run in order | Prepare | Train | Evaluate |
+|---|---|---|---|
+| GitHub | [Stage 2](D5_Chronic_Disease_Preprocessing.ipynb) | [Stage 3](D5_Stage3_Model_Training.ipynb) | [Stage 4](D5_Stage4_Evaluation.ipynb) |
+| Colab | [Stage 2](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D5/D5_Chronic_Disease_Preprocessing.ipynb) | [Stage 3](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D5/D5_Stage3_Model_Training.ipynb) | [Stage 4](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D5/D5_Stage4_Evaluation.ipynb) |
+
+Use the setup instructions below for data, local modules and saved files. Colab opens the notebook only.
 
 An adult can have zero to six positive labels. The task is to classify the conditions recorded at interview. The data contain no follow-up period from which to infer future disease onset. Read the [recommendation](results/stage4/recommendation.md), [validation means and standard deviations](results/stage4/mean_sd.csv) and [separate test estimates](results/stage4/holdout_metrics.csv).
 
