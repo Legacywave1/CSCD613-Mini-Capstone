@@ -1,8 +1,17 @@
 # D1 · Forecasting crop yield in Africa
 
-[Project overview](../README.md) · [Task checklist](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362959925) · [Stage 2 notebook](D1_Crop_Yield_Preprocessing.ipynb) · [Open in Colab](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D1/D1_Crop_Yield_Preprocessing.ipynb)
+[Project overview](../README.md) · [Board card](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362959925) · [Evaluation evidence](results/stage4/recommendation.md)
 
-**Assigned to MichaelKwabena** · Stages 3 and 4 due 31 December 2026 at 8:00 pm GMT
+**Corrections** · MichaelKwabena and ekowdb
+
+Last year’s yield gave the lowest mean absolute error (MAE) at **535.58 kg/ha**. Selected-feature Random Forest scored 541.54 and all-input k-NN scored 543.16. The team chose k-NN as the learned model because its validation RMSE was lower and MAE varied less across years than for the selected forest. Persistence also beat k-NN on 2022–2024 test MAE (405.9 vs 428.6 kg/ha). Use persistence as the practical benchmark. The [updated evaluation](https://github.com/skadjei/CSCD613-Mini-Capstone/commit/5d7012c) documents the choice. Confirm the submission links and checklist on the board.
+
+| Run in order | Prepare | Train | Evaluate |
+|---|---|---|---|
+| GitHub | [Stage 2](D1_Crop_Yield_Preprocessing.ipynb) | [Stage 3](D1_Stage3_Model_Training.ipynb) | [Stage 4](D1_Stage4_Evaluation.ipynb) |
+| Colab | [Stage 2](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D1/D1_Crop_Yield_Preprocessing.ipynb) | [Stage 3](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D1/D1_Stage3_Model_Training.ipynb) | [Stage 4](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D1/D1_Stage4_Evaluation.ipynb) |
+
+Use the setup instructions below for data, local modules and saved files. Colab opens the notebook only.
 
 Predict annual yield from past observations, country and crop. Compare each model against simply repeating last year’s yield.
 
@@ -35,11 +44,11 @@ For a 2020 forecast, the selector uses 2005–2018 for correlations and forest f
 
 Check `d1_results/` for the fold calendar, 80 predictor decisions, stability counts and 50 preliminary score rows. The unscaled panel stays local. For hyperparameter tuning, call `select_features` on each inner training period and refit preprocessing from scratch. Reserve 2022–2024 for final one-year-ahead model testing, assuming previous-year observations become available before each forecast.
 
-The reviewer should rerun the notebook, check that every inner year precedes its forecast year and compare the aggregate CSVs. Stage 3 has since tuned the five learners; see [Stages 3 and 4 · Results in brief](#stages-3-and-4--results-in-brief). The original notebook credits Claude. OpenAI Codex assisted with these corrections and documentation.
+The reviewer should rerun the notebook, check that every inner year precedes its forecast year and compare the aggregate CSVs. Stage 3 contains 100 tuned evaluations and ten persistence forecasts. The original notebook credits Claude. OpenAI Codex assisted with these corrections and documentation.
 
 ## Verified run
 
-Python 3.12.16, NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0, matplotlib 3.11.2 and joblib 1.6.0. Compare the generated files with the [published aggregate results](results/). Six predictors passed in all ten folds. Area growth passed in three. Persistence had the lowest preliminary mean absolute error at 535.6 kg/ha. The five tuned learners were compared in Stages 3–4 (below).
+Python 3.12.16, NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0, matplotlib 3.11.2 and joblib 1.6.0. Compare the generated files with the [published aggregate results](results/). Six predictors passed in all ten folds. Area growth passed in three. Persistence had the lowest preliminary mean absolute error at 535.6 kg/ha. The five tuned learners still need to be compared.
 
 ## Stages 3 and 4 · Files
 
@@ -81,8 +90,8 @@ Versions used for Stages 3–4: Python 3.9.6, NumPy 2.0.2, pandas 2.3.3, SciPy 1
 * **Five learners** (Ridge, k-NN, decision tree, random forest, gradient boosting) were tuned with all eight inputs and with in-fold selected inputs (10 configurations), plus persistence. Every learner chose to forecast the log change from last year's yield.
 * **Persistence was not beaten on MAE.** Persistence scored 535.6 ± 41.8 kg/ha. The best learners, random forest (541.5–543.4) and k-NN (542.6–543.2), were not significantly different from it. Ridge and the decision tree were significantly worse.
 * **The learners reduced large misses.** k-NN's RMSE was 91 kg/ha lower than persistence (Holm p = 0.039).
-* **Selection made no difference.** In-fold selection kept 6–7 of the 8 inputs (Year never).
 * **Baseline vs preferred model.** Validation MAE (lower is better): persistence 535.58, random forest with selected inputs 541.54, k-NN with all inputs 543.16 kg/ha. Persistence is the strongest operational baseline. Random forest has the lowest learner MAE, but only 1.6 kg/ha below k-NN (well under the 2% practical threshold, and Nemenyi ties them). k-NN is preferred for its RMSE (the only significant gain over persistence: 1,835 vs 1,927 kg/ha; the forest's 1,870 is not significant), its stability (lowest SD across years, 36.6 kg/ha) and its runtime (about 36 s per forecast year against 44 s for the forest, with no yearly selection step). See Stage 4, Section 9.1, and `results/stage4/recommendation.md`.
+* **Selection showed no clear performance advantage.** In-fold selection kept 6–7 of the 8 inputs (Year never).
 * **Chosen model:** k-NN regression, all inputs, log-change target. On the test years 2022–2024 its MAE was 428.6 kg/ha against 405.9 for persistence, so last year's yield remains the benchmark to beat.
 
 ## Sources
