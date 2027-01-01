@@ -1,0 +1,11 @@
+learner_a,learner_b,rank_a,rank_b,rank_difference,significant
+Logistic,Forest,1.6,2.0,0.3999999999999999,False
+Logistic,Boost,1.6,2.7,1.1,False
+Logistic,Tree,1.6,3.7,2.1,True
+Logistic,GaussianNB,1.6,5.0,3.4,True
+Forest,Boost,2.0,2.7,0.7000000000000002,False
+Forest,Tree,2.0,3.7,1.7000000000000002,False
+Forest,GaussianNB,2.0,5.0,3.0,True
+Boost,Tree,2.7,3.7,1.0,False
+Boost,GaussianNB,2.7,5.0,2.3,True
+Tree,GaussianNB,3.7,5.0,1.2999999999999998,False

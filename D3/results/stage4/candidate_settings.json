@@ -1,0 +1,14 @@
+{
+  "Logistic": [
+    "LogisticRegression(C=0.03, max_iter=500, solver='liblinear')",
+    "LogisticRegression(C=0.01, max_iter=3000)"
+  ],
+  "Forest": [
+    "RandomForestClassifier(max_depth=14, min_samples_leaf=10, n_estimators=32,\n                       n_jobs=1)",
+    "RandomForestClassifier(max_depth=16, min_samples_leaf=10, n_jobs=1)"
+  ],
+  "Boost": [
+    "GradientBoostingClassifier(learning_rate=0.12, max_depth=2, min_samples_leaf=50,\n                           n_estimators=24)",
+    "HistGradientBoostingClassifier(early_stopping=False, learning_rate=0.05,\n                               max_iter=200, max_leaf_nodes=15)"
+  ]
+}

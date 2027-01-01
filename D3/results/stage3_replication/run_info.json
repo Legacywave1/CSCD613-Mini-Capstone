@@ -1,0 +1,16 @@
+{
+ "python": "3.15.2",
+ "numpy": "2.6.0",
+ "pandas": "3.1.2",
+ "scikit-learn": "1.10.0",
+ "imbalanced-learn": "0.14.2",
+ "scipy": "1.18.1",
+ "machine": "macOS-26.7.1-x86_64-i386-64bit-Mach-O",
+ "cpus": 8,
+ "run_finished": "2026-12-31 15:47 GMT",
+ "outer_folds": 10,
+ "inner_split": "StratifiedGroupKFold(5) first fold, seed 1000+i",
+ "model_seed": "100+i",
+ "tuning_metric": "PR_AUC",
+ "threshold_rule": "max MCC on inner validation"
+}
