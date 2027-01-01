@@ -18,7 +18,7 @@ The board tracks live progress. Click a status to open the assigned checklist or
 | [D4 · Crop mapping](D4/) | smorttey and EricYoung777 | [Done](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962000) | [200](D4/results/stage3/fold_scores.csv) |
 | [D5 · Chronic conditions](D5/) | Legacywave1 and andy111222 | [Corrections](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962178) | [200](D5/results/stage3/fold_scores.csv) |
 
-**Remaining work.** D1 needs its forecast recommendation and submission links confirmed. D5 needs executed evidence and checklist verification. D3’s integrated Stage 4 notebook is in [PR #8](https://github.com/skadjei/CSCD613-Mini-Capstone/pull/8) pending peer verification. D2 and D4 have completed review. The report and slide folders contain preparation guides.
+**Remaining work.** D1 has [documented the forecast choice](https://github.com/skadjei/CSCD613-Mini-Capstone/commit/5d7012c). Its board checklist and submission links still need confirmation. D5 needs executed evidence and checklist verification. D3’s integrated Stage 4 notebook is in [PR #8](https://github.com/skadjei/CSCD613-Mini-Capstone/pull/8) pending peer verification. D2 and D4 have completed review. The report and slide folders contain preparation guides.
 
 ## Findings from the submitted experiments
 
