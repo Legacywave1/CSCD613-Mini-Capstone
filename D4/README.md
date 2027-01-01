@@ -1,8 +1,17 @@
 # D4 · Classifying crops near Winnipeg
 
-[Project overview](../README.md) · [Task checklist](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962000) · [Stage 2](D4_Stage2.ipynb) · [Stage 3](D4_Stage3_Model_Training.ipynb) · [Stage 4](D4_Stage4_Evaluation.ipynb) · [Stage 2 in Colab](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D4/D4_Stage2.ipynb)
+[Project overview](../README.md) · [Board card](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362962000) · [Evaluation evidence](results/stage4/recommendation.md)
 
-**Assigned to smorttey and EricYoung777** · Stages 3 and 4 due 31 December 2026 at 8:00 pm GMT
+**Done** · smorttey and EricYoung777
+
+Histogram gradient boosting with 174 inputs and training-only SMOTE reached **0.9889 macro-F1** across ten folds. Random Forest reached 0.9850 and predicted faster. Nearby pixels may share field conditions. The team excluded the previously inspected holdout from final evaluation. Separate fields are needed to test geographic generalisation.
+
+| Run in order | Prepare | Train | Evaluate |
+|---|---|---|---|
+| GitHub | [Stage 2](D4_Stage2.ipynb) | [Stage 3](D4_Stage3_Model_Training.ipynb) | [Stage 4](D4_Stage4_Evaluation.ipynb) |
+| Colab | [Stage 2](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D4/D4_Stage2.ipynb) | [Stage 3](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D4/D4_Stage3_Model_Training.ipynb) | [Stage 4](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D4/D4_Stage4_Evaluation.ipynb) |
+
+Use the setup instructions below for data, local modules and saved files. Colab opens the notebook only.
 
 The task is to identify seven crops from radar and optical measurements taken near Winnipeg, Canada. Cleaning left **325,770 observations and 174 predictors**. The notebook selects 20 predictors separately in each training fold. Ten appeared in all ten splits.
 
@@ -298,3 +307,8 @@ Each run writes to `d4_stage2/` in the working directory. The notebook reloads b
 | `D4_Fold_Features.csv` and `D4_Fold_Scores.csv` | Verify the 20 selections per split and the 30 diagnostic fits. |
 
 Keep downloaded data, row-level exports and split indices out of Git. Stage 3 compares five models on all versus selected predictors and repeats feature selection inside each training fold.
+
+
+## Documentation credit
+
+OpenAI Codex assisted with the repository documentation and review checks. Record this in the report appendix.
