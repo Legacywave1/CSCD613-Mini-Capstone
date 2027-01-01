@@ -2,7 +2,7 @@
 
 **University of Ghana · Department of Computer Science · Machine Learning with Big Data Analytics**
 
-[Project board](https://github.com/users/skadjei/projects/3/views/1) · [Team guide](TEAM.md) · [Report](report/) · [Presentation](slides/) · [D3 review](https://github.com/skadjei/CSCD613-Mini-Capstone/pull/8)
+[Project board](https://github.com/users/skadjei/projects/3/views/1) · [Upload your work](#upload-your-work) · [Team guide](TEAM.md) · [Report](report/) · [Presentation](slides/) · [D3 review](https://github.com/skadjei/CSCD613-Mini-Capstone/pull/8)
 
 Five studies compare how feature selection, class balancing and the choice of target affect supervised learning. Each study evaluates five learners. The main Stage 3 tables contain **100 model configurations plus three benchmarks**, each evaluated on ten splits or forecast years. That gives **1,030 outer evaluation records**. The separate D3 replication, finalist comparison and inner tuning runs are excluded from this count.
 
@@ -64,6 +64,16 @@ Read the folder guide first. Colab opens individual notebooks. Supply the compan
 git clone https://github.com/skadjei/CSCD613-Mini-Capstone.git
 cd CSCD613-Mini-Capstone
 ```
+
+## Upload your work
+
+**The `main` branch is protected.** Use a pull request (PR) for every submission, including corrections. GitHub requires one approval and all review conversations to be resolved before merging. Force pushes and branch deletion are blocked on `main`. Administrators retain bypass access. Automated status checks are optional.
+
+1. **Create a branch.** On GitHub, select `main`, type a new branch name such as `d3/stage4-results` and choose **Create branch**. Confirm that your new branch is selected.
+2. **Upload your files.** If you worked in Colab, use **File → Download → Download .ipynb**. On GitHub, open your assigned D1–D5 folder and select **Add file → Upload files**. Put notebooks in the dataset folder and aggregate outputs in its results folders. Exclude raw records, credentials and private predictions.
+3. **Commit to your branch.** Check the file paths, enter a short summary and select **Commit changes**. Repeat on the same branch for any other folders.
+4. **Request review.** Choose **Compare & pull request** with `main` as the base. Describe what changed and how you verified it. Create the PR, request a teammate’s review, link the PR on your [project board](https://github.com/users/skadjei/projects/3/views/1) card and move it to **Under Review**.
+5. **Finish the review.** Commit fixes to the same branch so the PR updates automatically. Resolve comments with your reviewer. Once approved and merged, verify the files on `main` and move the card to **Done** when its checklist is complete.
 
 ## Shared experiment rules
 
