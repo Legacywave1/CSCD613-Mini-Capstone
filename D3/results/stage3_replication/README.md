@@ -1,3 +1,5 @@
+> **Historical replication.** Here PR-AUC denotes average precision. These splits differ from the team run. Use the [integrated evaluation](../stage4/README.md) for the review decision.
+
 # D3 · Stage 3 replication results
 
 [Replication notebook](../../D3_Stage3_Replication.ipynb) · [Team Stage 3 results](../stage3/README.md) · [Stage 2 results](../README.md)
