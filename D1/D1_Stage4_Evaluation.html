@@ -10078,7 +10078,86 @@ persistence : median residual +2.0 kg/ha · median absolute % error 2.0% · shar
 </table>
 <p><strong>Why all inputs:</strong> selection made no difference (Holm p = 1.00), and using all eight avoids running the selector at forecast time.</p>
 <p><strong>Alternative:</strong> random forest (MAE 541.5–543.4, statistically tied) is faster to predict and offers importances, but its RMSE gain over persistence was not significant.</p>
+<p><strong>Baseline vs preferred model:</strong> Section 9.1 below sets persistence, the lowest-MAE learner (random forest, selected inputs) and k-NN side by side, with the RMSE, stability and runtime trade-off.</p>
 <p><strong>Honest bottom line:</strong> persistence remains as good as any learner on typical error. The chosen model is recommended only as a complement that reduces large misses.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d6bb816a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="9.1-%C2%B7-Why-k-NN:-the-strongest-operational-baseline-vs-the-preferred-ML-model">9.1 · Why k-NN: the strongest operational baseline vs the preferred ML model<a class="anchor-link" href="#9.1-%C2%B7-Why-k-NN:-the-strongest-operational-baseline-vs-the-preferred-ML-model">¶</a></h3><p>Lower is better for every error figure below. All numbers are means over the ten forecast years 2012–2021 (Stage 3 nested validation, identical rows). Times are per forecast year.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Persistence</strong> (last year's yield)</th>
+<th><strong>Random forest, selected inputs</strong> (lowest ML MAE)</th>
+<th><strong>k-NN, all inputs</strong> (preferred ML model)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Validation MAE (kg/ha) ↓</td>
+<td><strong>535.58</strong> ± 41.8</td>
+<td>541.54 ± 44.2</td>
+<td>543.16 ± 36.6</td>
+</tr>
+<tr>
+<td>MAE vs persistence</td>
+<td>—</td>
+<td>+5.95 (+1.1%), Holm p = 0.32</td>
+<td>+7.57 (+1.4%), Holm p = 0.20</td>
+</tr>
+<tr>
+<td>Validation RMSE (kg/ha) ↓</td>
+<td>1,926.7</td>
+<td>1,869.6 (−57.1, Holm p = 0.30)</td>
+<td><strong>1,835.5</strong> (−91.3, <strong>Holm p = 0.039</strong>)</td>
+</tr>
+<tr>
+<td>Years with lower RMSE than persistence</td>
+<td>—</td>
+<td>7 of 10</td>
+<td>9 of 10</td>
+</tr>
+<tr>
+<td>Stability: SD of MAE across years ↓</td>
+<td>41.8</td>
+<td>44.2</td>
+<td><strong>36.6</strong> (lowest of all 11 configurations)</td>
+</tr>
+<tr>
+<td>Stability: worst year MAE ↓</td>
+<td>627.8</td>
+<td>632.1</td>
+<td><strong>617.8</strong></td>
+</tr>
+<tr>
+<td>Runtime: tuning + refit + forecast ↓</td>
+<td><strong>0 s</strong> (no model)</td>
+<td>≈ 44 s (41.0 + 2.9 + 0.03)</td>
+<td>≈ 36 s (34.2 + 0.07 + 1.4)</td>
+</tr>
+<tr>
+<td>Inputs at forecast time</td>
+<td>Yield_lag1 only</td>
+<td>selector must be rerun each year</td>
+<td>all 8 inputs, no selector</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to read this.</strong></p>
+<ul>
+<li><strong>Persistence is the strongest operational baseline.</strong> It has the lowest MAE (535.58 kg/ha), needs no training and no data beyond last year's yield. No learner beat it on typical error. It stays the benchmark that any deployed model must be checked against.</li>
+<li><strong>Random forest with selected inputs has the lowest MAE among the learners (541.54),</strong> but it is 1.62 kg/ha (0.3%) better than k-NN, far below the 2% practical threshold (≈ 10.7 kg/ha). Nemenyi ties the two at the top of both blocks (ranks 1.9 / 1.9 and 2.0 / 1.8). On MAE, the two learners are interchangeable.</li>
+<li><strong>k-NN is the preferred ML model because of the secondary criteria, not MAE.</strong> (1) <strong>RMSE:</strong> it cuts the large misses most, −91 kg/ha against persistence, the only significant gain of any learner (the forest's −57 kg/ha is not significant). It also has the best RMSE rank (1.6). (2) <strong>Stability:</strong> it has the smallest year-to-year spread and the mildest worst year. (3) <strong>Runtime:</strong> it is faster end to end than the forest, refits instantly and needs no yearly feature-selection run. Its only cost is a slower forecast step (≈ 1.4 s a year), which is negligible.</li>
+<li><strong>The trade-off.</strong> Choosing k-NN over persistence costs about 7.6 kg/ha (1.4%) of typical error, within the practical threshold and not significant. In return it removes about 91 kg/ha of RMSE, which comes from the rare, large yield swings. So k-NN is recommended <strong>as a complement to persistence</strong>, where big forecast misses are costly (food-security planning, import decisions). Where only typical error matters, or no modelling capacity is available, persistence is the sensible operational choice. On the untouched test years 2022–2024 persistence again edged k-NN (MAE 405.9 vs 428.6; RMSE 1,570 vs 1,584; Section 10), which supports this cautious wording.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -10469,6 +10548,10 @@ Yield_roll3_std          -1.2  1.5
 <td>MAE: Ridge and tree significantly worse; k-NN and RF not different. RMSE: k-NN significantly better (−91 kg/ha, Holm p = 0.039)</td>
 </tr>
 <tr>
+<td>Baseline vs preferred model</td>
+<td>Persistence (535.58) is the strongest operational baseline; RF selected (541.54) has the lowest learner MAE; k-NN all (543.16) is preferred for RMSE, stability and runtime (Section 9.1)</td>
+</tr>
+<tr>
 <td>Chosen model</td>
 <td>k-NN regression, all inputs, log-change target (46 neighbours, distance-weighted)</td>
 </tr>
@@ -10520,6 +10603,13 @@ Yield_roll3_std          -1.2  1.5
 <span class="n">top</span> <span class="o">=</span> <span class="n">imp</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"MAE_increase"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">variable</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="n">_w</span> <span class="o">=</span> <span class="n">wil</span><span class="p">[</span><span class="n">wil</span><span class="o">.</span><span class="n">Comparison</span> <span class="o">==</span> <span class="sa">f</span><span class="s2">"Learner (</span><span class="si">{</span><span class="n">BEST_FEATURES</span><span class="si">}</span><span class="s2">) vs persistence"</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"Metric"</span><span class="p">,</span> <span class="s2">"Learner"</span><span class="p">])</span>
 <span class="n">w_mae</span><span class="p">,</span> <span class="n">w_rmse</span> <span class="o">=</span> <span class="n">_w</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"MAE"</span><span class="p">,</span> <span class="n">BEST_ALG</span><span class="p">)],</span> <span class="n">_w</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"RMSE"</span><span class="p">,</span> <span class="n">BEST_ALG</span><span class="p">)]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cfg</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">f</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">res</span><span class="p">[(</span><span class="n">res</span><span class="o">.</span><span class="n">learner</span> <span class="o">==</span> <span class="n">l</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">features</span> <span class="o">==</span> <span class="n">f</span><span class="p">)]</span>
+<span class="n">rf_sel</span> <span class="o">=</span> <span class="n">_cfg</span><span class="p">(</span><span class="s2">"RF"</span><span class="p">,</span> <span class="s2">"Selected (in-fold)"</span><span class="p">)</span>
+<span class="n">_wr</span> <span class="o">=</span> <span class="n">wil</span><span class="p">[</span><span class="n">wil</span><span class="o">.</span><span class="n">Comparison</span> <span class="o">==</span> <span class="s2">"Learner (Selected (in-fold)) vs persistence"</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"Metric"</span><span class="p">,</span> <span class="s2">"Learner"</span><span class="p">])</span>
+<span class="n">rf_mae</span><span class="p">,</span> <span class="n">rf_rmse</span> <span class="o">=</span> <span class="n">_wr</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"MAE"</span><span class="p">,</span> <span class="s2">"RF"</span><span class="p">)],</span> <span class="n">_wr</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"RMSE"</span><span class="p">,</span> <span class="s2">"RF"</span><span class="p">)]</span>
+<span class="n">_t</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">search_time_s</span> <span class="o">+</span> <span class="n">s</span><span class="o">.</span><span class="n">refit_time_s</span> <span class="o">+</span> <span class="n">s</span><span class="o">.</span><span class="n">predict_time_s</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="n">rec</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'''# D1 recommendation: one-year-ahead crop-yield forecasts (FAOSTAT Africa)</span>
 
 <span class="s1">**Recommended model:** </span><span class="si">{</span><span class="n">M</span><span class="o">.</span><span class="n">ALGORITHMS</span><span class="p">[</span><span class="n">BEST_ALG</span><span class="p">]</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">BEST_FEATURES</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s1"> (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cols</span><span class="p">)</span><span class="si">}</span><span class="s1"> inputs).</span>
@@ -10530,6 +10620,19 @@ Yield_roll3_std          -1.2  1.5
 <span class="s1">* Better than persistence in </span><span class="si">{</span><span class="nb">int</span><span class="p">((</span><span class="n">best_cv</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"val_year"</span><span class="p">)</span><span class="o">.</span><span class="n">MAE</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">pers</span><span class="o">.</span><span class="n">MAE</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s1"> of 10 forecast years (skill </span><span class="si">{</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">best_cv</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">pers</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">%).</span>
 <span class="s1">* Untouched test years 2022–2024 (used once): MAE </span><span class="si">{</span><span class="n">tp</span><span class="o">.</span><span class="n">MAE</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> kg/ha vs persistence </span><span class="si">{</span><span class="n">tq</span><span class="o">.</span><span class="n">MAE</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">; RMSE </span><span class="si">{</span><span class="n">tp</span><span class="o">.</span><span class="n">RMSE</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> vs </span><span class="si">{</span><span class="n">tq</span><span class="o">.</span><span class="n">RMSE</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">; R² </span><span class="si">{</span><span class="n">tp</span><span class="o">.</span><span class="n">R2</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> vs </span><span class="si">{</span><span class="n">tq</span><span class="o">.</span><span class="n">R2</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">.</span>
 <span class="s1">* Strongest inputs (permutation importance on the test years): </span><span class="si">{</span><span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">top</span><span class="p">)</span><span class="si">}</span><span class="s1">.</span>
+
+<span class="s1">## Strongest operational baseline vs preferred ML model (lower is better)</span>
+<span class="s1">| | Persistence | Random forest, selected inputs | k-NN, all inputs |</span>
+<span class="s1">|---|---|---|---|</span>
+<span class="s1">| Validation MAE (kg/ha) | </span><span class="si">{</span><span class="n">pers</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> ± </span><span class="si">{</span><span class="n">pers</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> | </span><span class="si">{</span><span class="n">rf_sel</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> ± </span><span class="si">{</span><span class="n">rf_sel</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> | </span><span class="si">{</span><span class="n">best_cv</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> ± </span><span class="si">{</span><span class="n">best_cv</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> |</span>
+<span class="s1">| Validation RMSE (kg/ha) | </span><span class="si">{</span><span class="n">pers</span><span class="o">.</span><span class="n">RMSE</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> | </span><span class="si">{</span><span class="n">rf_sel</span><span class="o">.</span><span class="n">RMSE</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> (Holm p = </span><span class="si">{</span><span class="n">rf_rmse</span><span class="p">[</span><span class="s1">'p (Holm)'</span><span class="p">]</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> vs persistence) | </span><span class="si">{</span><span class="n">best_cv</span><span class="o">.</span><span class="n">RMSE</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> (Holm p = </span><span class="si">{</span><span class="n">w_rmse</span><span class="p">[</span><span class="s1">'p (Holm)'</span><span class="p">]</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> vs persistence) |</span>
+<span class="s1">| SD of MAE across years | </span><span class="si">{</span><span class="n">pers</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> | </span><span class="si">{</span><span class="n">rf_sel</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> | </span><span class="si">{</span><span class="n">best_cv</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> |</span>
+<span class="s1">| Time per forecast year (tune + refit + forecast) | 0 s | </span><span class="si">{</span><span class="n">_t</span><span class="p">(</span><span class="n">rf_sel</span><span class="p">)</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> s | </span><span class="si">{</span><span class="n">_t</span><span class="p">(</span><span class="n">best_cv</span><span class="p">)</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> s |</span>
+
+<span class="s1">* **Persistence is the strongest operational baseline:** lowest MAE, no training, one input. Every deployed model must be checked against it.</span>
+<span class="s1">* **Random forest (selected inputs) has the lowest learner MAE,** but only </span><span class="si">{</span><span class="n">best_cv</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">rf_sel</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kg/ha below k-NN, far under the 2% practical threshold (</span><span class="si">{</span><span class="mf">0.02</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pers</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> kg/ha); Nemenyi ties them.</span>
+<span class="s1">* **k-NN is the preferred ML model** because it gives the only significant RMSE gain over persistence (</span><span class="si">{</span><span class="n">w_rmse</span><span class="p">[</span><span class="s1">'Difference (first − second)'</span><span class="p">]</span><span class="si">:</span><span class="s1">+.1f</span><span class="si">}</span><span class="s1"> kg/ha vs </span><span class="si">{</span><span class="n">rf_rmse</span><span class="p">[</span><span class="s1">'Difference (first − second)'</span><span class="p">]</span><span class="si">:</span><span class="s1">+.1f</span><span class="si">}</span><span class="s1"> for the forest, not significant), the smallest year-to-year spread, and a faster end-to-end run with no yearly feature-selection step.</span>
+<span class="s1">* **Trade-off:** k-NN gives up </span><span class="si">{</span><span class="n">w_mae</span><span class="p">[</span><span class="s1">'Difference (first − second)'</span><span class="p">]</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> kg/ha of typical error (not significant, within the practical threshold) to remove about </span><span class="si">{</span><span class="o">-</span><span class="n">w_rmse</span><span class="p">[</span><span class="s1">'Difference (first − second)'</span><span class="p">]</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> kg/ha of RMSE from large misses. Use it as a complement to persistence where big misses are costly.</span>
 
 <span class="s1">## Trade-offs</span>
 <span class="s1">* **Persistence is hard to beat.** Against last year's yield on the same forecast years the chosen model's MAE differs by </span><span class="si">{</span><span class="n">w_mae</span><span class="p">[</span><span class="s1">'Difference (first − second)'</span><span class="p">]</span><span class="si">:</span><span class="s1">+.1f</span><span class="si">}</span><span class="s1"> kg/ha (Holm p = </span><span class="si">{</span><span class="n">w_mae</span><span class="p">[</span><span class="s1">'p (Holm)'</span><span class="p">]</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">) and its RMSE by </span><span class="si">{</span><span class="n">w_rmse</span><span class="p">[</span><span class="s1">'Difference (first − second)'</span><span class="p">]</span><span class="si">:</span><span class="s1">+.1f</span><span class="si">}</span><span class="s1"> kg/ha (Holm p = </span><span class="si">{</span><span class="n">w_rmse</span><span class="p">[</span><span class="s1">'p (Holm)'</span><span class="p">]</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">). No learner beat persistence on typical (MAE) error; the better learners mainly reduce the large misses that dominate RMSE. Persistence should remain the operational benchmark, and the model is worth using only where large errors are costly.</span>
@@ -10567,6 +10670,19 @@ Final hyperparameters: {"n_neighbors": 46, "p": 2, "target": "log_change", "weig
 * Better than persistence in 3 of 10 forecast years (skill -1.4%).
 * Untouched test years 2022–2024 (used once): MAE 428.6 kg/ha vs persistence 405.9; RMSE 1584 vs 1570; R² 0.984 vs 0.985.
 * Strongest inputs (permutation importance on the test years): Yield_lag1, Area, log_Area_lag1, Item.
+
+## Strongest operational baseline vs preferred ML model (lower is better)
+| | Persistence | Random forest, selected inputs | k-NN, all inputs |
+|---|---|---|---|
+| Validation MAE (kg/ha) | 535.58 ± 41.8 | 541.54 ± 44.2 | 543.16 ± 36.6 |
+| Validation RMSE (kg/ha) | 1926.7 | 1869.6 (Holm p = 0.297 vs persistence) | 1835.5 (Holm p = 0.039 vs persistence) |
+| SD of MAE across years | 41.8 | 44.2 | 36.6 |
+| Time per forecast year (tune + refit + forecast) | 0 s | 44 s | 36 s |
+
+* **Persistence is the strongest operational baseline:** lowest MAE, no training, one input. Every deployed model must be checked against it.
+* **Random forest (selected inputs) has the lowest learner MAE,** but only 1.62 kg/ha below k-NN, far under the 2% practical threshold (10.7 kg/ha); Nemenyi ties them.
+* **k-NN is the preferred ML model** because it gives the only significant RMSE gain over persistence (-91.3 kg/ha vs -57.1 for the forest, not significant), the smallest year-to-year spread, and a faster end-to-end run with no yearly feature-selection step.
+* **Trade-off:** k-NN gives up 7.6 kg/ha of typical error (not significant, within the practical threshold) to remove about 91 kg/ha of RMSE from large misses. Use it as a complement to persistence where big misses are costly.
 
 ## Trade-offs
 * **Persistence is hard to beat.** Against last year's yield on the same forecast years the chosen model's MAE differs by +7.6 kg/ha (Holm p = 0.195) and its RMSE by -91.3 kg/ha (Holm p = 0.039). No learner beat persistence on typical (MAE) error; the better learners mainly reduce the large misses that dominate RMSE. Persistence should remain the operational benchmark, and the model is worth using only where large errors are costly.

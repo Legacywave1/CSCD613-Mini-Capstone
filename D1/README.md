@@ -35,11 +35,11 @@ For a 2020 forecast, the selector uses 2005–2018 for correlations and forest f
 
 Check `d1_results/` for the fold calendar, 80 predictor decisions, stability counts and 50 preliminary score rows. The unscaled panel stays local. For hyperparameter tuning, call `select_features` on each inner training period and refit preprocessing from scratch. Reserve 2022–2024 for final one-year-ahead model testing, assuming previous-year observations become available before each forecast.
 
-The reviewer should rerun the notebook, check that every inner year precedes its forecast year and compare the aggregate CSVs. Stage 3 still requires five tuned learners. The original notebook credits Claude. OpenAI Codex assisted with these corrections and documentation.
+The reviewer should rerun the notebook, check that every inner year precedes its forecast year and compare the aggregate CSVs. Stage 3 has since tuned the five learners; see [Stages 3 and 4 · Results in brief](#stages-3-and-4--results-in-brief). The original notebook credits Claude. OpenAI Codex assisted with these corrections and documentation.
 
 ## Verified run
 
-Python 3.12.16, NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0, matplotlib 3.11.2 and joblib 1.6.0. Compare the generated files with the [published aggregate results](results/). Six predictors passed in all ten folds. Area growth passed in three. Persistence had the lowest preliminary mean absolute error at 535.6 kg/ha. The five tuned learners still need to be compared.
+Python 3.12.16, NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0, matplotlib 3.11.2 and joblib 1.6.0. Compare the generated files with the [published aggregate results](results/). Six predictors passed in all ten folds. Area growth passed in three. Persistence had the lowest preliminary mean absolute error at 535.6 kg/ha. The five tuned learners were compared in Stages 3–4 (below).
 
 ## Stages 3 and 4 · Files
 
@@ -82,6 +82,7 @@ Versions used for Stages 3–4: Python 3.9.6, NumPy 2.0.2, pandas 2.3.3, SciPy 1
 * **Persistence was not beaten on MAE.** Persistence scored 535.6 ± 41.8 kg/ha. The best learners, random forest (541.5–543.4) and k-NN (542.6–543.2), were not significantly different from it. Ridge and the decision tree were significantly worse.
 * **The learners reduced large misses.** k-NN's RMSE was 91 kg/ha lower than persistence (Holm p = 0.039).
 * **Selection made no difference.** In-fold selection kept 6–7 of the 8 inputs (Year never).
+* **Baseline vs preferred model.** Validation MAE (lower is better): persistence 535.58, random forest with selected inputs 541.54, k-NN with all inputs 543.16 kg/ha. Persistence is the strongest operational baseline. Random forest has the lowest learner MAE, but only 1.6 kg/ha below k-NN (well under the 2% practical threshold, and Nemenyi ties them). k-NN is preferred for its RMSE (the only significant gain over persistence: 1,835 vs 1,927 kg/ha; the forest's 1,870 is not significant), its stability (lowest SD across years, 36.6 kg/ha) and its runtime (about 36 s per forecast year against 44 s for the forest, with no yearly selection step). See Stage 4, Section 9.1, and `results/stage4/recommendation.md`.
 * **Chosen model:** k-NN regression, all inputs, log-change target. On the test years 2022–2024 its MAE was 428.6 kg/ha against 405.9 for persistence, so last year's yield remains the benchmark to beat.
 
 ## Sources
