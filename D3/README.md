@@ -1,8 +1,17 @@
 # D3 · Predicting readmission within 30 days
 
-[Project overview](../README.md) · [Task checklist](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362961799) · [Stage 2 notebook](D3_Stage2.ipynb) · [Open in Colab](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D3/D3_Stage2.ipynb)
+[Project overview](../README.md) · [Board card](https://github.com/users/skadjei/projects/3/views/1?pane=issue&itemId=362961799) · [Evaluation evidence](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/results/stage4/README.md)
 
-**Assigned to skadjei and yoselorm** · Stages 3 and 4 due 31 December 2026 at 8:00 pm GMT
+**Under Review** · skadjei and yoselorm
+
+The original 30 configurations covered five learners. Random Forest led Stage 3 with average precision (AP) of 0.2221. The [integrated evaluation](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/results/stage4/README.md) compared three finalists on matched patient folds. Histogram gradient boosting led with **0.2310 AP**, followed by Random Forest (0.2249) and logistic regression (0.2199). [PR #8](https://github.com/skadjei/CSCD613-Mini-Capstone/pull/8) awaits independent verification by yoselorm.
+
+| Run in order | Prepare | Train | Evaluate |
+|---|---|---|---|
+| GitHub | [Stage 2](D3_Stage2.ipynb) | [Stage 3](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/D3_Stage3_Model_Training.ipynb) | [Stage 4](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/D3_Stage4_Evaluation.ipynb) |
+| Colab | [Stage 2](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/main/D3/D3_Stage2.ipynb) | [Stage 3](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/D3_Stage3_Model_Training.ipynb) | [Stage 4](https://colab.research.google.com/github/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/D3_Stage4_Evaluation.ipynb) |
+
+Use the setup instructions below for data, local modules and saved files. Colab opens the notebook only.
 
 For eligible hospital encounters involving people with diabetes, predict whether a readmission is recorded within 30 days. The positive class is uncommon, so missed returns and false alarms both matter.
 
@@ -53,17 +62,19 @@ For ROC and PR curves, use the local fold archive’s actual outcomes and the ar
 
 ### Independent replication
 
-[Replication notebook](D3_Stage3_Replication.ipynb) · [Replication results](results/stage3_replication/README.md)
+[Replication notebook](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/D3_Stage3_Replication.ipynb) · [Replication results](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/results/stage3_replication/README.md)
 
 A second, independent run of the same 30 configurations used a local environment (Python 3.15, scikit-learn 1.10.0, imbalanced-learn 0.14.2). It tested three settings per learner on one grouped inner split and used an MCC threshold. scikit-learn 1.10 assigns patients to splits differently, so this run's holdout has 19,870 encounters instead of 19,599. Its findings agree with the team run: mean AP near 0.22 for the leaders, SMOTENC lowers performance for every learner, and Random Forest, gradient boosting and logistic regression lead. Its top configuration was gradient boosting on all predictors (AP 0.228 ± 0.009).
 
-## Stage 4 · Integrated evaluation
+## Stage 4 · Integrated evaluation under review
 
-[Executed evaluation notebook](D3_Stage4_Evaluation.ipynb) · [Review findings and figures](results/stage4/README.md) · [Finalists](results/stage4/finalists.csv) · [Locked model settings](results/stage4/run_info.json)
+[Executed evaluation notebook](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/D3_Stage4_Evaluation.ipynb) · [Review findings and figures](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/results/stage4/README.md) · [Finalists](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/results/stage4/finalists.csv) · [Locked model settings](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/results/stage4/run_info.json)
+
+The reserved split contained 19,599 encounters. The selected threshold caught 909 early returns and missed 1,264, with 3,357 false alerts. Recall was 41.8% and precision was 21.3%. Review these trade-offs before using the results in the report.
 
 1. Run Stage 2 then the team Stage 3 notebook above. Keep all ten private checkpoints. Restart with the same package versions to run Stage 4. Colab reads the team folder under `MyDrive/CSCD613/D3_Stage3_Model_Training`. Local Jupyter reads `D3_Hospital_Readmission`.
-2. Run the integrated evaluation from top to bottom. The notebook verifies the 19,599-encounter holdout and ten validation folds, rechecks the 300 original results and applies the replication's evaluation procedures to those matched folds. Aggregate results go to `stage4_review/` under the training folder. Publish only the aggregate outputs in [results/stage4/](results/stage4/).
+2. Run the integrated evaluation from top to bottom. The notebook verifies the 19,599-encounter holdout and ten validation folds, rechecks the 300 original results and applies the replication's evaluation procedures to those matched folds. Aggregate results go to `stage4_review/` under the training folder. Publish only the aggregate outputs in [results/stage4/](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/results/stage4/).
 3. The focused experiment compares Logistic Regression, Random Forest and Gradient Boosting on 15 mutual-information predictors with original rows. Each family gets two candidates, one from each submission. Inner split seeds are 201–210 and 299 for the final refit. The main threshold maximises inner F1. MCC thresholds are reported separately. AP ranks models. Trapezoidal PR-AUC is a distinct measure.
-4. Keep the [historical Stage 4 notebook](D3_Stage4_Replication.ipynb) and [replication evaluation](results/stage4_replication/README.md) separate. The replication labels average precision as PR-AUC and uses different patients. Do not pool those scores or use its holdout to retune the review model.
+4. Keep the [historical Stage 4 notebook](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/D3_Stage4_Replication.ipynb) and [replication evaluation](https://github.com/skadjei/CSCD613-Mini-Capstone/blob/6fd3e12008dc1a83a369bab7e5988721fea79a62/D3/results/stage4_replication/README.md) separate. The replication labels average precision as PR-AUC and uses different patients. Do not pool those scores or use its holdout to retune the review model.
 
 Keep patient identifiers, individual predictions and private archives off GitHub. OpenAI Codex assisted with Stage 3, Stage 4 integration, checks and documentation. Record the assistance in the appendix.
