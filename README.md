@@ -2,7 +2,7 @@
 
 **University of Ghana · Department of Computer Science · Machine Learning with Big Data Analytics**
 
-[Project board](https://github.com/users/skadjei/projects/3/views/1) · [Upload your work](#upload-your-work) · [Team guide](TEAM.md) · [Report](report/) · [Presentation](slides/) · [D3 review](https://github.com/skadjei/CSCD613-Mini-Capstone/pull/8)
+[Project board](https://github.com/users/skadjei/projects/3/views/1) · [Stage 1 datasets](#stage-1-dataset-acquisition) · [Upload your work](#upload-your-work) · [Team guide](TEAM.md) · [Report](report/) · [Presentation](slides/) · [D3 review](https://github.com/skadjei/CSCD613-Mini-Capstone/pull/8)
 
 Five studies compare how feature selection, class balancing and the choice of target affect supervised learning. Each study evaluates five learners. The main Stage 3 tables contain **100 model configurations plus three benchmarks**, each evaluated on ten splits or forecast years. That gives **1,030 outer evaluation records**. The separate D3 replication, finalist comparison and inner tuning runs are excluded from this count.
 
@@ -48,11 +48,31 @@ Read the folder guide first. Colab opens individual notebooks. Supply the compan
 
 | Stage | What the team produces |
 |---|---|
-| 1 · Define the problem | Dataset registration, source, licence, prediction target and eligibility checks |
+| [1 · Dataset acquisition](#stage-1-dataset-acquisition) | Dataset registration, source, licence, prediction target and eligibility checks |
 | 2 · Prepare data | A reproducible notebook covering exploration, cleaning, split design, imbalance and two feature selection methods from different families |
 | 3 · Train and tune | Five tuned learners per dataset, search settings, fold scores and timing logs |
 | 4 · Evaluate and explain | Metric tables, statistical comparisons, plots and a justified recommendation for each dataset |
 | 5 · Report and present | One report, reproducible code, slides, contributions and individual peer assessments |
+
+## Stage 1 Dataset acquisition
+
+Each partnership maintains its own entry. The figures below come from the original submission form. All five partnerships reported that their datasets passed the eligibility checks. Follow the study links for the data actually used in modelling.
+
+| Study and domain | Dataset and source | Rows at acquisition | Features | Prediction target | Passes rules? |
+|---|---|---:|---|---|---|
+| [D1 · Regression](D1/) · Agriculture | [FAOSTAT – Crops and Livestock Products (QCL)](https://www.fao.org/faostat/en/#data/QCL) | 5,000+ | About 10–14 | Continuous crop yield (kg/ha) or production (tonnes) | Yes |
+| [D2 · Binned regression](D2/) · Healthcare | [AHRQ Medical Expenditure Panel Survey (MEPS) 2022 Full-Year Consolidated Data File (HC-243)](https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-243) | 17,909 adults out of 22,431 people | 20 selected from 1,420 available | `TOTEXP22`, total 2022 healthcare expenditure in US dollars | Yes |
+| [D3 · Imbalanced binary classification](D3/) · Healthcare | [UCI Diabetes 130-US Hospitals for Years 1999–2008](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008) | 101,766 | 47 | Readmission within 30 days | Yes |
+| [D4 · Multiclass classification and big data](D4/) · Agriculture | [UCI Crop Mapping Using Fused Optical-Radar Data Set](https://archive.ics.uci.edu/dataset/525/crop), Winnipeg, Canada | 325,834 | 174 | `label`, one of seven crop types | Yes |
+| [D5 · Multilabel classification](D5/) · Healthcare | [HCDD – Harmonized Chronic Disease Data](https://www.kaggle.com/datasets/vanthieu/harmonized-chronic-disease-data), US surveys | 1,092,329 | 82 | Six condition labels per respondent | Yes |
+
+### How the teams defined the targets
+
+- **D1** ultimately forecast yield in kg/ha using eight inputs. Production was an alternative considered at acquisition.
+- **D2** grouped spending into Low, Medium and High. The team compared equal-frequency bins with K-means on log-transformed spending and learned the boundaries within each training fold.
+- **D3** coded `readmitted` as Yes for `<30` (11.2%) and No for `>30` or `NO` (88.8%). Excluding death and hospice discharges left 99,343 encounters.
+- **D4** assigned each observation to corn, peas, canola, soybeans, oats, wheat or broadleaf.
+- **D5** recorded diabetes, hypertension, kidney disease, depression, high cholesterol and obesity. The [modelling cohort](D5/results/stage3/cohort.json) came from a specific extract of 872,016 rows. Of 673,895 eligible respondents, the team sampled 150,000 and used 12 predictors.
 
 ## Start here
 
