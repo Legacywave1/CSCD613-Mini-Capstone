@@ -1,0 +1,5 @@
+figure,pixels_equal
+distributions,True
+rates_missing,True
+balance_stability,True
+outliers_correlations,True
