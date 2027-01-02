@@ -1,0 +1,15 @@
+study,metric,records,max_error,passed
+1,Adjusted R2 using n_predictors,110,0.0,True
+2,Macro-F1,220,0.0,True
+2,Balanced accuracy,220,0.0,True
+2,QWK,220,1.1102230246251565e-16,True
+2,MAE (bins),220,0.0,True
+4,macro_f1,200,4.9649173661237e-13,True
+4,weighted_f1,200,4.85722573273506e-13,True
+4,balanced_accuracy,200,4.974909373345326e-13,True
+4,MCC,200,4.970468481246826e-13,True
+4,kappa,200,4.99933427988708e-13,True
+5,per-label F1,1200,0.0,True
+5,macro_f1,200,1.1102230246251565e-16,True
+5,micro_f1,200,0.0,True
+5,hamming_loss,200,0.0,True
